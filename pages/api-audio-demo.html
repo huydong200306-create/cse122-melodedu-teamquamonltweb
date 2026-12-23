@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MelodEdu – Demo kiểm thử Mock API & Web Audio (TASK-29)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #5d6b82;
+      --border: #dfe5f0;
+      --primary: #5b46e5;
+      --primary-soft: #efeafd;
+      --success: #0d7a5f;
+      --success-soft: #e6f7f2;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --warning: #b54708;
+      --warning-soft: #fffaeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #f2f4f9; }
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover { opacity: 0.92; }
+    button.danger {
+      color: var(--danger);
+      border-color: #f3c4c0;
+      background: var(--danger-soft);
+    }
+    .piano {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .piano button {
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .piano button.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .piano span { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .step-pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      background: #fafbfe;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #101828;
+      color: #e4e7ec;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      max-height: 240px;
+    }
+    .status {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+    }
+    .status.ok { background: var(--success-soft); color: var(--success); border-color: #b7ebd9; }
+    .status.err { background: var(--danger-soft); color: var(--danger); border-color: #f7c7c2; }
+    .status.warn { background: var(--warning-soft); color: var(--warning); border-color: #f9dfa7; }
+    .note { font-size: 0.82rem; color: var(--muted); margin: 6px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    th { background: #f4f6fb; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MelodEdu – Demo kiểm thử TASK-29 <span class="badge">LocalStorage + Live Server</span></h1>
+      <p class="subtitle">Trang kiểm thử độc lập cho <code>db.json</code>, <code>js/api.js</code> và <code>js/audio.js</code> — không chỉnh sửa <code>css/style.css</code>, <code>css/responsive.css</code> hay <code>js/main.js</code>.</p>
+    </header>
+
+    <div class="card">
+      <h2>1. Kiểm tra tự động nhanh (API, Lưu trữ & Web Audio)</h2>
+      <div class="row">
+        <button id="btnRunSelfTest" class="primary">Chạy kiểm thử tích hợp</button>
+        <button id="btnResetDb" class="danger">Khôi phục db.json gốc</button>
+        <span class="note" id="apiModeInfo"></span>
+      </div>
+      <div id="selfTestStatus" class="status">Chưa chạy kiểm thử.</div>
+      <pre id="selfTestOutput">{}</pre>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>2. Demo CRUD & Lưu sau khi tải lại trang (Songs)</h2>
+        <div class="row">
+          <input id="songTitle" type="text" placeholder="Tên bài hát mới (VD: Giai điệu chiều thu)" style="flex:1; min-width:180px;">
+          <input id="songBpm" type="number" value="84" min="40" max="240" style="width:86px;">
+          <button id="btnAddSong" class="primary">Thêm</button>
+        </div>
+        <div class="row">
+          <input id="songSearch" type="text" placeholder="Tìm theo tên..." style="flex:1;">
+          <select id="songFilterStatus">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="published">Công khai (published)</option>
+            <option value="hidden">Đã ẩn (hidden)</option>
+          </select>
+          <button id="btnReloadSongs">Tải lại</button>
+        </div>
+        <div id="crudStatus" class="status">Thử thêm bài hát mới rồi nhấn F5 tải lại trang để kiểm tra LocalStorage.</div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Tên bài hát</th><th>BPM</th><th>Trạng thái</th><th>Thao tác</th></tr>
+          </thead>
+          <tbody id="songTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Demo Đăng nhập, Đăng ký & Phân quyền mô phỏng</h2>
+        <p class="note">Chỉ là mô phỏng phía client (không phải bảo mật server thực tế). Tài khoản khóa <code>giabao.student@melodedu.demo</code> sẽ bị chặn.</p>
+        <div class="row" style="margin-top:8px;">
+          <input id="loginEmail" type="email" value="linh.teacher@melodedu.demo" style="flex:1;">
+          <input id="loginPassword" type="password" value="demo-password-teacher" style="flex:1;">
+        </div>
+        <div class="row">
+          <button id="btnLogin" class="primary">Đăng nhập</button>
+          <button id="btnLoginLocked">Thử tài khoản khóa</button>
+          <button id="btnRegisterDemo">Đăng ký (ép student)</button>
+          <button id="btnLogout">Đăng xuất</button>
+        </div>
+        <div class="row">
+          <button id="btnCheckTeacher">Kiểm tra quyền Teacher</button>
+          <button id="btnCheckAdmin">Kiểm tra quyền Admin</button>
+        </div>
+        <div id="authStatus" class="status">Chưa đăng nhập.</div>
+        <pre id="authOutput">{}</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Demo Web Audio (Bàn phím, Quãng âm, Chuỗi nốt & Metronome)</h2>
+      <div class="row">
+        <button id="btnUnlockAudio" class="primary">Mở khóa âm thanh</button>
+        <label>Âm lượng: <strong id="volLabel">70%</strong>
+          <input id="volSlider" type="range" min="0" max="100" value="70" style="vertical-align:middle;">
+        </label>
+        <button id="btnMute">Tắt tiếng</button>
+        <button id="btnPlayInterval">Nghe quãng 3 trưởng (C4–E4)</button>
+        <button id="btnPlaySequence" class="primary">Phát chuỗi sht-01</button>
+        <button id="btnToggleMetronome">Bật Metronome 4/4</button>
+        <button id="btnStopAudio" class="danger">Dừng tất cả</button>
+      </div>
+
+      <div class="piano" id="pianoKeys"></div>
+      <p class="note">Có thể bấm chuột vào phím ở trên hoặc nhấn phím máy tính <strong>A S D F G H J K</strong> để phát nốt Đô–Rê–Mi–Fa–Sol–La–Si–Đô.</p>
+
+      <div class="steps" id="sequenceSteps"></div>
+      <div id="audioStatus" class="status">Trạng thái Web Audio: sẵn sàng (nhấn một nút để nghe âm thanh thật).</div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      let currentSheet = null;
+
+      function setStatus(id, text, type) {
+        const el = $(id);
+        el.textContent = text;
+        el.className = 'status' + (type ? ' ' + type : '');
+      }
+
+      // Hiển thị mode hiện tại
+      const cfg = MelodEduAPI.getConfig();
+      $('apiModeInfo').textContent = 'Chế độ: ' + cfg.mode + ' | dbUrl: ' + cfg.dbUrl;
+
+      // --------------------------------------------------------------
+      // 1. Self-test tích hợp
+      // --------------------------------------------------------------
+      $('btnRunSelfTest').addEventListener('click', async () => {
+        const checks = [];
+        const add = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail: detail || '' });
+
+        const songs = await MelodEduAPI.list('songs');
+        add('list(songs) thành công', songs.ok && songs.data.length >= 6, 'count=' + (songs.data ? songs.data.length : 0));
+
+        const sPending = await MelodEduAPI.getById('submissions', 'sub-01');
+        const sZero = await MelodEduAPI.getById('submissions', 'sub-07');
+        add('sub-01 chưa chấm = null', sPending.ok && sPending.data.totalScore === null);
+        add('sub-07 đã chấm 0 điểm = 0', sZero.ok && sZero.data.totalScore === 0);
+
+        const bad = await MelodEduAPI.getById('songs', 'sng-khong-ton-tai');
+        add('getById không tồn tại trả NOT_FOUND', !bad.ok && bad.error.code === 'NOT_FOUND');
+
+        const users = await MelodEduAPI.list('users');
+        add('Không lộ demoPassword trong list(users)', users.ok && users.data.every(u => !('demoPassword' in u)));
+
+        const audioOk = MelodEduAudio.isSupported() &&
+          MelodEduAudio.noteToFrequency('A4') === 440 &&
+          MelodEduAudio.getIntervalNameVi('C4', 'E4') === 'Quãng 3 trưởng';
+        add('Web Audio hỗ trợ & tính đúng tần số/quãng', audioOk);
+
+        const passed = checks.filter(c => c.ok).length;
+        setStatus('selfTestStatus', 'Hoàn tất kiểm thử: ' + passed + '/' + checks.length + ' mục đạt.', passed === checks.length ? 'ok' : 'err');
+        $('selfTestOutput').textContent = JSON.stringify(checks, null, 2);
+      });
+
+      $('btnResetDb').addEventListener('click', async () => {
+        const res = await MelodEduAPI.resetDatabase();
+        if (res.ok) {
+          setStatus('selfTestStatus', 'Đã khôi phục dữ liệu gốc từ db.json.', 'ok');
+          await renderSongs();
+          await loadSequence();
+        } else {
+          setStatus('selfTestStatus', res.error.message, 'err');
+        }
+      });
+
+      // --------------------------------------------------------------
+      // 2. Demo CRUD & Persistence
+      // --------------------------------------------------------------
+      async function renderSongs() {
+        const search = $('songSearch').value;
+        const status = $('songFilterStatus').value;
+        const res = await MelodEduAPI.list('songs', {
+          search,
+          filters: status === 'all' ? {} : { status },
+          sortBy: 'id',
+          sortOrder: 'asc'
+        });
+
+        const tbody = $('songTableBody');
+        tbody.innerHTML = '';
+        if (!res.ok) {
+          setStatus('crudStatus', res.error.message, 'err');
+          return;
+        }
+        res.data.forEach((song) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><code>' + song.id + '</code></td>' +
+            '<td>' + song.title + '</td>' +
+            '<td>' + song.tempoBpm + '</td>' +
+            '<td>' + song.status + '</td>' +
+            '<td>' +
+              '<button data-toggle="' + song.id + '" data-status="' + song.status + '">Đổi trạng thái</button> ' +
+              '<button data-del="' + song.id + '" class="danger">Xóa</button>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('[data-toggle]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-toggle');
+            const nextStatus = btn.getAttribute('data-status') === 'published' ? 'hidden' : 'published';
+            const u = await MelodEduAPI.update('songs', id, { status: nextStatus });
+            setStatus('crudStatus', u.ok ? 'Đã cập nhật ' + id + ' → ' + nextStatus : u.error.message, u.ok ? 'ok' : 'err');
+            await renderSongs();
+          });
+        });
+
+        tbody.querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del');
+            const d = await MelodEduAPI.remove('songs', id);
+            setStatus('crudStatus', d.ok ? 'Đã xóa ' + id + ' khỏi localStorage.' : d.error.message, d.ok ? 'ok' : 'err');
+            await renderSongs();
+          });
+        });
+      }
+
+      $('btnAddSong').addEventListener('click', async () => {
+        const res = await MelodEduAPI.create('songs', {
+          title: $('songTitle').value.trim(),
+          composer: 'Demo SV2',
+          genreId: 'gen-01',
+          levelId: 'lvl-01',
+          authorId: 'usr-02',
+          keySignature: 'C major',
+          timeSignature: '4/4',
+          tempoBpm: Number($('songBpm').value),
+          durationSeconds: 30,
+          description: 'Bài hát tạo từ trang demo kiểm thử TASK-29.',
+          status: 'published'
+        });
+        if (res.ok) {
+          $('songTitle').value = '';
+          setStatus('crudStatus', 'Đã thêm ' + res.data.id + ' – "' + res.data.title + '". Hãy thử bấm F5 để kiểm tra lưu bền!', 'ok');
+          await renderSongs();
+        } else {
+          setStatus('crudStatus', '[' + res.error.code + '] ' + res.error.message, 'err');
+        }
+      });
+
+      $('songSearch').addEventListener('input', renderSongs);
+      $('songFilterStatus').addEventListener('change', renderSongs);
+      $('btnReloadSongs').addEventListener('click', renderSongs);
+
+      // --------------------------------------------------------------
+      // 3. Demo Auth & RBAC
+      // --------------------------------------------------------------
+      function renderSession(res, prefix) {
+        if (res && res.ok) {
+          setStatus('authStatus', prefix + ' thành công: ' + res.data.fullName + ' (' + res.data.role + ')', 'ok');
+        } else if (res && res.error) {
+          setStatus('authStatus', prefix + ' bị chặn [' + res.error.code + ']: ' + res.error.message, 'err');
+        }
+        $('authOutput').textContent = JSON.stringify(res, null, 2);
+      }
+
+      $('btnLogin').addEventListener('click', async () => {
+        const res = await MelodEduAPI.login($('loginEmail').value, $('loginPassword').value);
+        renderSession(res, 'Đăng nhập');
+      });
+
+      $('btnLoginLocked').addEventListener('click', async () => {
+        const res = await MelodEduAPI.login('giabao.student@melodedu.demo', 'demo-password-student');
+        renderSession(res, 'Thử tài khoản khóa');
+      });
+
+      $('btnRegisterDemo').addEventListener('click', async () => {
+        const email = 'demo_' + Date.now().toString().slice(-5) + '@melodedu.demo';
+        const res = await MelodEduAPI.register({
+          fullName: 'Học sinh Demo',
+          email,
+          password: 'password123',
+          role: 'admin',
+          status: 'locked'
+        });
+        renderSession(res, 'Đăng ký công khai (gửi role=admin)');
+      });
+
+      $('btnLogout').addEventListener('click', () => {
+        const res = MelodEduAPI.logout();
+        setStatus('authStatus', 'Đã đăng xuất (đã xóa sessionStorage).', 'warn');
+        $('authOutput').textContent = JSON.stringify(res, null, 2);
+      });
+
+      $('btnCheckTeacher').addEventListener('click', () => {
+        renderSession(MelodEduAPI.requireRole(['teacher', 'admin']), 'Kiểm tra quyền Teacher');
+      });
+
+      $('btnCheckAdmin').addEventListener('click', () => {
+        renderSession(MelodEduAPI.requireRole(['admin']), 'Kiểm tra quyền Admin');
+      });
+
+      // --------------------------------------------------------------
+      // 4. Demo Web Audio
+      // --------------------------------------------------------------
+      const whiteKeys = MelodEduAudio.getKeyboardLayout().filter(k => !k.isBlack);
+      const pianoEl = $('pianoKeys');
+
+      function highlightPianoKey(noteName) {
+        pianoEl.querySelectorAll('button').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.note === noteName);
+        });
+        if (noteName) {
+          setTimeout(() => {
+            pianoEl.querySelectorAll('button[data-note="' + noteName + '"]').forEach(b => b.classList.remove('active'));
+          }, 260);
+        }
+      }
+
+      whiteKeys.forEach((k) => {
+        const btn = document.createElement('button');
+        btn.dataset.note = k.note;
+        btn.innerHTML = '<strong>' + k.label + '</strong><span>' + k.note + ' · ' + k.key + '</span>';
+        btn.addEventListener('click', async () => {
+          await MelodEduAudio.unlock();
+          const played = MelodEduAudio.playNote(k.note, { duration: 0.55 });
+          highlightPianoKey(k.note);
+          setStatus('audioStatus', 'Đang phát: ' + k.label + ' (' + k.note + ' – ' + played.frequency + ' Hz)', 'ok');
+        });
+        pianoEl.appendChild(btn);
+      });
+
+      window.addEventListener('keydown', async (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.repeat) return;
+        const found = MelodEduAudio.findKeyByComputerKey(e.key);
+        if (found) {
+          await MelodEduAudio.unlock();
+          const played = MelodEduAudio.playNote(found.note, { duration: 0.55 });
+          highlightPianoKey(found.note);
+          setStatus('audioStatus', 'Phím ' + found.key + ': ' + found.label + ' (' + played.frequency + ' Hz)', 'ok');
+        }
+      });
+
+      async function loadSequence() {
+        const res = await MelodEduAPI.getById('sheetNotes', 'sht-01');
+        const box = $('sequenceSteps');
+        box.innerHTML = '';
+        if (!res.ok) return;
+        currentSheet = res.data;
+        currentSheet.notes.forEach((n, idx) => {
+          const pill = document.createElement('span');
+          pill.className = 'step-pill';
+          pill.id = 'seq-step-' + idx;
+          pill.textContent = n.step + '. ' + n.label + ' (' + n.note + ')';
+          box.appendChild(pill);
+        });
+      }
+
+      function clearStepHighlight() {
+        document.querySelectorAll('.step-pill').forEach(el => el.classList.remove('active'));
+      }
+
+      $('btnUnlockAudio').addEventListener('click', async () => {
+        const res = await MelodEduAudio.unlock();
+        setStatus('audioStatus', res.ok ? 'AudioContext đã mở khóa (state: ' + res.state + ').' : res.message, res.ok ? 'ok' : 'err');
+      });
+
+      $('volSlider').addEventListener('input', (e) => {
+        const pct = Number(e.target.value);
+        MelodEduAudio.setVolume(pct / 100);
+        $('volLabel').textContent = pct + '%';
+      });
+
+      $('btnMute').addEventListener('click', () => {
+        const muted = MelodEduAudio.setMuted(!MelodEduAudio.isMuted());
+        $('btnMute').textContent = muted ? 'Bật tiếng' : 'Tắt tiếng';
+        setStatus('audioStatus', muted ? 'Đã tắt tiếng.' : 'Đã bật tiếng trở lại.', 'warn');
+      });
+
+      $('btnPlayInterval').addEventListener('click', async () => {
+        await MelodEduAudio.unlock();
+        const res = MelodEduAudio.playInterval(['C4', 'E4'], {
+          mode: 'melodic',
+          duration: 0.55,
+          gap: 0.15,
+          onNote: (i, n) => highlightPianoKey(n),
+          onComplete: () => setStatus('audioStatus', 'Đã phát xong: Quãng 3 trưởng (C4–E4).', 'ok')
+        });
+        if (res.ok) setStatus('audioStatus', 'Đang phát quãng: ' + res.intervalName, 'ok');
+      });
+
+      $('btnPlaySequence').addEventListener('click', async () => {
+        await MelodEduAudio.unlock();
+        if (!currentSheet) await loadSequence();
+        if (!currentSheet) return;
+        clearStepHighlight();
+        MelodEduAudio.playSequence(currentSheet.notes, {
+          tempoBpm: currentSheet.tempoBpm || 80,
+          onStep: (idx, item) => {
+            clearStepHighlight();
+            const pill = $('seq-step-' + idx);
+            if (pill) pill.classList.add('active');
+            highlightPianoKey(item.note);
+            setStatus('audioStatus', 'Phát bước ' + (idx + 1) + '/' + currentSheet.notes.length + ': ' + item.label + ' (' + item.note + ')', 'ok');
+          },
+          onComplete: () => {
+            clearStepHighlight();
+            setStatus('audioStatus', 'Đã phát hết chuỗi nốt ' + currentSheet.id + '.', 'ok');
+          }
+        });
+      });
+
+      $('btnToggleMetronome').addEventListener('click', async () => {
+        await MelodEduAudio.unlock();
+        if (MelodEduAudio.isMetronomeRunning()) {
+          MelodEduAudio.stopMetronome();
+          $('btnToggleMetronome').textContent = 'Bật Metronome 4/4';
+          setStatus('audioStatus', 'Đã dừng Metronome.', 'warn');
+        } else {
+          MelodEduAudio.startMetronome({
+            bpm: 80,
+            beatsPerBar: 4,
+            onBeat: (beat, accent) => {
+              setStatus('audioStatus', 'Metronome 80 BPM – Phách ' + beat + '/4 (' + accent + ')', 'ok');
+            }
+          });
+          $('btnToggleMetronome').textContent = 'Dừng Metronome';
+        }
+      });
+
+      $('btnStopAudio').addEventListener('click', () => {
+        MelodEduAudio.stopAll();
+        clearStepHighlight();
+        $('btnToggleMetronome').textContent = 'Bật Metronome 4/4';
+        setStatus('audioStatus', 'Đã dừng toàn bộ âm thanh.', 'warn');
+      });
+
+      // Khởi tạo giao diện
+      renderSongs();
+      loadSequence();
+      const existingUser = MelodEduAPI.getCurrentUser();
+      if (existingUser) {
+        setStatus('authStatus', 'Đang đăng nhập: ' + existingUser.fullName + ' (' + existingUser.role + ')', 'ok');
+      }
+    })();
+  </script>
+</body>
+</html>

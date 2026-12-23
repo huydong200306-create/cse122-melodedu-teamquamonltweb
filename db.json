@@ -1,9 +1,1049 @@
 {
-  "users": [],
-  "genres": [],
-  "lessons": [],
-  "songs": [],
-  "listeningExams": [],
-  "submissions": [],
-  "sheetNotes": []
+  "users": [
+    {
+      "id": "usr-01",
+      "fullName": "Quản trị viên MelodEdu",
+      "email": "admin@melodedu.demo",
+      "demoPassword": "demo-password-admin",
+      "role": "admin",
+      "status": "active",
+      "classId": null,
+      "avatarInitials": "AD",
+      "phone": "0900000001",
+      "bio": "Tài khoản quản trị hệ thống giả lập dùng để kiểm thử phân hệ Admin.",
+      "preferences": {
+        "volume": 0.7,
+        "theme": "light",
+        "emailNotifications": true
+      },
+      "createdAt": "2026-12-10T08:00:00Z",
+      "updatedAt": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "usr-02",
+      "fullName": "Cô Linh",
+      "email": "linh.teacher@melodedu.demo",
+      "demoPassword": "demo-password-teacher",
+      "role": "teacher",
+      "status": "active",
+      "classId": null,
+      "avatarInitials": "CL",
+      "phone": "0900000002",
+      "bio": "Giáo viên âm nhạc giả lập phụ trách lớp 10A, 10B và bài luyện nghe.",
+      "preferences": {
+        "volume": 0.75,
+        "theme": "light",
+        "emailNotifications": true
+      },
+      "createdAt": "2026-12-10T08:10:00Z",
+      "updatedAt": "2026-12-21T08:30:00Z"
+    },
+    {
+      "id": "usr-03",
+      "fullName": "Thầy Minh",
+      "email": "minh.teacher@melodedu.demo",
+      "demoPassword": "demo-password-teacher",
+      "role": "teacher",
+      "status": "active",
+      "classId": null,
+      "avatarInitials": "TM",
+      "phone": "0900000003",
+      "bio": "Giáo viên âm nhạc giả lập phụ trách lớp 11A và CLB Piano.",
+      "preferences": {
+        "volume": 0.8,
+        "theme": "light",
+        "emailNotifications": false
+      },
+      "createdAt": "2026-12-11T08:00:00Z",
+      "updatedAt": "2026-12-21T09:00:00Z"
+    },
+    {
+      "id": "usr-04",
+      "fullName": "Minh Anh",
+      "email": "minhanh.student@melodedu.demo",
+      "demoPassword": "demo-password-student",
+      "role": "student",
+      "status": "active",
+      "classId": "cls-01",
+      "avatarInitials": "MA",
+      "phone": "0900000004",
+      "bio": "Học sinh lớp 10A đang luyện đọc nốt và cảm âm cơ bản.",
+      "preferences": {
+        "volume": 0.7,
+        "theme": "light",
+        "emailNotifications": true
+      },
+      "createdAt": "2026-12-12T07:30:00Z",
+      "updatedAt": "2026-12-21T08:30:00Z"
+    },
+    {
+      "id": "usr-05",
+      "fullName": "Hà Phương",
+      "email": "haphuong.student@melodedu.demo",
+      "demoPassword": "demo-password-student",
+      "role": "student",
+      "status": "active",
+      "classId": "cls-01",
+      "avatarInitials": "HP",
+      "phone": "0900000005",
+      "bio": "Học sinh lớp 10A yêu thích piano và nhạc thiếu nhi.",
+      "preferences": {
+        "volume": 0.65,
+        "theme": "light",
+        "emailNotifications": true
+      },
+      "createdAt": "2026-12-12T07:45:00Z",
+      "updatedAt": "2026-12-21T08:42:00Z"
+    },
+    {
+      "id": "usr-06",
+      "fullName": "Hoàng Nam",
+      "email": "hoangnam.student@melodedu.demo",
+      "demoPassword": "demo-password-student",
+      "role": "student",
+      "status": "active",
+      "classId": "cls-02",
+      "avatarInitials": "HN",
+      "phone": "0900000006",
+      "bio": "Học sinh lớp 10B đang rèn luyện giữ nhịp 4/4.",
+      "preferences": {
+        "volume": 0.7,
+        "theme": "light",
+        "emailNotifications": false
+      },
+      "createdAt": "2026-12-12T08:00:00Z",
+      "updatedAt": "2026-12-21T09:10:00Z"
+    },
+    {
+      "id": "usr-07",
+      "fullName": "Thu Trang",
+      "email": "thutrang.student@melodedu.demo",
+      "demoPassword": "demo-password-student",
+      "role": "student",
+      "status": "active",
+      "classId": "cls-01",
+      "avatarInitials": "TT",
+      "phone": "0900000007",
+      "bio": "Học sinh lớp 10A đã hoàn thành tốt bài luyện nghe số 02.",
+      "preferences": {
+        "volume": 0.7,
+        "theme": "light",
+        "emailNotifications": true
+      },
+      "createdAt": "2026-12-12T08:15:00Z",
+      "updatedAt": "2026-12-20T16:20:00Z"
+    },
+    {
+      "id": "usr-08",
+      "fullName": "Gia Bảo",
+      "email": "giabao.student@melodedu.demo",
+      "demoPassword": "demo-password-student",
+      "role": "student",
+      "status": "locked",
+      "classId": "cls-03",
+      "avatarInitials": "GB",
+      "phone": "0900000008",
+      "bio": "Tài khoản giả lập ở trạng thái tạm khóa để kiểm thử bộ lọc Admin.",
+      "preferences": {
+        "volume": 0.5,
+        "theme": "light",
+        "emailNotifications": false
+      },
+      "createdAt": "2026-12-13T09:00:00Z",
+      "updatedAt": "2026-12-19T14:00:00Z"
+    }
+  ],
+  "levels": [
+    {
+      "id": "lvl-01",
+      "code": "basic",
+      "name": "Cơ bản",
+      "order": 1,
+      "description": "Làm quen tên nốt, cao độ quãng tám 4 và nhịp 4/4 đơn giản.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "lvl-02",
+      "code": "elementary",
+      "name": "Sơ cấp",
+      "order": 2,
+      "description": "Nhận diện quãng 2, quãng 3 và đọc chuỗi giai điệu ngắn.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:05:00Z",
+      "updatedAt": "2026-12-10T08:05:00Z"
+    },
+    {
+      "id": "lvl-03",
+      "code": "intermediate",
+      "name": "Trung cấp",
+      "order": 3,
+      "description": "Thành thạo quãng đúng, đổi nhịp và giữ phách ổn định.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:10:00Z",
+      "updatedAt": "2026-12-10T08:10:00Z"
+    },
+    {
+      "id": "lvl-04",
+      "code": "upper_intermediate",
+      "name": "Khá",
+      "order": 4,
+      "description": "Nghe chép giai điệu dài hơn và nhận biết hợp âm ba.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:15:00Z",
+      "updatedAt": "2026-12-10T08:15:00Z"
+    },
+    {
+      "id": "lvl-05",
+      "code": "advanced",
+      "name": "Nâng cao",
+      "order": 5,
+      "description": "Phân tích cấu trúc bản nhạc và luyện nghe hòa âm nhiều bè.",
+      "status": "inactive",
+      "createdAt": "2026-12-10T08:20:00Z",
+      "updatedAt": "2026-12-18T10:00:00Z"
+    }
+  ],
+  "genres": [
+    {
+      "id": "gen-01",
+      "code": "sample_melody",
+      "name": "Giai điệu mẫu",
+      "description": "Các đoạn giai điệu ngắn phục vụ đọc nốt và mô phỏng từng bước.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "gen-02",
+      "code": "children",
+      "name": "Nhạc thiếu nhi",
+      "description": "Giai điệu tươi sáng, dễ nhớ cho người mới bắt đầu.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:05:00Z",
+      "updatedAt": "2026-12-10T08:05:00Z"
+    },
+    {
+      "id": "gen-03",
+      "code": "classical",
+      "name": "Cổ điển",
+      "description": "Trích đoạn nhạc cổ điển chọn lọc cho luyện nghe và piano.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:10:00Z",
+      "updatedAt": "2026-12-10T08:10:00Z"
+    },
+    {
+      "id": "gen-04",
+      "code": "folk",
+      "name": "Dân ca",
+      "description": "Giai điệu dân gian mộc mạc phục vụ cảm âm và nhịp điệu.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:15:00Z",
+      "updatedAt": "2026-12-10T08:15:00Z"
+    },
+    {
+      "id": "gen-05",
+      "code": "theory",
+      "name": "Nhạc lý cơ bản",
+      "description": "Bài học và ví dụ trực quan về cao độ, trường độ, nhịp phách.",
+      "status": "active",
+      "createdAt": "2026-12-10T08:20:00Z",
+      "updatedAt": "2026-12-10T08:20:00Z"
+    },
+    {
+      "id": "gen-06",
+      "code": "pop_ballad",
+      "name": "Pop Ballad",
+      "description": "Bài tập áp dụng tiết tấu và vòng hợp âm hiện đại.",
+      "status": "inactive",
+      "createdAt": "2026-12-10T08:25:00Z",
+      "updatedAt": "2026-12-17T15:00:00Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls-01",
+      "code": "10A",
+      "name": "Lớp 10A",
+      "teacherId": "usr-02",
+      "levelId": "lvl-01",
+      "description": "Lớp nhạc lý và luyện nghe cơ bản khối 10.",
+      "status": "active",
+      "createdAt": "2026-12-11T08:00:00Z",
+      "updatedAt": "2026-12-20T08:00:00Z"
+    },
+    {
+      "id": "cls-02",
+      "code": "10B",
+      "name": "Lớp 10B",
+      "teacherId": "usr-02",
+      "levelId": "lvl-02",
+      "description": "Lớp thực hành nhịp điệu và đọc nốt sơ cấp.",
+      "status": "active",
+      "createdAt": "2026-12-11T08:10:00Z",
+      "updatedAt": "2026-12-20T08:10:00Z"
+    },
+    {
+      "id": "cls-03",
+      "code": "11A",
+      "name": "Lớp 11A",
+      "teacherId": "usr-03",
+      "levelId": "lvl-03",
+      "description": "Lớp luyện nghe quãng và phân tích giai điệu trung cấp.",
+      "status": "active",
+      "createdAt": "2026-12-11T08:20:00Z",
+      "updatedAt": "2026-12-20T08:20:00Z"
+    },
+    {
+      "id": "cls-04",
+      "code": "CLB-PIANO",
+      "name": "CLB Piano",
+      "teacherId": "usr-03",
+      "levelId": "lvl-02",
+      "description": "Câu lạc bộ thực hành bàn phím và đệm hát cơ bản.",
+      "status": "active",
+      "createdAt": "2026-12-11T08:30:00Z",
+      "updatedAt": "2026-12-19T10:00:00Z"
+    },
+    {
+      "id": "cls-05",
+      "code": "EAR-K1",
+      "name": "Luyện nghe K1",
+      "teacherId": "usr-02",
+      "levelId": "lvl-01",
+      "description": "Nhóm học cũ đã kết thúc khóa luyện nghe đợt 1.",
+      "status": "archived",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-15T17:00:00Z"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-01",
+      "title": "Làm quen khuông nhạc và khóa Sol",
+      "summary": "Nhận biết 5 dòng kẻ, 4 khe và vị trí nốt Đô giữa (C4) đến Đô trên (C5).",
+      "content": "Khuông nhạc gồm 5 dòng kẻ và 4 khe tính từ dưới lên. Khóa Sol xác định nốt Sol (G4) nằm trên dòng kẻ thứ hai.",
+      "topic": "Đọc nốt",
+      "genreId": "gen-05",
+      "levelId": "lvl-01",
+      "authorId": "usr-02",
+      "durationMinutes": 20,
+      "status": "published",
+      "createdAt": "2026-12-12T09:00:00Z",
+      "updatedAt": "2026-12-18T10:00:00Z"
+    },
+    {
+      "id": "les-02",
+      "title": "Bảy nốt nhạc cơ bản trên bàn phím Piano",
+      "summary": "Ghi nhớ vị trí Đô–Rê–Mi–Fa–Sol–La–Si trên quãng tám 4 và phím tắt A–K.",
+      "content": "Hai phím đen đứng cạnh nhau giúp tìm nhanh nốt Đô (C) ở ngay bên trái phím đen đầu tiên.",
+      "topic": "Bàn phím",
+      "genreId": "gen-05",
+      "levelId": "lvl-01",
+      "authorId": "usr-02",
+      "durationMinutes": 25,
+      "status": "published",
+      "createdAt": "2026-12-12T10:00:00Z",
+      "updatedAt": "2026-12-19T10:00:00Z"
+    },
+    {
+      "id": "les-03",
+      "title": "Nhịp 4/4 và quy luật mạnh – nhẹ",
+      "summary": "Thực hành đếm 4 phách trong mỗi ô nhịp với tốc độ 80 BPM.",
+      "content": "Trong nhịp 4/4, mỗi phách ứng với một nốt đen. Thứ tự nhấn là: Mạnh – Nhẹ – Vừa – Nhẹ.",
+      "topic": "Nhịp điệu",
+      "genreId": "gen-05",
+      "levelId": "lvl-01",
+      "authorId": "usr-02",
+      "durationMinutes": 15,
+      "status": "published",
+      "createdAt": "2026-12-13T09:00:00Z",
+      "updatedAt": "2026-12-19T11:30:00Z"
+    },
+    {
+      "id": "les-04",
+      "title": "Phân biệt quãng 2 trưởng và quãng 3 trưởng",
+      "summary": "Nhận diện khoảng cách 2 bán âm và 4 bán âm bằng tai nghe.",
+      "content": "Đô lên Rê cách 2 bán âm tạo quãng 2 trưởng. Đô lên Mi cách 4 bán âm tạo quãng 3 trưởng có màu âm sáng.",
+      "topic": "Luyện nghe",
+      "genreId": "gen-01",
+      "levelId": "lvl-02",
+      "authorId": "usr-03",
+      "durationMinutes": 30,
+      "status": "published",
+      "createdAt": "2026-12-14T09:00:00Z",
+      "updatedAt": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "les-05",
+      "title": "Quãng 4 đúng và quãng 5 đúng trong giai điệu",
+      "summary": "Cách ghi nhớ âm vang mở rộng của quãng 4 đúng và quãng 5 đúng.",
+      "content": "Quãng 4 đúng (Đô–Fa) có 5 bán âm; quãng 5 đúng (Đô–Sol) có 7 bán âm, tạo cảm giác vững chắc.",
+      "topic": "Luyện nghe",
+      "genreId": "gen-03",
+      "levelId": "lvl-03",
+      "authorId": "usr-03",
+      "durationMinutes": 30,
+      "status": "published",
+      "createdAt": "2026-12-15T09:00:00Z",
+      "updatedAt": "2026-12-20T14:00:00Z"
+    },
+    {
+      "id": "les-06",
+      "title": "Cấu tạo hợp âm ba trưởng và thứ",
+      "summary": "Bản nháp giáo án giới thiệu chồng quãng 3 để tạo hợp âm cơ bản.",
+      "content": "Hợp âm ba trưởng gồm quãng 3 trưởng chồng dưới quãng 3 thứ. Nội dung đang tiếp tục hoàn thiện.",
+      "topic": "Hòa âm",
+      "genreId": "gen-06",
+      "levelId": "lvl-04",
+      "authorId": "usr-03",
+      "durationMinutes": 35,
+      "status": "draft",
+      "createdAt": "2026-12-16T09:00:00Z",
+      "updatedAt": "2026-12-21T08:00:00Z"
+    }
+  ],
+  "songs": [
+    {
+      "id": "sng-01",
+      "title": "Giai điệu bình minh",
+      "composer": "Cô Linh (biên soạn)",
+      "genreId": "gen-01",
+      "levelId": "lvl-01",
+      "authorId": "usr-02",
+      "keySignature": "C major",
+      "timeSignature": "4/4",
+      "tempoBpm": 80,
+      "durationSeconds": 45,
+      "description": "Chuỗi nốt đi lên đều đặn trong quãng tám 4 giúp người mới đọc nốt.",
+      "status": "published",
+      "createdAt": "2026-12-13T08:00:00Z",
+      "updatedAt": "2026-12-20T10:00:00Z"
+    },
+    {
+      "id": "sng-02",
+      "title": "Nhịp bước vui",
+      "composer": "Cô Linh (biên soạn)",
+      "genreId": "gen-02",
+      "levelId": "lvl-01",
+      "authorId": "usr-02",
+      "keySignature": "C major",
+      "timeSignature": "4/4",
+      "tempoBpm": 92,
+      "durationSeconds": 38,
+      "description": "Giai điệu ngắn vui tươi, nhấn rõ phách mạnh ở đầu ô nhịp.",
+      "status": "published",
+      "createdAt": "2026-12-14T08:00:00Z",
+      "updatedAt": "2026-12-20T10:15:00Z"
+    },
+    {
+      "id": "sng-03",
+      "title": "Lời gió",
+      "composer": "Thầy Minh (biên soạn)",
+      "genreId": "gen-04",
+      "levelId": "lvl-03",
+      "authorId": "usr-03",
+      "keySignature": "C major",
+      "timeSignature": "3/4",
+      "tempoBpm": 84,
+      "durationSeconds": 52,
+      "description": "Giai điệu mềm mại có các bước nhảy quãng 3 và quãng 4.",
+      "status": "published",
+      "createdAt": "2026-12-15T08:00:00Z",
+      "updatedAt": "2026-12-20T11:00:00Z"
+    },
+    {
+      "id": "sng-04",
+      "title": "Mùa nắng",
+      "composer": "Thầy Minh (biên soạn)",
+      "genreId": "gen-06",
+      "levelId": "lvl-03",
+      "authorId": "usr-03",
+      "keySignature": "C major",
+      "timeSignature": "4/4",
+      "tempoBpm": 76,
+      "durationSeconds": 48,
+      "description": "Bản nhạc tạm ẩn để kiểm thử trạng thái hiển thị trong thư viện.",
+      "status": "hidden",
+      "createdAt": "2026-12-16T08:00:00Z",
+      "updatedAt": "2026-12-21T07:30:00Z"
+    },
+    {
+      "id": "sng-05",
+      "title": "Khúc dạo đầu C4",
+      "composer": "MelodEdu Studio",
+      "genreId": "gen-03",
+      "levelId": "lvl-02",
+      "authorId": "usr-02",
+      "keySignature": "C major",
+      "timeSignature": "4/4",
+      "tempoBpm": 88,
+      "durationSeconds": 42,
+      "description": "Mẫu arpeggio rải nốt Đô–Mi–Sol–Đô dùng cho bài thực hành ngón.",
+      "status": "published",
+      "createdAt": "2026-12-17T08:00:00Z",
+      "updatedAt": "2026-12-20T15:00:00Z"
+    },
+    {
+      "id": "sng-06",
+      "title": "Âm vang chiều quê",
+      "composer": "MelodEdu Studio",
+      "genreId": "gen-04",
+      "levelId": "lvl-02",
+      "authorId": "usr-03",
+      "keySignature": "C major",
+      "timeSignature": "2/4",
+      "tempoBpm": 72,
+      "durationSeconds": 40,
+      "description": "Bài tập cảm âm nhẹ nhàng theo âm hình dân ca.",
+      "status": "published",
+      "createdAt": "2026-12-18T08:00:00Z",
+      "updatedAt": "2026-12-20T16:00:00Z"
+    }
+  ],
+  "sheetNotes": [
+    {
+      "id": "sht-01",
+      "songId": "sng-01",
+      "title": "Giai điệu 1 – Âm giai Đô trưởng đi lên",
+      "clef": "treble",
+      "tempoBpm": 80,
+      "createdBy": "usr-02",
+      "notes": [
+        { "step": 1, "note": "C4", "label": "Đô", "frequency": 261.63, "durationBeats": 1 },
+        { "step": 2, "note": "D4", "label": "Rê", "frequency": 293.66, "durationBeats": 1 },
+        { "step": 3, "note": "E4", "label": "Mi", "frequency": 329.63, "durationBeats": 1 },
+        { "step": 4, "note": "F4", "label": "Fa", "frequency": 349.23, "durationBeats": 1 },
+        { "step": 5, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 6, "note": "A4", "label": "La", "frequency": 440.00, "durationBeats": 1 },
+        { "step": 7, "note": "B4", "label": "Si", "frequency": 493.88, "durationBeats": 1 }
+      ],
+      "createdAt": "2026-12-13T08:05:00Z",
+      "updatedAt": "2026-12-20T10:00:00Z"
+    },
+    {
+      "id": "sht-02",
+      "songId": "sng-02",
+      "title": "Mẫu bước vui 4/4",
+      "clef": "treble",
+      "tempoBpm": 92,
+      "createdBy": "usr-02",
+      "notes": [
+        { "step": 1, "note": "C4", "label": "Đô", "frequency": 261.63, "durationBeats": 1 },
+        { "step": 2, "note": "C4", "label": "Đô", "frequency": 261.63, "durationBeats": 1 },
+        { "step": 3, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 4, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 5, "note": "A4", "label": "La", "frequency": 440.00, "durationBeats": 1 },
+        { "step": 6, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 2 }
+      ],
+      "createdAt": "2026-12-14T08:05:00Z",
+      "updatedAt": "2026-12-20T10:15:00Z"
+    },
+    {
+      "id": "sht-03",
+      "songId": "sng-03",
+      "title": "Giai điệu Lời gió (3/4)",
+      "clef": "treble",
+      "tempoBpm": 84,
+      "createdBy": "usr-03",
+      "notes": [
+        { "step": 1, "note": "E4", "label": "Mi", "frequency": 329.63, "durationBeats": 1 },
+        { "step": 2, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 3, "note": "A4", "label": "La", "frequency": 440.00, "durationBeats": 1 },
+        { "step": 4, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 5, "note": "E4", "label": "Mi", "frequency": 329.63, "durationBeats": 1 },
+        { "step": 6, "note": "D4", "label": "Rê", "frequency": 293.66, "durationBeats": 1 }
+      ],
+      "createdAt": "2026-12-15T08:05:00Z",
+      "updatedAt": "2026-12-20T11:00:00Z"
+    },
+    {
+      "id": "sht-04",
+      "songId": "sng-04",
+      "title": "Đoạn mở đầu Mùa nắng",
+      "clef": "treble",
+      "tempoBpm": 76,
+      "createdBy": "usr-03",
+      "notes": [
+        { "step": 1, "note": "F4", "label": "Fa", "frequency": 349.23, "durationBeats": 1 },
+        { "step": 2, "note": "A4", "label": "La", "frequency": 440.00, "durationBeats": 1 },
+        { "step": 3, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 4, "note": "E4", "label": "Mi", "frequency": 329.63, "durationBeats": 1 },
+        { "step": 5, "note": "D4", "label": "Rê", "frequency": 293.66, "durationBeats": 2 }
+      ],
+      "createdAt": "2026-12-16T08:05:00Z",
+      "updatedAt": "2026-12-21T07:30:00Z"
+    },
+    {
+      "id": "sht-05",
+      "songId": "sng-05",
+      "title": "Arpeggio Đô trưởng",
+      "clef": "treble",
+      "tempoBpm": 88,
+      "createdBy": "usr-02",
+      "notes": [
+        { "step": 1, "note": "C4", "label": "Đô", "frequency": 261.63, "durationBeats": 1 },
+        { "step": 2, "note": "E4", "label": "Mi", "frequency": 329.63, "durationBeats": 1 },
+        { "step": 3, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 4, "note": "C5", "label": "Đô", "frequency": 523.25, "durationBeats": 1 },
+        { "step": 5, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 6, "note": "E4", "label": "Mi", "frequency": 329.63, "durationBeats": 1 },
+        { "step": 7, "note": "C4", "label": "Đô", "frequency": 261.63, "durationBeats": 2 }
+      ],
+      "createdAt": "2026-12-17T08:05:00Z",
+      "updatedAt": "2026-12-20T15:00:00Z"
+    },
+    {
+      "id": "sht-06",
+      "songId": "sng-06",
+      "title": "Âm hình dân ca ngắn",
+      "clef": "treble",
+      "tempoBpm": 72,
+      "createdBy": "usr-03",
+      "notes": [
+        { "step": 1, "note": "C4", "label": "Đô", "frequency": 261.63, "durationBeats": 1 },
+        { "step": 2, "note": "D4", "label": "Rê", "frequency": 293.66, "durationBeats": 1 },
+        { "step": 3, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 1 },
+        { "step": 4, "note": "A4", "label": "La", "frequency": 440.00, "durationBeats": 1 },
+        { "step": 5, "note": "G4", "label": "Sol", "frequency": 392.00, "durationBeats": 2 }
+      ],
+      "createdAt": "2026-12-18T08:05:00Z",
+      "updatedAt": "2026-12-20T16:00:00Z"
+    }
+  ],
+  "listeningExams": [
+    {
+      "id": "exm-01",
+      "title": "Bài luyện nghe 01 – Nhận biết quãng cơ bản",
+      "description": "Nghe hai nốt và xác định đúng tên quãng trong quãng tám 4.",
+      "classId": "cls-01",
+      "levelId": "lvl-01",
+      "createdBy": "usr-02",
+      "timeLimitSeconds": 300,
+      "tempoBpm": 80,
+      "status": "published",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Hai nốt trong đoạn âm tạo thành quãng nào?",
+          "type": "interval",
+          "notes": ["C4", "D4"],
+          "options": ["Quãng 2 trưởng", "Quãng 3 trưởng", "Quãng 4 đúng", "Quãng 5 đúng"],
+          "correctOption": "Quãng 2 trưởng",
+          "explanation": "Đô (C4) và Rê (D4) cách nhau 2 bán âm, tạo quãng 2 trưởng."
+        },
+        {
+          "id": "q2",
+          "prompt": "Hai nốt trong đoạn âm tạo thành quãng nào?",
+          "type": "interval",
+          "notes": ["C4", "E4"],
+          "options": ["Quãng 2 trưởng", "Quãng 3 trưởng", "Quãng 4 đúng", "Quãng 5 đúng"],
+          "correctOption": "Quãng 3 trưởng",
+          "explanation": "Đô (C4) và Mi (E4) cách nhau 4 bán âm, tạo quãng 3 trưởng."
+        },
+        {
+          "id": "q3",
+          "prompt": "Hai nốt trong đoạn âm tạo thành quãng nào?",
+          "type": "interval",
+          "notes": ["C4", "G4"],
+          "options": ["Quãng 2 trưởng", "Quãng 3 trưởng", "Quãng 4 đúng", "Quãng 5 đúng"],
+          "correctOption": "Quãng 5 đúng",
+          "explanation": "Đô (C4) và Sol (G4) cách nhau 7 bán âm, tạo quãng 5 đúng."
+        }
+      ],
+      "createdAt": "2026-12-15T08:00:00Z",
+      "updatedAt": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "exm-02",
+      "title": "Bài luyện nghe 02 – Cao độ và quãng đúng",
+      "description": "Phân biệt quãng 4 đúng, quãng 5 đúng và nốt Đô trên (C5).",
+      "classId": "cls-01",
+      "levelId": "lvl-02",
+      "createdBy": "usr-02",
+      "timeLimitSeconds": 360,
+      "tempoBpm": 84,
+      "status": "published",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Nốt đơn vừa phát là nốt nào?",
+          "type": "single_note",
+          "notes": ["A4"],
+          "options": ["Fa (F4)", "Sol (G4)", "La (A4)", "Si (B4)"],
+          "correctOption": "La (A4)",
+          "explanation": "Nốt La chuẩn A4 có tần số 440 Hz."
+        },
+        {
+          "id": "q2",
+          "prompt": "Hai nốt vừa phát tạo thành quãng nào?",
+          "type": "interval",
+          "notes": ["C4", "F4"],
+          "options": ["Quãng 3 trưởng", "Quãng 4 đúng", "Quãng 5 đúng", "Quãng 8 đúng"],
+          "correctOption": "Quãng 4 đúng",
+          "explanation": "Đô (C4) lên Fa (F4) cách nhau 5 bán âm, tạo quãng 4 đúng."
+        }
+      ],
+      "createdAt": "2026-12-16T08:00:00Z",
+      "updatedAt": "2026-12-20T09:30:00Z"
+    },
+    {
+      "id": "exm-03",
+      "title": "Bài luyện nghe 03 – Nhịp 4/4 và giữ phách",
+      "description": "Nghe chuỗi phách với tốc độ 80 BPM và xác định loại nhịp.",
+      "classId": "cls-02",
+      "levelId": "lvl-01",
+      "createdBy": "usr-02",
+      "timeLimitSeconds": 240,
+      "tempoBpm": 80,
+      "status": "published",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Đoạn nhịp có mẫu nhấn Mạnh – Nhẹ – Vừa – Nhẹ là nhịp gì?",
+          "type": "rhythm",
+          "notes": ["C4", "G4", "E4", "G4"],
+          "options": ["Nhịp 2/4", "Nhịp 3/4", "Nhịp 4/4", "Nhịp 6/8"],
+          "correctOption": "Nhịp 4/4",
+          "explanation": "Nhịp 4/4 gồm 4 phách với thứ tự nhấn Mạnh – Nhẹ – Vừa – Nhẹ."
+        }
+      ],
+      "createdAt": "2026-12-17T08:00:00Z",
+      "updatedAt": "2026-12-20T10:00:00Z"
+    },
+    {
+      "id": "exm-04",
+      "title": "Bài luyện nghe 04 – Cao độ nâng cao lớp 11A",
+      "description": "Kiểm tra khả năng phân biệt nốt quãng tám 4 và 5.",
+      "classId": "cls-03",
+      "levelId": "lvl-03",
+      "createdBy": "usr-03",
+      "timeLimitSeconds": 420,
+      "tempoBpm": 88,
+      "status": "published",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Hai nốt vừa phát tạo thành quãng nào?",
+          "type": "interval",
+          "notes": ["C4", "C5"],
+          "options": ["Quãng 4 đúng", "Quãng 5 đúng", "Quãng 6 trưởng", "Quãng 8 đúng"],
+          "correctOption": "Quãng 8 đúng",
+          "explanation": "C4 (261.63 Hz) và C5 (523.25 Hz) tạo thành một quãng tám đúng."
+        }
+      ],
+      "createdAt": "2026-12-18T08:00:00Z",
+      "updatedAt": "2026-12-20T11:00:00Z"
+    },
+    {
+      "id": "exm-05",
+      "title": "Bài luyện nghe 05 – Đề nháp ôn tập cuối kỳ",
+      "description": "Đề chưa công bố để kiểm thử trạng thái draft.",
+      "classId": "cls-04",
+      "levelId": "lvl-02",
+      "createdBy": "usr-03",
+      "timeLimitSeconds": 300,
+      "tempoBpm": 80,
+      "status": "draft",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Nốt mở đầu của giai điệu mẫu là nốt nào?",
+          "type": "single_note",
+          "notes": ["E4"],
+          "options": ["Đô (C4)", "Rê (D4)", "Mi (E4)", "Fa (F4)"],
+          "correctOption": "Mi (E4)",
+          "explanation": "Nốt Mi (E4) có tần số 329.63 Hz."
+        }
+      ],
+      "createdAt": "2026-12-19T08:00:00Z",
+      "updatedAt": "2026-12-21T08:00:00Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-01",
+      "examId": "exm-01",
+      "studentId": "usr-04",
+      "classId": "cls-01",
+      "answers": [
+        { "questionId": "q1", "selectedOption": "Quãng 2 trưởng" },
+        { "questionId": "q2", "selectedOption": "Quãng 3 trưởng" },
+        { "questionId": "q3", "selectedOption": "Quãng 5 đúng" }
+      ],
+      "referenceNotes": ["C4", "D4", "E4", "F4", "G4"],
+      "pitchScore": null,
+      "rhythmScore": null,
+      "totalScore": null,
+      "feedback": "",
+      "status": "pending",
+      "gradedBy": null,
+      "submittedAt": "2026-12-21T08:30:00Z",
+      "gradedAt": null,
+      "createdAt": "2026-12-21T08:30:00Z",
+      "updatedAt": "2026-12-21T08:30:00Z"
+    },
+    {
+      "id": "sub-02",
+      "examId": "exm-01",
+      "studentId": "usr-05",
+      "classId": "cls-01",
+      "answers": [
+        { "questionId": "q1", "selectedOption": "Quãng 2 trưởng" },
+        { "questionId": "q2", "selectedOption": "Quãng 4 đúng" },
+        { "questionId": "q3", "selectedOption": "Quãng 5 đúng" }
+      ],
+      "referenceNotes": ["C4", "D4", "E4", "F4", "G4"],
+      "pitchScore": null,
+      "rhythmScore": null,
+      "totalScore": null,
+      "feedback": "",
+      "status": "pending",
+      "gradedBy": null,
+      "submittedAt": "2026-12-21T08:42:00Z",
+      "gradedAt": null,
+      "createdAt": "2026-12-21T08:42:00Z",
+      "updatedAt": "2026-12-21T08:42:00Z"
+    },
+    {
+      "id": "sub-03",
+      "examId": "exm-03",
+      "studentId": "usr-06",
+      "classId": "cls-02",
+      "answers": [
+        { "questionId": "q1", "selectedOption": "Nhịp 4/4" }
+      ],
+      "referenceNotes": ["C4", "G4", "E4", "G4"],
+      "pitchScore": null,
+      "rhythmScore": null,
+      "totalScore": null,
+      "feedback": "",
+      "status": "pending",
+      "gradedBy": null,
+      "submittedAt": "2026-12-21T09:10:00Z",
+      "gradedAt": null,
+      "createdAt": "2026-12-21T09:10:00Z",
+      "updatedAt": "2026-12-21T09:10:00Z"
+    },
+    {
+      "id": "sub-04",
+      "examId": "exm-01",
+      "studentId": "usr-04",
+      "classId": "cls-01",
+      "answers": [
+        { "questionId": "q1", "selectedOption": "Quãng 2 trưởng" },
+        { "questionId": "q2", "selectedOption": "Quãng 3 trưởng" },
+        { "questionId": "q3", "selectedOption": "Quãng 4 đúng" }
+      ],
+      "referenceNotes": ["C4", "E4", "G4"],
+      "pitchScore": 4.0,
+      "rhythmScore": 3.5,
+      "totalScore": 7.5,
+      "feedback": "Cao độ khá chính xác; luyện giữ phách đều hơn.",
+      "status": "draft",
+      "gradedBy": "usr-02",
+      "submittedAt": "2026-12-20T14:00:00Z",
+      "gradedAt": null,
+      "createdAt": "2026-12-20T14:00:00Z",
+      "updatedAt": "2026-12-21T09:20:00Z"
+    },
+    {
+      "id": "sub-05",
+      "examId": "exm-02",
+      "studentId": "usr-07",
+      "classId": "cls-01",
+      "answers": [
+        { "questionId": "q1", "selectedOption": "La (A4)" },
+        { "questionId": "q2", "selectedOption": "Quãng 4 đúng" }
+      ],
+      "referenceNotes": ["A4", "C4", "F4"],
+      "pitchScore": 4.5,
+      "rhythmScore": 4.0,
+      "totalScore": 8.5,
+      "feedback": "Nghe cao độ rất tốt, tiếp tục duy trì!",
+      "status": "graded",
+      "gradedBy": "usr-02",
+      "submittedAt": "2026-12-20T16:20:00Z",
+      "gradedAt": "2026-12-20T18:00:00Z",
+      "createdAt": "2026-12-20T16:20:00Z",
+      "updatedAt": "2026-12-20T18:00:00Z"
+    },
+    {
+      "id": "sub-06",
+      "examId": "exm-02",
+      "studentId": "usr-05",
+      "classId": "cls-01",
+      "answers": [
+        { "questionId": "q1", "selectedOption": "La (A4)" },
+        { "questionId": "q2", "selectedOption": "Quãng 4 đúng" }
+      ],
+      "referenceNotes": ["A4", "C4", "F4"],
+      "pitchScore": 5.0,
+      "rhythmScore": 4.0,
+      "totalScore": 9.0,
+      "feedback": "Trả lời chính xác cả hai câu hỏi cao độ.",
+      "status": "graded",
+      "gradedBy": "usr-02",
+      "submittedAt": "2026-12-19T15:00:00Z",
+      "gradedAt": "2026-12-19T17:30:00Z",
+      "createdAt": "2026-12-19T15:00:00Z",
+      "updatedAt": "2026-12-19T17:30:00Z"
+    },
+    {
+      "id": "sub-07",
+      "examId": "exm-04",
+      "studentId": "usr-08",
+      "classId": "cls-03",
+      "answers": [
+        { "questionId": "q1", "selectedOption": "Quãng 4 đúng" }
+      ],
+      "referenceNotes": ["C4", "C5"],
+      "pitchScore": 0,
+      "rhythmScore": 0,
+      "totalScore": 0,
+      "feedback": "Đã chấm: học sinh trả lời chưa đúng và bỏ sót phần nhịp. Cần ôn lại quãng 8 đúng.",
+      "status": "graded",
+      "gradedBy": "usr-03",
+      "submittedAt": "2026-12-18T15:00:00Z",
+      "gradedAt": "2026-12-18T17:00:00Z",
+      "createdAt": "2026-12-18T15:00:00Z",
+      "updatedAt": "2026-12-18T17:00:00Z"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "fbk-01",
+      "senderName": "Khách tham quan 01",
+      "senderEmail": "khach01@melodedu.demo",
+      "userId": null,
+      "songId": "sng-01",
+      "subject": "Góp ý tốc độ bài mẫu",
+      "message": "Bài Giai điệu bình minh rất dễ nghe, mong có thêm nút giảm xuống 60 BPM.",
+      "rating": 5,
+      "status": "new",
+      "createdAt": "2026-12-20T09:00:00Z",
+      "updatedAt": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "fbk-02",
+      "senderName": "Minh Anh",
+      "senderEmail": "minhanh.student@melodedu.demo",
+      "userId": "usr-04",
+      "songId": "sng-05",
+      "subject": "Cảm ơn phần tô sáng nốt",
+      "message": "Tính năng tô sáng từng nốt trên khuông nhạc giúp em học nhanh hơn nhiều.",
+      "rating": 5,
+      "status": "reviewed",
+      "createdAt": "2026-12-20T13:15:00Z",
+      "updatedAt": "2026-12-20T16:00:00Z"
+    },
+    {
+      "id": "fbk-03",
+      "senderName": "Khách tham quan 02",
+      "senderEmail": "khach02@melodedu.demo",
+      "userId": null,
+      "songId": null,
+      "subject": "Đề xuất thêm bài dân ca",
+      "message": "Nhóm có thể bổ sung thêm 2–3 bài dân ca quen thuộc cho học sinh nghe thử.",
+      "rating": 4,
+      "status": "new",
+      "createdAt": "2026-12-20T17:30:00Z",
+      "updatedAt": "2026-12-20T17:30:00Z"
+    },
+    {
+      "id": "fbk-04",
+      "senderName": "Hà Phương",
+      "senderEmail": "haphuong.student@melodedu.demo",
+      "userId": "usr-05",
+      "songId": "sng-02",
+      "subject": "Âm lượng mặc định hơi nhỏ",
+      "message": "Trên laptop cá nhân em thường tăng âm lượng lên khoảng 80% khi luyện nghe.",
+      "rating": 4,
+      "status": "reviewed",
+      "createdAt": "2026-12-21T07:00:00Z",
+      "updatedAt": "2026-12-21T08:00:00Z"
+    },
+    {
+      "id": "fbk-05",
+      "senderName": "Khách tham quan 03",
+      "senderEmail": "khach03@melodedu.demo",
+      "userId": null,
+      "songId": "sng-03",
+      "subject": "Hỏi về lộ trình học",
+      "message": "Cho mình hỏi bài Lời gió phù hợp với trình độ nào?",
+      "rating": 4,
+      "status": "resolved",
+      "createdAt": "2026-12-19T11:00:00Z",
+      "updatedAt": "2026-12-20T08:30:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-01",
+      "userId": "usr-04",
+      "title": "Bài luyện nghe 01 đang chờ chấm",
+      "message": "Bài nộp lúc 08:30 ngày 21/12 của bạn đã được gửi tới Cô Linh.",
+      "type": "info",
+      "isRead": false,
+      "relatedUrl": "./student-listening-test.html",
+      "createdAt": "2026-12-21T08:31:00Z",
+      "updatedAt": "2026-12-21T08:31:00Z"
+    },
+    {
+      "id": "ntf-02",
+      "userId": "usr-02",
+      "title": "Có 3 bài nộp mới cần chấm",
+      "message": "Minh Anh, Hà Phương và Hoàng Nam vừa nộp bài luyện nghe mới.",
+      "type": "warning",
+      "isRead": false,
+      "relatedUrl": "./teacher-listening-grading.html",
+      "createdAt": "2026-12-21T09:12:00Z",
+      "updatedAt": "2026-12-21T09:12:00Z"
+    },
+    {
+      "id": "ntf-03",
+      "userId": "usr-07",
+      "title": "Đã có điểm Bài luyện nghe 02",
+      "message": "Cô Linh đã chấm bài của bạn: 8,5/10.",
+      "type": "success",
+      "isRead": true,
+      "relatedUrl": "./student-listening-test.html",
+      "createdAt": "2026-12-20T18:01:00Z",
+      "updatedAt": "2026-12-20T19:00:00Z"
+    },
+    {
+      "id": "ntf-04",
+      "userId": "usr-01",
+      "title": "Có phản hồi mới từ khách",
+      "message": "Vui lòng xem xét 2 góp ý mới trong bảng tổng quan quản trị.",
+      "type": "info",
+      "isRead": false,
+      "relatedUrl": "./admin-dashboard.html",
+      "createdAt": "2026-12-20T17:35:00Z",
+      "updatedAt": "2026-12-20T17:35:00Z"
+    },
+    {
+      "id": "ntf-05",
+      "userId": "usr-05",
+      "title": "Đã có điểm Bài luyện nghe 02",
+      "message": "Bạn đạt 9,0/10 ở Bài luyện nghe 02.",
+      "type": "success",
+      "isRead": true,
+      "relatedUrl": "./student-listening-test.html",
+      "createdAt": "2026-12-19T17:35:00Z",
+      "updatedAt": "2026-12-19T18:00:00Z"
+    },
+    {
+      "id": "ntf-06",
+      "userId": "usr-08",
+      "title": "Tài khoản đang bị tạm khóa",
+      "message": "Liên hệ quản trị viên để biết thêm chi tiết về trạng thái tài khoản.",
+      "type": "error",
+      "isRead": false,
+      "relatedUrl": "./profile.html",
+      "createdAt": "2026-12-19T14:05:00Z",
+      "updatedAt": "2026-12-19T14:05:00Z"
+    }
+  ]
 }

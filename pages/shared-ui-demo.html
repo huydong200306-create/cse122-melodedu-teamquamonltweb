@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MelodEdu – Shared UI Kit &amp; Demo (TASK-28)</title>
+  <meta name="description" content="Trang minh họa và kiểm thử hệ thống giao diện dùng chung MelodEdu (TASK-28). Không thuộc danh mục 24 màn hình nộp chính thức.">
+
+  <!-- Google Fonts: Be Vietnam Pro (có fallback hệ thống trong css/style.css khi offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS dùng chung (đường dẫn tương đối từ thư mục pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <!-- Style riêng cực nhẹ chỉ phục vụ bảng swatch màu & thanh chuyển vai trò của trang demo -->
+  <style>
+    .demo-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .demo-swatch {
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+    }
+
+    .demo-swatch__color {
+      height: 56px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .demo-swatch__info {
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--text-xs);
+    }
+
+    .demo-swatch__name {
+      display: block;
+      font-weight: var(--weight-semibold);
+      color: var(--color-text);
+    }
+
+    .demo-swatch__hex {
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+    }
+
+    .demo-role-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background-color: var(--color-primary-soft);
+      border: 1px solid var(--color-primary-border);
+      border-radius: var(--radius-md);
+    }
+
+    .demo-role-bar__label {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-primary-hover);
+    }
+
+    .demo-role-bar__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .demo-code {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-dark);
+      color: var(--color-dark-text);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .demo-layout-preview {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .demo-layout-preview .site-header,
+    .demo-layout-preview .topbar,
+    .demo-layout-preview .sidebar {
+      position: static;
+      height: auto;
+    }
+
+    .demo-layout-preview .app-shell {
+      min-height: 360px;
+    }
+
+    .demo-layout-preview .site-shell {
+      min-height: 320px;
+    }
+
+    .demo-layout-preview .main-content {
+      padding: var(--space-5);
+    }
+  </style>
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <!-- ======================================================================
+       KHUNG WORKSPACE CHÍNH CỦA TRANG DEMO (Mặc định hiển thị vai trò Admin)
+       Có thể đổi thử nhãn vai trò bằng thanh chuyển đổi bên dưới!
+       ====================================================================== -->
+  <div id="demo-app-shell" class="app-shell app-shell--admin">
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng hệ thống">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" data-nav-manual="true">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="sidebar__group">
+        <p id="demo-sidebar-label" class="sidebar__label">Quản trị hệ thống</p>
+        <ul id="demo-sidebar-nav" class="sidebar__nav">
+          <li><a class="sidebar__link is-active" aria-current="page" data-nav-manual="true" href="#tokens">
+            <span class="sidebar__icon" aria-hidden="true">◆</span> Design Tokens
+          </a></li>
+          <li><a class="sidebar__link" data-nav-manual="true" href="#buttons">
+            <span class="sidebar__icon" aria-hidden="true">▣</span> Button &amp; Badge
+          </a></li>
+          <li><a class="sidebar__link" data-nav-manual="true" href="#forms">
+            <span class="sidebar__icon" aria-hidden="true">✎</span> Form &amp; Trạng thái
+          </a></li>
+          <li><a class="sidebar__link" data-nav-manual="true" href="#cards">
+            <span class="sidebar__icon" aria-hidden="true">◫</span> Card &amp; Media
+          </a></li>
+          <li><a class="sidebar__link" data-nav-manual="true" href="#tables">
+            <span class="sidebar__icon" aria-hidden="true">☰</span> Bảng &amp; Phân trang
+          </a></li>
+          <li><a class="sidebar__link" data-nav-manual="true" href="#interactive">
+            <span class="sidebar__icon" aria-hidden="true">✦</span> Modal / Tabs / Toast
+          </a></li>
+          <li><a class="sidebar__link" data-nav-manual="true" href="#layouts">
+            <span class="sidebar__icon" aria-hidden="true">⊞</span> Bố cục 4 vai trò
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <a class="sidebar__help" href="../docs/shared-ui-guide.md">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Tài liệu Shared UI Guide</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="app-sidebar" data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <a class="brand topbar__mobile-brand" href="../index.html" data-nav-manual="true">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+            <span>MelodEdu</span>
+          </a>
+
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span id="demo-breadcrumb" class="breadcrumb__current">Shared UI Kit (TASK-28)</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <button
+            class="topbar__notif"
+            type="button"
+            aria-label="Thử thông báo toast"
+            data-toast-title="Thông báo mới"
+            data-toast-message="Bạn có 3 góp ý học liệu đang chờ xem xét."
+            data-toast-type="info"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="topbar__notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="dropdown">
+            <button
+              class="topbar__user dropdown__trigger"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              data-dropdown-toggle
+            >
+              <span id="demo-avatar" class="avatar" aria-hidden="true">QH</span>
+              <span id="demo-user-name" class="topbar__user-name">Quang Huy</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="#layouts">Đổi khung vai trò demo</a>
+              <a class="dropdown__item" role="menuitem" href="#forms">Tùy chọn giảm chuyển động</a>
+              <div class="dropdown__divider"></div>
+              <button
+                class="dropdown__item dropdown__item--danger"
+                type="button"
+                role="menuitem"
+                id="demo-logout-btn"
+              >
+                Đăng xuất (mô phỏng)
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Hệ thống giao diện dùng chung</h1>
+            <p class="page-header__desc">
+              Trang minh họa &amp; kiểm thử cho <strong>TASK-28</strong> (Design Tokens, Component BEM, 4 khung vai trò, Responsive &amp; A11y).
+            </p>
+          </div>
+          <div class="page-header__actions">
+            <span class="badge badge--purple badge--pill">Nhánh: feature/task-28-shared-ui</span>
+            <button class="btn btn--primary" type="button" data-modal-open="demo-modal">Mở Modal mẫu</button>
+          </div>
+        </div>
+
+        <!-- Quick Role Preview Switcher & Path Resolution Check -->
+        <section class="demo-role-bar" aria-label="Chuyển đổi khung bố cục vai trò">
+          <span class="demo-role-bar__label">Chuyển nhanh giao diện thanh bên theo vai trò:</span>
+          <div class="demo-role-bar__buttons">
+            <button class="btn btn--sm btn--outline" type="button" data-switch-role="student">Học sinh</button>
+            <button class="btn btn--sm btn--outline" type="button" data-switch-role="teacher">Giáo viên</button>
+            <button class="btn btn--sm btn--primary" type="button" data-switch-role="admin">Quản trị viên</button>
+          </div>
+        </section>
+
+        <div class="alert alert--info" role="note">
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Kiểm tra đường dẫn tương đối tự động (js/main.js)</strong>
+            <span id="demo-path-info">Đang tính toán...</span>
+          </div>
+        </div>
+
+        <!-- 1. DESIGN TOKENS -->
+        <section id="tokens" class="section-block">
+          <h2 class="section-block__title">1. Design Tokens (Màu sắc &amp; Font chữ)</h2>
+
+          <div class="card">
+            <div class="card__header">
+              <div>
+                <h3 class="card__title">Bảng màu chuẩn từ mockup</h3>
+                <p class="card__subtitle">Khai báo tập trung trong <code>:root</code> của <code>css/style.css</code>.</p>
+              </div>
+              <span class="badge badge--outline">Be Vietnam Pro</span>
+            </div>
+            <div class="demo-swatches">
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-primary);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Primary</span><span class="demo-swatch__hex">#6D48D9</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-primary-hover);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Primary Hover</span><span class="demo-swatch__hex">#5133B3</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-primary-soft);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Primary Soft</span><span class="demo-swatch__hex">#EEE9FB</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-dark);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Dark Indigo</span><span class="demo-swatch__hex">#21183D</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-bg);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">App Canvas</span><span class="demo-swatch__hex">#F5F7FB</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-text);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Heading Text</span><span class="demo-swatch__hex">#162238</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-text-muted);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Muted Text</span><span class="demo-swatch__hex">#626A7B</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-success);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Success / Teal</span><span class="demo-swatch__hex">#0D9488</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-warning);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Warning / Amber</span><span class="demo-swatch__hex">#F59E0B</span></div>
+              </div>
+              <div class="demo-swatch">
+                <div class="demo-swatch__color" style="background: var(--color-danger);"></div>
+                <div class="demo-swatch__info"><span class="demo-swatch__name">Danger / Rose</span><span class="demo-swatch__hex">#C62F49</span></div>
+              </div>
+            </div>
+
+            <hr class="mt-0 mb-0">
+            <div class="stack" style="gap: var(--space-2);">
+              <p class="text-xs text-muted fw-semibold">THANG KIỂU CHỮ (TIẾNG VIỆT)</p>
+              <h1>H1 – Âm nhạc, dễ học hơn.</h1>
+              <h2>H2 – Tổng quan hệ thống</h2>
+              <h3>H3 – Danh sách bài giảng nhạc lý</h3>
+              <p>Văn bản chuẩn (16px) — Học nhạc lý, luyện nghe và khám phá giai điệu bằng bàn phím nốt nhạc trực quan. Hỗ trợ đầy đủ dấu tiếng Việt: ă â đ ê ô ơ ư ế ồ ử ệ.</p>
+              <p class="text-sm text-muted">Văn bản phụ (14px, muted) — Tương phản đạt chuẩn WCAG AA (&gt; 5.0:1).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. BUTTON, BADGE & ALERT -->
+        <section id="buttons" class="section-block">
+          <h2 class="section-block__title">2. Button, Badge &amp; Alert</h2>
+          <div class="content-grid content-grid--equal">
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Button (.btn)</h3>
+              </div>
+              <div class="cluster">
+                <button class="btn btn--primary" type="button">Primary</button>
+                <button class="btn btn--soft" type="button">Soft</button>
+                <button class="btn btn--outline" type="button">Outline</button>
+                <button class="btn btn--danger" type="button">Danger</button>
+                <button class="btn btn--danger-soft" type="button">Lưu trữ</button>
+                <button class="btn btn--ghost" type="button">Ghost</button>
+              </div>
+              <div class="cluster">
+                <button class="btn btn--primary btn--lg" type="button">Cỡ lớn</button>
+                <button class="btn btn--primary btn--sm" type="button">Cỡ nhỏ</button>
+                <button class="btn btn--soft btn--xs" type="button">Sửa</button>
+                <button class="btn btn--primary" type="button" disabled>Disabled</button>
+                <button class="btn btn--primary is-loading" type="button" aria-label="Đang tải">Loading</button>
+                <button id="demo-loading-btn" class="btn btn--outline" type="button">Bấm thử Loading (2s)</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Badge (.badge) &amp; Alert (.alert)</h3>
+              </div>
+              <div class="cluster">
+                <span class="badge badge--purple">Đang học</span>
+                <span class="badge badge--success">Hoạt động</span>
+                <span class="badge badge--warning">Chờ chấm</span>
+                <span class="badge badge--danger">Đã khóa</span>
+                <span class="badge badge--neutral">Lưu trữ</span>
+                <span class="badge badge--outline badge--pill">Tháng 12 · 2026</span>
+              </div>
+              <div class="stack" style="gap: var(--space-2);">
+                <div class="alert alert--info" role="note">
+                  <span class="alert__icon" aria-hidden="true">i</span>
+                  <div class="alert__content">Hệ thống tự chuyển đến khu vực tương ứng với vai trò.</div>
+                </div>
+                <div class="alert alert--success" role="status">
+                  <span class="alert__icon" aria-hidden="true">✓</span>
+                  <div class="alert__content">Chính xác! Đô và Mi cách nhau 4 bán âm, tạo quãng 3 trưởng.</div>
+                </div>
+                <div class="alert alert--warning" role="status">
+                  <span class="alert__icon" aria-hidden="true">!</span>
+                  <div class="alert__content">Khi đổi vai trò hoặc lưu trữ, hệ thống sẽ yêu cầu xác nhận.</div>
+                </div>
+                <div class="alert alert--danger" role="alert">
+                  <span class="alert__icon" aria-hidden="true">×</span>
+                  <div class="alert__content">Email không hợp lệ. Vui lòng kiểm tra lại định dạng.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FORM & TRẠNG THÁI (Error, Success, Disabled, Loading) -->
+        <section id="forms" class="section-block">
+          <h2 class="section-block__title">3. Form Controls &amp; Các trạng thái</h2>
+          <div class="content-grid content-grid--crud">
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Biểu mẫu chuẩn (.field)</h3>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field__label" for="demo-name">
+                    Họ và tên <span class="field__required" aria-hidden="true">*</span>
+                  </label>
+                  <input id="demo-name" class="input" type="text" placeholder="Nguyễn Minh Anh">
+                  <p class="field__hint">Nhập tên hiển thị đầy đủ.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="demo-role">Vai trò</label>
+                  <select id="demo-role" class="select">
+                    <option>Học sinh</option>
+                    <option>Giáo viên</option>
+                    <option>Quản trị viên</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="demo-email-err">Email (trạng thái lỗi)</label>
+                  <input id="demo-email-err" class="input is-invalid" type="email" value="khong-hop-le@" aria-invalid="true" aria-describedby="demo-email-err-msg">
+                  <p id="demo-email-err-msg" class="field__error">Vui lòng nhập đúng định dạng email.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="demo-email-ok">Email (trạng thái hợp lệ)</label>
+                  <input id="demo-email-ok" class="input is-valid" type="email" value="minhanh@example.com" aria-describedby="demo-email-ok-msg">
+                  <p id="demo-email-ok-msg" class="field__success">Địa chỉ email hợp lệ.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="demo-disabled">Trường bị khóa (Disabled)</label>
+                <input id="demo-disabled" class="input" type="text" value="Vai trò không thể tự thay đổi" disabled>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="demo-note">Mục tiêu luyện tập</label>
+                <textarea id="demo-note" class="textarea" placeholder="Mô tả mục tiêu học tập của bạn..."></textarea>
+              </div>
+
+              <label class="check-control" for="demo-remember">
+                <input id="demo-remember" name="remember" class="check-control__input" type="checkbox" checked>
+                <span>Ghi nhớ đăng nhập trên thiết bị này.</span>
+              </label>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <h3 class="card__title">Toggle Switch (.switch)</h3>
+                <div>
+                  <div class="switch-row">
+                    <div>
+                      <span class="switch-row__title">Giảm chuyển động</span>
+                      <span class="switch-row__desc">Ưu tiên ít hoạt ảnh (đồng bộ CSS thật).</span>
+                    </div>
+                    <label class="switch" for="demo-switch-motion" aria-label="Bật hoặc tắt giảm chuyển động">
+                      <input id="demo-switch-motion" name="reducedMotion" class="switch__input" type="checkbox" data-reduced-motion-toggle>
+                      <span class="switch__track"></span>
+                    </label>
+                  </div>
+                  <div class="switch-row">
+                    <div>
+                      <span class="switch-row__title">Thông báo âm thanh</span>
+                      <span class="switch-row__desc">Phản hồi âm thanh trong khi luyện tập.</span>
+                    </div>
+                    <label class="switch" for="demo-switch-audio" aria-label="Thông báo âm thanh">
+                      <input id="demo-switch-audio" name="soundFeedback" class="switch__input" type="checkbox" checked>
+                      <span class="switch__track"></span>
+                    </label>
+                  </div>
+                  <div class="switch-row">
+                    <div>
+                      <span class="switch-row__title">Chế độ tối (tạm khóa)</span>
+                      <span class="switch-row__desc">Sẵn sàng mở rộng qua biến :root.</span>
+                    </div>
+                    <label class="switch" for="demo-switch-dark" aria-label="Chế độ tối">
+                      <input id="demo-switch-dark" name="darkMode" class="switch__input" type="checkbox" disabled>
+                      <span class="switch__track"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 class="card__title">Loading State (.skeleton)</h3>
+                <div class="stack" style="gap: var(--space-3);" aria-busy="true" aria-label="Đang tải dữ liệu mẫu">
+                  <span class="skeleton skeleton--title"></span>
+                  <span class="skeleton skeleton--line"></span>
+                  <span class="skeleton skeleton--short"></span>
+                  <span class="skeleton skeleton--block"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CARD, KPI, PROGRESS, MEDIA & EMPTY STATE -->
+        <section id="cards" class="section-block">
+          <h2 class="section-block__title">4. Card, KPI, Progress &amp; Empty State</h2>
+
+          <div class="stat-grid">
+            <article class="stat-card stat-card--purple">
+              <span class="stat-card__label">Tài khoản</span>
+              <strong class="stat-card__value">126</strong>
+              <span class="stat-card__meta">12 giáo viên · 110 học sinh</span>
+            </article>
+            <article class="stat-card stat-card--green">
+              <span class="stat-card__label">Lớp học</span>
+              <strong class="stat-card__value">8</strong>
+              <span class="stat-card__meta">Đang hoạt động</span>
+            </article>
+            <article class="stat-card stat-card--amber">
+              <span class="stat-card__label">Học liệu</span>
+              <strong class="stat-card__value">48</strong>
+              <span class="stat-card__meta">24 bài hát · 24 bài học</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Góp ý mới</span>
+              <strong class="stat-card__value">5</strong>
+              <span class="stat-card__meta">Chờ xem xét</span>
+            </article>
+          </div>
+
+          <div class="media-grid">
+            <article class="media-card">
+              <div class="media-card__thumb" aria-hidden="true">♪</div>
+              <div class="media-card__header">
+                <h3 class="media-card__title">Giai điệu bình minh</h3>
+                <span class="badge badge--success">Cơ bản</span>
+              </div>
+              <p class="media-card__meta">Giai điệu mẫu · 4/4</p>
+              <div class="media-card__actions">
+                <button class="btn btn--soft btn--sm" type="button">Luyện tập</button>
+                <button class="btn btn--outline btn--sm" type="button">Chi tiết</button>
+              </div>
+            </article>
+            <article class="media-card">
+              <div class="media-card__thumb media-card__thumb--amber" aria-hidden="true">♫</div>
+              <div class="media-card__header">
+                <h3 class="media-card__title">Nhịp bước vui</h3>
+                <span class="badge badge--warning">Trung cấp</span>
+              </div>
+              <p class="media-card__meta">Nhạc thiếu nhi · 2/4</p>
+              <div class="media-card__actions">
+                <button class="btn btn--soft btn--sm" type="button">Luyện tập</button>
+                <button class="btn btn--outline btn--sm" type="button">Chi tiết</button>
+              </div>
+            </article>
+            <article class="media-card">
+              <div class="media-card__thumb media-card__thumb--green" aria-hidden="true">♬</div>
+              <div class="media-card__header">
+                <h3 class="media-card__title">Đường về nhà</h3>
+                <span class="badge badge--success">Cơ bản</span>
+              </div>
+              <p class="media-card__meta">Dân ca mô phỏng · 4/4</p>
+              <div class="media-card__actions">
+                <button class="btn btn--soft btn--sm" type="button">Luyện tập</button>
+                <button class="btn btn--outline btn--sm" type="button">Chi tiết</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="content-grid content-grid--equal">
+            <div class="card">
+              <h3 class="card__title">Tiến độ &amp; Danh sách (.progress, .list-row)</h3>
+              <div class="progress">
+                <div class="progress__header">
+                  <span class="progress__label">Đọc nốt</span>
+                  <span class="progress__value">80%</span>
+                </div>
+                <div class="progress__track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress__fill" style="width: 80%;"></div>
+                </div>
+              </div>
+              <div class="progress">
+                <div class="progress__header">
+                  <span class="progress__label">Luyện nghe</span>
+                  <span class="progress__value">70%</span>
+                </div>
+                <div class="progress__track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress__fill progress__fill--success" style="width: 70%;"></div>
+                </div>
+              </div>
+              <div class="list-card">
+                <div class="list-row">
+                  <span class="icon-box" aria-hidden="true">♪</span>
+                  <div class="list-row__main">
+                    <p class="list-row__title">Thực hành đọc nốt</p>
+                    <p class="list-row__meta">Bàn phím nốt nhạc</p>
+                  </div>
+                  <div class="list-row__actions">
+                    <button class="btn btn--soft btn--sm" type="button">Bắt đầu</button>
+                  </div>
+                </div>
+                <div class="list-row">
+                  <span class="icon-box icon-box--amber" aria-hidden="true">✓</span>
+                  <div class="list-row__main">
+                    <p class="list-row__title">Bài luyện nghe 01</p>
+                    <p class="list-row__meta">3 học sinh đang chờ</p>
+                  </div>
+                  <div class="list-row__actions">
+                    <span class="badge badge--warning">Chờ chấm</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card__title">Empty State (.empty-state)</h3>
+              <div class="empty-state">
+                <span class="empty-state__icon" aria-hidden="true">♫</span>
+                <h4 class="empty-state__title">Bạn đã đọc hết thông báo</h4>
+                <p class="empty-state__desc">Thông báo mới sẽ xuất hiện tại đây khi có hoạt động.</p>
+              </div>
+              <div class="empty-state empty-state--centered">
+                <h4 class="empty-state__title">Không tìm thấy bài hát phù hợp</h4>
+                <p class="empty-state__desc">Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc độ khó.</p>
+                <div class="empty-state__actions">
+                  <button class="btn btn--soft btn--sm" type="button">Xóa bộ lọc</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. TABLE, TOOLBAR & PAGINATION -->
+        <section id="tables" class="section-block">
+          <h2 class="section-block__title">5. Toolbar, Bảng dữ liệu (.table--responsive) &amp; Phân trang</h2>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <span class="search-box__icon" aria-hidden="true">⌕</span>
+                <input id="demo-table-search" name="tableSearch" class="input search-box__input" type="search" placeholder="Tìm tên hoặc email..." aria-label="Tìm tên hoặc email">
+              </div>
+              <select id="demo-filter-role" name="filterRole" class="select toolbar__select" aria-label="Lọc vai trò">
+                <option>Tất cả vai trò</option>
+                <option>Học sinh</option>
+                <option>Giáo viên</option>
+              </select>
+              <select id="demo-filter-status" name="filterStatus" class="select toolbar__select" aria-label="Lọc trạng thái">
+                <option>Tất cả trạng thái</option>
+                <option>Hoạt động</option>
+                <option>Lưu trữ</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table table--responsive">
+                <thead>
+                  <tr>
+                    <th scope="col">Người dùng</th>
+                    <th scope="col">Vai trò / lớp</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-selected">
+                    <td>
+                      <span class="table__primary">Minh Anh</span>
+                      <span class="table__sub">minhanh@example.com</span>
+                    </td>
+                    <td data-label="Vai trò / lớp">Học sinh · 10A</td>
+                    <td data-label="Trạng thái"><span class="badge badge--success">Hoạt động</span></td>
+                    <td data-label="Thao tác">
+                      <div class="table__actions">
+                        <button class="btn btn--soft btn--xs" type="button" data-modal-open="demo-modal">Sửa</button>
+                        <button class="btn btn--danger-soft btn--xs" type="button" data-confirm-demo="Minh Anh">Lưu trữ</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="table__primary">Cô Linh</span>
+                      <span class="table__sub">linh@example.com</span>
+                    </td>
+                    <td data-label="Vai trò / lớp">Giáo viên · 10A</td>
+                    <td data-label="Trạng thái"><span class="badge badge--success">Hoạt động</span></td>
+                    <td data-label="Thao tác">
+                      <div class="table__actions">
+                        <button class="btn btn--soft btn--xs" type="button" data-modal-open="demo-modal">Sửa</button>
+                        <button class="btn btn--danger-soft btn--xs" type="button" data-confirm-demo="Cô Linh">Lưu trữ</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="table__primary">Tài khoản mẫu</span>
+                      <span class="table__sub">demo@example.com</span>
+                    </td>
+                    <td data-label="Vai trò / lớp">Học sinh · 11A</td>
+                    <td data-label="Trạng thái"><span class="badge badge--neutral">Lưu trữ</span></td>
+                    <td data-label="Thao tác">
+                      <div class="table__actions">
+                        <button class="btn btn--outline btn--xs" type="button">Xem</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <nav class="pagination" aria-label="Phân trang danh sách">
+              <span class="pagination__info">Hiển thị 3 bản ghi mẫu</span>
+              <ul class="pagination__list">
+                <li><button class="pagination__btn" type="button" disabled aria-label="Trang trước">‹</button></li>
+                <li><button class="pagination__btn is-active" type="button" aria-current="page">1</button></li>
+                <li><button class="pagination__btn" type="button">2</button></li>
+                <li><button class="pagination__btn" type="button" aria-label="Trang sau">›</button></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 6. MODAL, CONFIRM, DROPDOWN, TABS & TOAST -->
+        <section id="interactive" class="section-block">
+          <h2 class="section-block__title">6. Modal, Confirm, Dropdown, Tabs &amp; Toast</h2>
+          <div class="card">
+            <div class="cluster">
+              <button class="btn btn--primary" type="button" data-modal-open="demo-modal">Mở Modal (Focus Trap)</button>
+              <button class="btn btn--danger-soft" type="button" data-confirm-demo="Tài khoản mẫu">Mở Confirm Dialog</button>
+              <button class="btn btn--soft" type="button" data-toast-title="Thành công" data-toast-message="Đã lưu thay đổi thông tin tài khoản." data-toast-type="success">Toast Success</button>
+              <button class="btn btn--outline" type="button" data-toast-title="Cảnh báo" data-toast-message="Phiên làm việc mẫu sắp hết hạn." data-toast-type="warning">Toast Warning</button>
+              <button class="btn btn--outline" type="button" data-toast-title="Lỗi kết nối" data-toast-message="Không thể tải dữ liệu lúc này." data-toast-type="danger">Toast Danger</button>
+              <div class="dropdown">
+                <button class="btn btn--outline dropdown__trigger" type="button" aria-expanded="false" aria-haspopup="menu" data-dropdown-toggle>
+                  Dropdown ▾
+                </button>
+                <div class="dropdown__menu" role="menu" hidden>
+                  <button class="dropdown__item" type="button" role="menuitem" data-toast-message="Đã chọn xem chi tiết" data-toast-type="info">Xem chi tiết</button>
+                  <button class="dropdown__item" type="button" role="menuitem" data-toast-message="Đã chọn chỉnh sửa" data-toast-type="info">Chỉnh sửa</button>
+                  <div class="dropdown__divider"></div>
+                  <button class="dropdown__item dropdown__item--danger" type="button" role="menuitem" data-confirm-demo="bản ghi này">Xóa / Lưu trữ</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabs">
+              <div class="tabs__list" role="tablist" aria-label="Danh mục cấu hình mẫu">
+                <button id="tab-genre" class="tabs__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-genre">Thể loại</button>
+                <button id="tab-level" class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-level">Cấp độ</button>
+                <button id="tab-material" class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-material">Tài liệu</button>
+              </div>
+              <div id="panel-genre" class="tabs__panel" role="tabpanel" aria-labelledby="tab-genre">
+                <p class="text-sm text-secondary mb-0">Dùng phím mũi tên <strong>← / →</strong>, <strong>Home</strong> hoặc <strong>End</strong> khi đang focus vào tab để chuyển tab bằng bàn phím.</p>
+              </div>
+              <div id="panel-level" class="tabs__panel" role="tabpanel" aria-labelledby="tab-level" hidden>
+                <p class="text-sm text-secondary mb-0">Các cấp độ chuẩn: <strong>Cơ bản</strong>, <strong>Trung cấp</strong>, <strong>Nâng cao</strong>.</p>
+              </div>
+              <div id="panel-material" class="tabs__panel" role="tabpanel" aria-labelledby="tab-material" hidden>
+                <p class="text-sm text-secondary mb-0">Tài liệu thư viện hỗ trợ bảng ký hiệu nhạc lý và bài mẫu cao độ.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. BỐ CỤC 4 VAI TRÒ (Khách truy cập, Học sinh, Giáo viên, Quản trị viên) -->
+        <section id="layouts" class="section-block">
+          <h2 class="section-block__title">7. Minh họa bố cục 4 vai trò</h2>
+
+          <!-- Khách truy cập: Header + Hero (nhịp 4/4) + Footer tối -->
+          <div class="demo-layout-preview">
+            <div class="site-shell">
+              <header class="site-header">
+                <div class="container site-header__inner">
+                  <a class="brand" href="../index.html" data-nav-manual="true">
+                    <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+                    <span>MelodEdu</span>
+                  </a>
+                  <nav class="site-nav" aria-label="Menu khách mẫu">
+                    <a class="site-nav__link is-active" aria-current="page" data-nav-manual="true" href="#layouts">Trang chủ</a>
+                    <a class="site-nav__link" data-nav-manual="true" href="#layouts">Khóa học</a>
+                    <a class="site-nav__link" data-nav-manual="true" href="#layouts">Thư viện</a>
+                    <a class="site-nav__link" data-nav-manual="true" href="#layouts">Góp ý</a>
+                  </nav>
+                  <div class="site-header__actions">
+                    <a class="btn btn--ghost site-header__register" href="#layouts">Đăng ký</a>
+                    <a class="btn btn--primary" href="#layouts">Đăng nhập</a>
+                    <button class="site-header__toggle" type="button" aria-label="Mở menu khách" aria-expanded="false" aria-controls="demo-guest-mobile-menu" data-mobile-menu-toggle="demo-guest-mobile-menu">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div id="demo-guest-mobile-menu" class="site-mobile-menu" hidden>
+                  <nav class="site-mobile-menu__nav" aria-label="Menu mobile khách">
+                    <a class="site-mobile-menu__link is-active" data-nav-manual="true" href="#layouts">Trang chủ</a>
+                    <a class="site-mobile-menu__link" data-nav-manual="true" href="#layouts">Khóa học</a>
+                    <a class="site-mobile-menu__link" data-nav-manual="true" href="#layouts">Thư viện</a>
+                    <a class="site-mobile-menu__link" data-nav-manual="true" href="#layouts">Góp ý</a>
+                  </nav>
+                  <div class="site-mobile-menu__actions">
+                    <a class="btn btn--outline" href="#layouts">Đăng ký</a>
+                    <a class="btn btn--primary" href="#layouts">Đăng nhập</a>
+                  </div>
+                </div>
+              </header>
+
+              <div class="site-main">
+                <div class="container">
+                  <div class="hero">
+                    <div>
+                      <span class="hero__eyebrow">Khách truy cập</span>
+                      <h3 class="hero__title">Âm nhạc, dễ học hơn.</h3>
+                      <p class="hero__desc">Khung <code>.site-shell</code> dùng chung cho trang chủ và phân hệ Khách (SV1).</p>
+                      <div class="hero__actions">
+                        <a class="btn btn--primary" href="#cards">Bắt đầu học</a>
+                        <a class="btn btn--white" href="#tables">Khám phá khóa học</a>
+                      </div>
+                    </div>
+                    <div class="beat-meter" aria-label="Minh họa nhịp 4/4">
+                      <div class="beat-meter__header">
+                        <strong>NHỊP 4/4</strong>
+                        <span>♩ = 80 BPM</span>
+                      </div>
+                      <div class="beat-meter__grid">
+                        <span class="beat-meter__beat is-accent">1</span>
+                        <span class="beat-meter__beat">2</span>
+                        <span class="beat-meter__beat">3</span>
+                        <span class="beat-meter__beat">4</span>
+                      </div>
+                      <p class="beat-meter__caption">Mạnh · Nhẹ · Vừa · Nhẹ</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="site-footer">
+                <div class="container site-footer__inner">
+                  <div class="site-footer__brand">
+                    <a class="brand brand--light" href="../index.html" data-nav-manual="true">
+                      <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+                      <span>MelodEdu</span>
+                    </a>
+                    <p class="site-footer__desc">Học âm nhạc từ những nốt đầu tiên. · © 2026 MelodEdu</p>
+                  </div>
+                  <div>
+                    <h4 class="site-footer__title">Khám phá</h4>
+                    <ul class="site-footer__list">
+                      <li><a class="site-footer__link" href="#layouts">Khóa học</a></li>
+                      <li><a class="site-footer__link" href="#layouts">Thư viện bài hát</a></li>
+                      <li><a class="site-footer__link" href="#layouts">Góp ý</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 class="site-footer__title">Hỗ trợ</h4>
+                    <ul class="site-footer__list">
+                      <li><a class="site-footer__link" href="../docs/shared-ui-guide.md">Hướng dẫn sử dụng</a></li>
+                      <li><a class="site-footer__link" href="#layouts">Điều khoản</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </footer>
+            </div>
+          </div>
+
+          <!-- Bảng tóm tắt 3 vai trò Workspace -->
+          <div class="content-grid content-grid--3">
+            <article class="card card--tint-purple">
+              <h3 class="card__title">Học sinh</h3>
+              <p class="text-sm text-secondary mb-0"><code>.app-shell--student</code> · Nhãn: <em>Không gian học</em> · Menu: Tổng quan, Bài học, Luyện tập, Tiến độ, Thư viện, Hồ sơ.</p>
+              <button class="btn btn--soft btn--sm" type="button" data-switch-role="student">Áp dụng lên khung trang</button>
+            </article>
+            <article class="card card--tint-green">
+              <h3 class="card__title">Giáo viên</h3>
+              <p class="text-sm text-secondary mb-0"><code>.app-shell--teacher</code> · Nhãn: <em>Không gian giảng dạy</em> · Menu: Tổng quan, Bài giảng, Bài hát, Chấm bài, Báo cáo, Hồ sơ.</p>
+              <button class="btn btn--outline btn--sm" type="button" data-switch-role="teacher">Áp dụng lên khung trang</button>
+            </article>
+            <article class="card card--tint-amber">
+              <h3 class="card__title">Quản trị viên</h3>
+              <p class="text-sm text-secondary mb-0"><code>.app-shell--admin</code> · Nhãn: <em>Quản trị hệ thống</em> · Menu: Tổng quan, Người dùng, Danh mục, Thông báo, Cài đặt.</p>
+              <button class="btn btn--outline btn--sm" type="button" data-switch-role="admin">Áp dụng lên khung trang</button>
+            </article>
+          </div>
+
+          <!-- Trích đoạn 403 / 404 tối giản -->
+          <div class="card">
+            <div class="error-layout" style="padding-block: var(--space-8);">
+              <p class="error-layout__code" style="font-size: clamp(3rem, 7vw, 4.5rem);">404</p>
+              <h3 class="error-layout__title">Bố cục trang lỗi tối giản (.error-layout)</h3>
+              <p class="error-layout__desc">Dùng chung cho <code>pages/403.html</code> và <code>pages/404.html</code> với header gọn và footer tối ở đáy trang.</p>
+              <div class="error-layout__actions">
+                <a class="btn btn--primary" href="#tokens">Về đầu trang</a>
+                <a class="btn btn--outline" href="../docs/shared-ui-guide.md">Xem hướng dẫn</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation trên Mobile (< 768px) -->
+    <nav id="demo-bottom-nav" class="bottom-nav" aria-label="Điều hướng nhanh mobile">
+      <a class="bottom-nav__item is-active" aria-current="page" data-nav-manual="true" href="#tokens">
+        <span aria-hidden="true">◆</span>
+        <span>Tokens</span>
+      </a>
+      <a class="bottom-nav__item" data-nav-manual="true" href="#forms">
+        <span aria-hidden="true">✎</span>
+        <span>Form</span>
+      </a>
+      <a class="bottom-nav__item" data-nav-manual="true" href="#tables">
+        <span aria-hidden="true">☰</span>
+        <span>Bảng</span>
+      </a>
+      <a class="bottom-nav__item" data-nav-manual="true" href="#layouts">
+        <span aria-hidden="true">⊞</span>
+        <span>Vai trò</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- MODAL MẪU (Focus Trap + Escape + Autofocus) -->
+  <div id="demo-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+      <div class="modal__header">
+        <h2 id="demo-modal-title" class="modal__title">Chỉnh sửa tài khoản (Modal mẫu)</h2>
+        <button class="modal__close" type="button" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <div class="modal__body">
+        <p class="text-sm text-muted mb-0">Thử nhấn <strong>Tab</strong> / <strong>Shift+Tab</strong> để kiểm tra focus trap bên trong hộp thoại, hoặc nhấn <strong>Escape</strong> để đóng và trả focus về nút vừa bấm.</p>
+        <div class="field">
+          <label class="field__label" for="modal-fullname">Họ tên <span class="field__required">*</span></label>
+          <input id="modal-fullname" class="input" type="text" value="Nguyễn Minh Anh" data-modal-autofocus>
+        </div>
+        <div class="field">
+          <label class="field__label" for="modal-role">Vai trò</label>
+          <select id="modal-role" class="select">
+            <option>Học sinh</option>
+            <option>Giáo viên</option>
+            <option>Quản trị viên</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--outline" type="button" data-modal-close>Hủy</button>
+        <button class="btn btn--primary" type="button" id="demo-modal-save">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS dùng chung (classic script, đường dẫn tương đối từ pages/) -->
+  <script defer src="../js/main.js"></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      var ui = window.MelodEduUI;
+      if (!ui) return;
+
+      // 1. Hiển thị kiểm tra đường dẫn tương đối giữa gốc và pages/
+      var pathInfo = document.getElementById("demo-path-info");
+      if (pathInfo) {
+        pathInfo.textContent =
+          "basePath = \"" + ui.getBasePath() + "\" | " +
+          "resolvePath('index.html') = \"" + ui.resolvePath("index.html") + "\" | " +
+          "resolvePath('pages/admin-dashboard.html') = \"" + ui.resolvePath("pages/admin-dashboard.html") + "\"";
+      }
+
+      // 2. Chuyển đổi nhãn vai trò trên khung demo (Học sinh / Giáo viên / Quản trị viên)
+      var roleConfig = {
+        student: {
+          shellClass: "app-shell app-shell--student",
+          label: "Không gian học",
+          avatar: "MA",
+          name: "Minh Anh",
+          breadcrumb: "Học sinh / Shared UI Kit"
+        },
+        teacher: {
+          shellClass: "app-shell app-shell--teacher",
+          label: "Không gian giảng dạy",
+          avatar: "CL",
+          name: "Cô Linh",
+          breadcrumb: "Giáo viên / Shared UI Kit"
+        },
+        admin: {
+          shellClass: "app-shell app-shell--admin",
+          label: "Quản trị hệ thống",
+          avatar: "QH",
+          name: "Quang Huy",
+          breadcrumb: "Quản trị / Shared UI Kit"
+        }
+      };
+
+      var shellEl = document.getElementById("demo-app-shell");
+      var labelEl = document.getElementById("demo-sidebar-label");
+      var avatarEl = document.getElementById("demo-avatar");
+      var nameEl = document.getElementById("demo-user-name");
+      var crumbEl = document.getElementById("demo-breadcrumb");
+
+      var roleButtons = document.querySelectorAll("[data-switch-role]");
+      for (var i = 0; i < roleButtons.length; i++) {
+        roleButtons[i].addEventListener("click", function (event) {
+          var key = event.currentTarget.getAttribute("data-switch-role");
+          var cfg = roleConfig[key];
+          if (!cfg) return;
+
+          shellEl.className = cfg.shellClass;
+          labelEl.textContent = cfg.label;
+          avatarEl.textContent = cfg.avatar;
+          nameEl.textContent = cfg.name;
+          crumbEl.textContent = cfg.breadcrumb;
+
+          // Đồng bộ kiểu nút active trên thanh chuyển vai trò
+          var barBtns = document.querySelectorAll(".demo-role-bar [data-switch-role]");
+          for (var j = 0; j < barBtns.length; j++) {
+            var isMatch = barBtns[j].getAttribute("data-switch-role") === key;
+            barBtns[j].classList.toggle("btn--primary", isMatch);
+            barBtns[j].classList.toggle("btn--outline", !isMatch);
+          }
+
+          ui.toast({
+            title: "Đã chuyển khung vai trò",
+            message: "Đang xem nhãn: " + cfg.label + " (" + cfg.name + ").",
+            type: "info",
+            duration: 2500
+          });
+        });
+      }
+
+      // 3. Demo Confirm Dialog
+      var confirmButtons = document.querySelectorAll("[data-confirm-demo]");
+      for (var k = 0; k < confirmButtons.length; k++) {
+        confirmButtons[k].addEventListener("click", function (event) {
+          var targetName = event.currentTarget.getAttribute("data-confirm-demo");
+          var trigger = event.currentTarget;
+          ui.confirm({
+            title: "Xác nhận lưu trữ",
+            message: "Bạn có chắc muốn lưu trữ " + targetName + "? Hành động này có thể khôi phục sau.",
+            confirmText: "Lưu trữ",
+            cancelText: "Hủy",
+            danger: true,
+            trigger: trigger
+          }).then(function (confirmed) {
+            if (confirmed) {
+              ui.toast({
+                title: "Đã xác nhận",
+                message: "Mô phỏng lưu trữ " + targetName + " thành công.",
+                type: "success"
+              });
+            }
+          });
+        });
+      }
+
+      // 4. Demo Button Loading (2 giây)
+      var loadingBtn = document.getElementById("demo-loading-btn");
+      if (loadingBtn) {
+        loadingBtn.addEventListener("click", function () {
+          ui.setButtonLoading(loadingBtn, true);
+          window.setTimeout(function () {
+            ui.setButtonLoading(loadingBtn, false);
+            ui.toast({
+              title: "Hoàn tất tải",
+              message: "Nút đã trở về trạng thái bình thường.",
+              type: "success"
+            });
+          }, 2000);
+        });
+      }
+
+      // 5. Demo nút Lưu trong Modal
+      var modalSaveBtn = document.getElementById("demo-modal-save");
+      if (modalSaveBtn) {
+        modalSaveBtn.addEventListener("click", function () {
+          ui.closeModal("demo-modal", true);
+          ui.toast({
+            title: "Đã lưu (mô phỏng)",
+            message: "Thông tin tài khoản trong modal đã được cập nhật.",
+            type: "success"
+          });
+        });
+      }
+
+      // 6. Demo đăng xuất từ dropdown
+      var logoutBtn = document.getElementById("demo-logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", function () {
+          ui.confirm({
+            title: "Đăng xuất khỏi phiên mẫu?",
+            message: "Thao tác này chỉ mô phỏng hộp thoại xác nhận trong trang demo.",
+            confirmText: "Đăng xuất",
+            cancelText: "Ở lại",
+            danger: true
+          }).then(function (ok) {
+            if (ok) {
+              ui.toast({ title: "Đã đăng xuất (mô phỏng)", type: "info" });
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

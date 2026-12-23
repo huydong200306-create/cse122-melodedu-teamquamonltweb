@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>403 – Bạn chưa có quyền truy cập | MelodEdu</title>
+  <meta name="description" content="Thông báo từ chối truy cập (403) khi vai trò hiện tại không có quyền mở khu vực này trên MelodEdu.">
+
+  <!-- Google Fonts: Be Vietnam Pro (fallback hệ thống trong css/style.css khi offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS dùng chung -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="site-shell">
+    <!-- Header tối giản theo mockup TASK-26 (Logo trái + nút Trang chủ phải) -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="../index.html">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+
+        <a class="btn btn--outline btn--sm" href="../index.html">Trang chủ</a>
+      </div>
+    </header>
+
+    <!-- Nội dung chính căn giữa -->
+    <main id="main" class="error-layout" aria-labelledby="error-403-title">
+      <p class="error-layout__code" aria-hidden="true">403</p>
+      <h1 id="error-403-title" class="error-layout__title">Bạn chưa có quyền truy cập</h1>
+      <p class="error-layout__desc">
+        Vai trò hiện tại không được phép mở khu vực này. Hãy quay về trang phù hợp hoặc đăng nhập bằng tài khoản được cấp quyền.
+      </p>
+
+      <div class="error-layout__actions">
+        <a id="btn-back-dashboard" class="btn btn--primary" href="../index.html">Về dashboard</a>
+        <a id="btn-relogin" class="btn btn--outline" href="./login.html">Đăng nhập lại</a>
+      </div>
+    </main>
+
+    <!-- Footer tối dùng chung -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <a class="brand brand--light" href="../index.html">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span>MelodEdu</span>
+          </a>
+          <p class="site-footer__desc">Học âm nhạc từ những nốt đầu tiên. · © 2026 MelodEdu</p>
+        </div>
+
+        <nav aria-label="Khám phá">
+          <h2 class="site-footer__title">Khám phá</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="./visitor-music-overview.html">Khóa học</a></li>
+            <li><a class="site-footer__link" href="./visitor-song-preview.html">Thư viện bài hát</a></li>
+            <li><a class="site-footer__link" href="./visitor-music-feedback.html">Góp ý</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Hỗ trợ">
+          <h2 class="site-footer__title">Hỗ trợ</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="./visitor-music-overview.html">Hướng dẫn sử dụng</a></li>
+            <li><a class="site-footer__link" href="./login.html">Đăng nhập hệ thống</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JS dùng chung (classic script) -->
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer>
+    (function () {
+      "use strict";
+
+      var ROLE_DASHBOARDS = {
+        admin: { href: "./admin-dashboard.html", label: "Về dashboard" },
+        teacher: { href: "./teacher-dashboard.html", label: "Về dashboard" },
+        student: { href: "./student-dashboard.html", label: "Về dashboard" }
+      };
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var backBtn = document.getElementById("btn-back-dashboard");
+        var reloginBtn = document.getElementById("btn-relogin");
+        var api = window.MelodEduAPI;
+
+        if (backBtn) {
+          var currentUser = api && typeof api.getCurrentUser === "function"
+            ? api.getCurrentUser()
+            : null;
+          var target = currentUser && ROLE_DASHBOARDS[currentUser.role]
+            ? ROLE_DASHBOARDS[currentUser.role]
+            : { href: "../index.html", label: "Về trang chủ" };
+
+          backBtn.setAttribute("href", target.href);
+          backBtn.textContent = target.label;
+        }
+
+        if (reloginBtn) {
+          reloginBtn.addEventListener("click", function () {
+            if (api && typeof api.logout === "function") {
+              api.logout();
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

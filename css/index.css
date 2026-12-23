@@ -1,0 +1,247 @@
+/* ==========================================================================
+   MelodEdu – Trang chủ (TASK-19)
+   Nhánh: feature/task-19-index
+   Phụ trách: Nguyễn Ngọc Khánh (SV1)
+   Lưu ý: Chỉ bổ sung quy tắc riêng cho index.html, sử dụng Design Tokens từ
+          css/style.css và không chỉnh sửa các tệp CSS dùng chung.
+   ========================================================================== */
+
+/* --- Hero Beat Meter interactive controls --- */
+.beat-meter__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-dark-border);
+  color: var(--color-dark-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.beat-meter__toggle:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-dark-text);
+}
+
+.beat-meter__toggle.is-playing {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-accent);
+  color: var(--color-dark-text);
+}
+
+.beat-meter__toggle-icon {
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+.beat-meter__beat {
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.beat-meter__beat:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.beat-meter__beat.is-current {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+  transform: scale(1.04);
+}
+
+/* --- 3 thẻ "Học bằng cách trải nghiệm" --- */
+.feature-card {
+  gap: var(--space-4);
+}
+
+.feature-card__thumb {
+  padding: var(--space-3);
+}
+
+.feature-card__art {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+
+.feature-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* --- 3 thẻ "Không gian dành cho bạn" --- */
+.role-card {
+  padding: var(--space-5);
+}
+
+.role-card__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.role-card__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.role-card__title {
+  margin: 0 0 2px;
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.role-card__desc {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.role-card__btn {
+  flex-shrink: 0;
+}
+
+/* --- Khu vực Học liệu & Bài hát mẫu từ db.json --- */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.section-head__desc {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.section-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sample-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.sample-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sample-card__meta-tag {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.sample-card__title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  line-height: var(--leading-snug);
+}
+
+.sample-card__summary {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  flex: 1 1 auto;
+}
+
+.sample-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+.sample-card__extra {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.sample-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sample-state {
+  grid-column: 1 / -1;
+}
+
+/* --- Footer linh hoạt khớp mockup Desktop & Mobile --- */
+.site-footer__link-btn {
+  padding: 0;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.site-footer__desc--mobile,
+.site-footer__mobile-links,
+.site-footer__mobile-copy {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .role-card {
+    padding: var(--space-4);
+  }
+
+  .role-card__row {
+    gap: var(--space-3);
+  }
+
+  .site-footer__col,
+  .site-footer__desc--desktop {
+    display: none;
+  }
+
+  .site-footer__desc--mobile {
+    display: block;
+    margin-top: var(--space-3);
+  }
+
+  .site-footer__mobile-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-dark-text-muted);
+  }
+
+  .site-footer__mobile-copy {
+    display: block;
+    margin-top: var(--space-5);
+    font-size: var(--text-xs);
+    color: var(--color-dark-text-muted);
+  }
+}

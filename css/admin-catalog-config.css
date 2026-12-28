@@ -1,0 +1,76 @@
+/* ==========================================================================
+   MelodEdu – Admin Catalog & Materials Config Styles (TASK-18)
+   Phụ trách: Đồng Duy Quang Huy (SV3)
+   Chỉ bổ sung các quy tắc cục bộ nhỏ cho trang Cấu hình danh mục & học liệu,
+   tái sử dụng toàn bộ Design Tokens từ css/style.css.
+   ========================================================================== */
+
+.admin-demo-banner {
+  align-items: center;
+}
+
+.admin-help-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.catalog-form-card {
+  position: sticky;
+  top: calc(var(--topbar-height) + var(--space-5));
+}
+
+.catalog-form-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.catalog-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.level-card {
+  gap: var(--space-3);
+}
+
+.level-card__desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  flex: 1 0 auto;
+}
+
+.level-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.level-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 1023px) {
+  .catalog-form-card {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-demo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

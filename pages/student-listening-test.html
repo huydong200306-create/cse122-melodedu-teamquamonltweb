@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện nghe cao độ &amp; nhịp – MelodEdu</title>
+  <meta
+    name="description"
+    content="Luyện nghe cao độ, nhận biết quãng âm bằng Web Audio API, chấm phản hồi tức thì và luyện gõ nhịp trực quan 4/4, 3/4, 2/4 trên MelodEdu."
+  >
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--student">
+    <!-- SIDEBAR HỌC SINH -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng không gian học">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu" data-sidebar-close>×</button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Không gian học</p>
+        <ul class="sidebar__nav">
+          <li><a class="sidebar__link" href="./student-dashboard.html"><span class="sidebar__icon" aria-hidden="true">⌂</span><span>Tổng quan</span></a></li>
+          <li><a class="sidebar__link" href="./visitor-music-overview.html"><span class="sidebar__icon" aria-hidden="true">▤</span><span>Bài học</span></a></li>
+          <li><a class="sidebar__link" href="./student-note-piano.html"><span class="sidebar__icon" aria-hidden="true">♪</span><span>Luyện tập</span></a></li>
+          <li><a class="sidebar__link is-active" aria-current="page" href="./student-listening-test.html"><span class="sidebar__icon" aria-hidden="true">◷</span><span>Tiến độ</span></a></li>
+          <li><a class="sidebar__link" href="./student-song-library.html"><span class="sidebar__icon" aria-hidden="true">♫</span><span>Thư viện</span></a></li>
+          <li><a class="sidebar__link" href="./profile.html"><span class="sidebar__icon" aria-hidden="true">☺</span><span>Hồ sơ</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <a class="sidebar__help" href="./student-note-piano.html">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Mở bàn phím Piano ôn nốt</span>
+        </a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="app-sidebar" data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <a class="brand topbar__mobile-brand" href="../index.html">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+            <span>MelodEdu</span>
+          </a>
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Luyện nghe cao độ</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a class="topbar__notif" href="./notifications.html" aria-label="Xem thông báo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="topbar__notif-dot" aria-hidden="true"></span>
+          </a>
+          <div class="dropdown">
+            <button class="topbar__user dropdown__trigger" type="button" aria-expanded="false" aria-haspopup="menu" data-dropdown-toggle>
+              <span id="topbar-avatar" class="avatar" aria-hidden="true">MA</span>
+              <span id="topbar-user-name" class="topbar__user-name">Minh Anh</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="./profile.html">Hồ sơ học sinh</a>
+              <a class="dropdown__item" role="menuitem" href="./student-dashboard.html">Bảng điều khiển</a>
+              <div class="dropdown__divider"></div>
+              <button id="topbar-logout-btn" class="dropdown__item dropdown__item--danger" type="button" role="menuitem">Đăng xuất phiên thử</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="main-content">
+        <!-- Banner kích hoạt phiên Học sinh -->
+        <div id="student-auth-banner" class="alert alert--info student-auth-banner" role="status" hidden>
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Chưa đăng nhập phiên Học sinh</strong>
+            <span>Kích hoạt nhanh phiên mẫu <code>minhanh.student@melodedu.demo</code> để nộp bài luyện nghe và lưu lịch sử điểm.</span>
+          </div>
+          <div class="student-auth-banner__actions">
+            <button type="button" id="btn-activate-student" class="btn btn--primary btn--sm">Kích hoạt phiên Học sinh</button>
+            <a href="./login.html" class="btn btn--outline btn--sm">Đăng nhập</a>
+          </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Luyện nghe cao độ</h1>
+            <p class="page-header__desc">Nghe đoạn âm, chọn đáp án và kiểm tra khả năng cảm âm.</p>
+          </div>
+          <div class="page-header__actions">
+            <span id="exam-status-badge" class="badge badge--purple badge--pill">Đang làm bài</span>
+          </div>
+        </div>
+
+        <!-- 2 Tab chế độ -->
+        <div class="tabs student-tabs">
+          <div class="tabs__list" role="tablist" aria-label="Chế độ luyện nghe và luyện nhịp">
+            <button type="button" id="tab-pitch" class="tabs__tab is-active" role="tab" aria-selected="true" aria-controls="panel-pitch">
+              Luyện nghe cao độ
+            </button>
+            <button type="button" id="tab-rhythm" class="tabs__tab" role="tab" aria-selected="false" aria-controls="panel-rhythm">
+              Timer gõ nhịp trực quan
+            </button>
+          </div>
+
+          <!-- TAB 1: LUYỆN NGHE CAO ĐỘ -->
+          <section id="panel-pitch" class="tabs__panel" role="tabpanel" aria-labelledby="tab-pitch">
+            <div class="listening-stage">
+              <!-- Chọn đề luyện nghe -->
+              <div class="listening-exam-bar">
+                <label class="listening-exam-bar__label" for="exam-select">Chọn bài kiểm tra luyện nghe:</label>
+                <select id="exam-select" class="select student-select listening-exam-bar__select" aria-label="Chọn bài kiểm tra luyện nghe"></select>
+              </div>
+
+              <!-- Trạng thái Loading -->
+              <div id="exam-loading" class="card state-panel state-skeleton-card" aria-busy="true">
+                <div class="skeleton skeleton--title"></div>
+                <div class="skeleton skeleton--block"></div>
+                <div class="skeleton skeleton--line"></div>
+              </div>
+
+              <!-- Trạng thái Lỗi -->
+              <div id="exam-error" class="alert alert--danger state-panel" role="alert" hidden>
+                <span class="alert__icon" aria-hidden="true">!</span>
+                <div class="alert__content">
+                  <strong class="alert__title">Không thể tải đề luyện nghe</strong>
+                  <span id="exam-error-msg">Vui lòng kiểm tra kết nối máy chủ cục bộ (Live Server) và thử lại.</span>
+                </div>
+                <button type="button" id="btn-exam-retry" class="btn btn--outline btn--sm">Thử tải lại</button>
+              </div>
+
+              <!-- Trạng thái Rỗng -->
+              <div id="exam-empty" class="empty-state empty-state--centered state-panel" hidden>
+                <h2 class="empty-state__title">Chưa có đề luyện nghe công khai</h2>
+                <p class="empty-state__desc">Hiện chưa có bài kiểm tra luyện nghe nào ở trạng thái published.</p>
+              </div>
+
+              <!-- Bố cục làm bài 2 cột -->
+              <div id="exam-workspace" class="content-grid content-grid--asymmetric state-panel" hidden>
+                <!-- Cột trái: Câu hỏi & Waveform Player -->
+                <div class="card listening-stage">
+                  <div>
+                    <div class="progress__header">
+                      <h2 id="question-counter" class="card__title">Câu 1 / 3</h2>
+                      <span id="question-progress-pct" class="badge badge--purple">33%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress__header">
+                        <span class="progress__value">Tiến độ bài kiểm tra</span>
+                      </div>
+                      <div class="progress__track" role="progressbar" id="question-progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33">
+                        <div id="question-progress-fill" class="progress__fill" style="width: 33%;"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p id="question-prompt" class="listening-question-prompt">
+                    Hai nốt trong đoạn âm tạo thành quãng nào?
+                  </p>
+
+                  <!-- Trình phát Web Audio + Sóng âm -->
+                  <div class="audio-wave-box">
+                    <div class="audio-wave-box__top">
+                      <button type="button" id="btn-play-audio" class="audio-wave-box__play" aria-label="Phát đoạn âm câu hỏi hiện tại">
+                        ▶
+                      </button>
+                      <div class="audio-wave-box__meta">
+                        <span id="audio-clip-title" class="audio-wave-box__title">Đoạn âm 01</span>
+                        <span id="audio-clip-sub" class="audio-wave-box__sub">Nhấn nút phát để nghe qua Web Audio API</span>
+                      </div>
+                    </div>
+
+                    <div id="audio-waveform" class="audio-waveform" aria-hidden="true"></div>
+
+                    <div class="audio-wave-box__foot">
+                      <span id="audio-status-label">Sẵn sàng phát</span>
+                      <span>Âm lượng 70%</span>
+                    </div>
+                  </div>
+
+                  <!-- Đáp án trắc nghiệm -->
+                  <div id="quiz-options" class="quiz-options" role="radiogroup" aria-label="Các phương án trả lời"></div>
+
+                  <!-- Phản hồi tức thì & Validation -->
+                  <div id="quiz-feedback" class="student-feedback" role="status" aria-live="polite" hidden></div>
+
+                  <!-- Nút thao tác câu hỏi -->
+                  <div class="listening-actions">
+                    <button type="button" id="btn-replay-audio" class="btn btn--outline">▶ Nghe đoạn âm</button>
+                    <button type="button" id="btn-prev-question" class="btn btn--ghost">‹ Câu trước</button>
+                    <button type="button" id="btn-next-question" class="btn btn--primary">Câu tiếp theo ›</button>
+                  </div>
+                </div>
+
+                <!-- Cột phải: Thông tin đề, đồng hồ & Nộp bài -->
+                <aside class="card exam-sidebar-card" aria-label="Thông tin bài kiểm tra và nộp bài">
+                  <div>
+                    <h2 id="exam-sidebar-title" class="card__title">Bài luyện nghe 01</h2>
+                    <span id="exam-level-badge" class="badge badge--success">Cơ bản</span>
+                  </div>
+
+                  <div class="progress">
+                    <div class="exam-timer-row">
+                      <span class="text-muted">Thời gian còn lại</span>
+                      <span id="exam-timer-text" class="exam-timer-value">05:00</span>
+                    </div>
+                    <div class="progress__track">
+                      <div id="exam-timer-fill" class="progress__fill" style="width: 100%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="field__label">Câu hỏi</p>
+                    <div id="exam-nav-pills" class="exam-nav-pills"></div>
+                  </div>
+
+                  <div class="exam-note-box">
+                    Có thể nghe lại đoạn âm nhiều lần trước khi nộp. Kết quả sau khi nộp sẽ được lưu vào lịch sử với trạng thái <strong>Chờ chấm</strong>.
+                  </div>
+
+                  <button type="button" id="btn-submit-exam" class="btn btn--primary btn--block">
+                    Nộp bài
+                  </button>
+                </aside>
+              </div>
+
+              <!-- Lịch sử bài đã nộp -->
+              <section class="section-block" aria-labelledby="history-heading">
+                <div class="card">
+                  <div class="card__header">
+                    <div>
+                      <h2 id="history-heading" class="card__title">Lịch sử bài đã nộp</h2>
+                      <p class="card__subtitle">Theo dõi trạng thái chờ chấm và điểm số bài luyện nghe của bạn.</p>
+                    </div>
+                    <span id="history-count-badge" class="badge badge--neutral">0 bài</span>
+                  </div>
+
+                  <div id="history-empty" class="empty-state empty-state--centered state-panel" hidden>
+                    <h3 class="empty-state__title">Chưa có bài nộp nào</h3>
+                    <p class="empty-state__desc">Hoàn thành bài luyện nghe ở trên và bấm "Nộp bài" để lưu lịch sử tại đây.</p>
+                  </div>
+
+                  <div id="history-table-wrap" class="table-wrap" hidden>
+                    <table class="table table--responsive">
+                      <thead>
+                        <tr>
+                          <th>Bài luyện nghe</th>
+                          <th>Thời gian nộp</th>
+                          <th>Trạng thái</th>
+                          <th>Điểm số</th>
+                          <th>Nhận xét giáo viên</th>
+                        </tr>
+                      </thead>
+                      <tbody id="history-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- TAB 2: TIMER GÕ NHỊP TRỰC QUAN -->
+          <section id="panel-rhythm" class="tabs__panel" role="tabpanel" aria-labelledby="tab-rhythm" hidden>
+            <div class="card rhythm-stage">
+              <div class="card__header">
+                <div>
+                  <h2 class="card__title">Timer gõ nhịp trực quan</h2>
+                  <p class="card__subtitle">Chọn loại nhịp, tốc độ BPM và gõ đều tay theo đèn phách Mạnh – Nhẹ – Vừa – Nhẹ.</p>
+                </div>
+                <span id="rhythm-status-badge" class="badge badge--purple">Sẵn sàng</span>
+              </div>
+
+              <div class="rhythm-controls-grid">
+                <div class="field">
+                  <label class="field__label" for="rhythm-signature">Loại nhịp</label>
+                  <select id="rhythm-signature" class="select student-select">
+                    <option value="4" selected>Nhịp 4/4 (Mạnh · Nhẹ · Vừa · Nhẹ)</option>
+                    <option value="3">Nhịp 3/4 (Mạnh · Nhẹ · Nhẹ)</option>
+                    <option value="2">Nhịp 2/4 (Mạnh · Nhẹ)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="rhythm-bpm">Tốc độ: <strong id="rhythm-bpm-val">80 BPM</strong></label>
+                  <input id="rhythm-bpm" type="range" min="60" max="120" step="4" value="80">
+                </div>
+              </div>
+
+              <div class="rhythm-meter-panel">
+                <div class="beat-meter__header">
+                  <strong id="rhythm-panel-title">NHỊP 4/4</strong>
+                  <span id="rhythm-panel-bpm">♩ = 80 BPM</span>
+                </div>
+
+                <div id="rhythm-lights" class="rhythm-lights" style="--beat-count: 4;"></div>
+
+                <div class="listening-actions">
+                  <button type="button" id="btn-rhythm-toggle" class="btn btn--primary">▶ Bắt đầu gõ nhịp</button>
+                  <button type="button" id="btn-rhythm-tap" class="btn btn--white">🥁 Gõ theo nhịp (Space)</button>
+                  <button type="button" id="btn-rhythm-reset" class="btn btn--ghost" style="color: var(--color-dark-text-muted);">Đặt lại điểm đo</button>
+                </div>
+              </div>
+
+              <div class="rhythm-tap-zone" aria-live="polite">
+                <div class="rhythm-tap-stats">
+                  <div class="rhythm-stat">
+                    <span class="rhythm-stat__label">Số lần gõ</span>
+                    <span id="tap-count-val" class="rhythm-stat__value">0</span>
+                  </div>
+                  <div class="rhythm-stat">
+                    <span class="rhythm-stat__label">Nhịp đo được</span>
+                    <span id="tap-bpm-val" class="rhythm-stat__value">—</span>
+                  </div>
+                  <div class="rhythm-stat">
+                    <span class="rhythm-stat__label">Độ đều tay</span>
+                    <span id="tap-accuracy-val" class="rhythm-stat__value">—</span>
+                  </div>
+                </div>
+                <span id="tap-feedback-badge" class="badge badge--neutral">Hãy bật nhịp và bấm "Gõ theo nhịp" đều tay</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- BOTTOM NAV MOBILE -->
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh di động">
+      <a class="bottom-nav__item" href="./student-dashboard.html"><span>⌂</span><span>Tổng quan</span></a>
+      <a class="bottom-nav__item" href="./visitor-music-overview.html"><span>▤</span><span>Bài học</span></a>
+      <a class="bottom-nav__item" href="./student-note-piano.html"><span>♪</span><span>Luyện tập</span></a>
+      <a class="bottom-nav__item is-active" aria-current="page" href="./student-listening-test.html"><span>◷</span><span>Tiến độ</span></a>
+    </nav>
+  </div>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/audio.js"></script>
+  <script defer src="../js/pages/student-listening-test.js"></script>
+</body>
+</html>

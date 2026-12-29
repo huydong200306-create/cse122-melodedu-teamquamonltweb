@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân – MelodEdu</title>
+  <meta
+    name="description"
+    content="Quản lý thông tin hồ sơ cá nhân, cập nhật họ tên, số điện thoại, giới thiệu bản thân và theo dõi tiến độ học tập trên MelodEdu."
+  >
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--student">
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng không gian học">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu" data-sidebar-close>×</button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Không gian học</p>
+        <ul class="sidebar__nav">
+          <li><a class="sidebar__link" href="./student-dashboard.html"><span class="sidebar__icon" aria-hidden="true">⌂</span><span>Tổng quan</span></a></li>
+          <li><a class="sidebar__link" href="./visitor-music-overview.html"><span class="sidebar__icon" aria-hidden="true">▤</span><span>Bài học</span></a></li>
+          <li><a class="sidebar__link" href="./student-note-piano.html"><span class="sidebar__icon" aria-hidden="true">♪</span><span>Luyện tập</span></a></li>
+          <li><a class="sidebar__link" href="./student-listening-test.html"><span class="sidebar__icon" aria-hidden="true">◷</span><span>Tiến độ</span></a></li>
+          <li><a class="sidebar__link" href="./student-song-library.html"><span class="sidebar__icon" aria-hidden="true">♫</span><span>Thư viện</span></a></li>
+          <li><a class="sidebar__link is-active" aria-current="page" href="./profile.html"><span class="sidebar__icon" aria-hidden="true">☺</span><span>Hồ sơ</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <a class="sidebar__help" href="./student-note-piano.html">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Hướng dẫn sử dụng MelodEdu</span>
+        </a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="app-sidebar" data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <a class="brand topbar__mobile-brand" href="../index.html">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+            <span>MelodEdu</span>
+          </a>
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Hồ sơ</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a class="topbar__notif" href="./notifications.html" aria-label="Xem thông báo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="topbar__notif-dot" aria-hidden="true"></span>
+          </a>
+          <div class="dropdown">
+            <button class="topbar__user dropdown__trigger" type="button" aria-expanded="false" aria-haspopup="menu" data-dropdown-toggle>
+              <span id="topbar-avatar" class="avatar" aria-hidden="true">MA</span>
+              <span id="topbar-user-name" class="topbar__user-name">Minh Anh</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="./student-dashboard.html">Bảng điều khiển</a>
+              <a class="dropdown__item" role="menuitem" href="./settings.html">Cài đặt</a>
+              <div class="dropdown__divider"></div>
+              <button id="topbar-logout-btn" class="dropdown__item dropdown__item--danger" type="button" role="menuitem">Đăng xuất phiên thử</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="main-content">
+        <!-- Banner kích hoạt phiên Học sinh -->
+        <div id="student-auth-banner" class="alert alert--info student-auth-banner" role="status" hidden>
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Chưa đăng nhập phiên Học sinh</strong>
+            <span>Kích hoạt nhanh tài khoản <code>minhanh.student@melodedu.demo</code> để chỉnh sửa và lưu thay đổi hồ sơ cá nhân.</span>
+          </div>
+          <div class="student-auth-banner__actions">
+            <button type="button" id="btn-activate-student" class="btn btn--primary btn--sm">Kích hoạt phiên Học sinh</button>
+            <a href="./login.html" class="btn btn--outline btn--sm">Đăng nhập</a>
+          </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Hồ sơ cá nhân</h1>
+            <p class="page-header__desc">Quản lý thông tin tài khoản và theo dõi tiến độ học tập của bạn.</p>
+          </div>
+        </div>
+
+        <!-- Trạng thái Loading -->
+        <div id="profile-loading" class="card state-panel state-skeleton-card" aria-busy="true">
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--block"></div>
+        </div>
+
+        <!-- Trạng thái Lỗi -->
+        <div id="profile-error" class="alert alert--danger state-panel" role="alert" hidden>
+          <span class="alert__icon" aria-hidden="true">!</span>
+          <div class="alert__content">
+            <strong class="alert__title">Không thể tải thông tin hồ sơ</strong>
+            <span id="profile-error-msg">Vui lòng kiểm tra kết nối Live Server và thử lại.</span>
+          </div>
+          <button type="button" id="btn-profile-retry" class="btn btn--outline btn--sm">Thử tải lại</button>
+        </div>
+
+        <!-- Nội dung chính Hồ sơ -->
+        <div id="profile-content" class="site-main__stack" hidden>
+          <!-- Banner đại diện người dùng -->
+          <section class="card profile-banner" aria-label="Thông tin tóm tắt tài khoản">
+            <div id="profile-avatar" class="profile-banner__avatar" aria-hidden="true">MA</div>
+            <div class="profile-banner__info">
+              <h2 id="profile-display-name" class="profile-banner__name">Minh Anh</h2>
+              <p id="profile-role-class" class="profile-banner__meta">Học sinh · Lớp 10A</p>
+              <div class="profile-banner__badges">
+                <span id="profile-status-badge" class="badge badge--success">Đang hoạt động</span>
+                <span id="profile-email-badge" class="badge badge--neutral">minhanh.student@melodedu.demo</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="content-grid content-grid--asymmetric">
+            <!-- Form cập nhật hồ sơ -->
+            <section class="card" aria-labelledby="profile-form-heading">
+              <div class="card__header">
+                <h2 id="profile-form-heading" class="card__title">Thông tin cá nhân</h2>
+              </div>
+
+              <form id="profile-form" class="profile-form" novalidate>
+                <div class="field">
+                  <label class="field__label" for="input-fullname">Họ và tên <span aria-hidden="true">*</span></label>
+                  <input id="input-fullname" class="input" type="text" required autocomplete="name" placeholder="Nhập họ và tên của bạn">
+                  <span id="error-fullname" class="field__error" role="alert" hidden></span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-email">Email tài khoản</label>
+                  <input id="input-email" class="input" type="email" disabled readonly>
+                  <span class="field__hint">Email định danh tài khoản không thể thay đổi trực tiếp.</span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-phone">Số điện thoại</label>
+                  <input id="input-phone" class="input" type="tel" autocomplete="tel" placeholder="Ví dụ: 0900000004">
+                  <span id="error-phone" class="field__error" role="alert" hidden></span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="input-bio">Giới thiệu bản thân &amp; mục tiêu luyện tập</label>
+                  <textarea id="input-bio" class="textarea" rows="4" placeholder="Chia sẻ mục tiêu học âm nhạc của bạn..."></textarea>
+                  <span id="error-bio" class="field__error" role="alert" hidden></span>
+                </div>
+
+                <div class="profile-form__actions">
+                  <button type="submit" id="btn-save-profile" class="btn btn--primary">Lưu thay đổi</button>
+                  <button type="button" id="btn-cancel-profile" class="btn btn--outline">Hủy</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Cột phải: Tiến độ của bạn -->
+            <aside class="card exam-sidebar-card" aria-label="Tiến độ học tập của bạn">
+              <h2 class="card__title">Tiến độ của bạn</h2>
+
+              <div class="stat-card stat-card--purple">
+                <span class="stat-card__label">Bài luyện nghe đã nộp</span>
+                <span id="profile-stat-subs" class="stat-card__value">0</span>
+                <span id="profile-stat-meta" class="stat-card__meta">Đồng bộ từ kho bài nộp</span>
+              </div>
+
+              <div class="dashboard-skill-list">
+                <div class="progress">
+                  <div class="progress__header">
+                    <span class="progress__label">Đọc nốt</span>
+                    <span class="progress__value">80%</span>
+                  </div>
+                  <div class="progress__track">
+                    <div class="progress__fill" style="width: 80%;"></div>
+                  </div>
+                </div>
+
+                <div class="progress">
+                  <div class="progress__header">
+                    <span class="progress__label">Luyện nghe</span>
+                    <span class="progress__value">70%</span>
+                  </div>
+                  <div class="progress__track">
+                    <div class="progress__fill progress__fill--success" style="width: 70%;"></div>
+                  </div>
+                </div>
+
+                <div class="progress">
+                  <div class="progress__header">
+                    <span class="progress__label">Gõ nhịp</span>
+                    <span class="progress__value">75%</span>
+                  </div>
+                  <div class="progress__track">
+                    <div class="progress__fill progress__fill--warning" style="width: 75%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exam-note-box">
+                Bạn có thể chỉnh sửa họ tên, số điện thoại và giới thiệu bản thân; không thể tự thay đổi vai trò tài khoản.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh di động">
+      <a class="bottom-nav__item" href="./student-dashboard.html"><span>⌂</span><span>Tổng quan</span></a>
+      <a class="bottom-nav__item" href="./student-note-piano.html"><span>♪</span><span>Luyện tập</span></a>
+      <a class="bottom-nav__item" href="./student-song-library.html"><span>♫</span><span>Thư viện</span></a>
+      <a class="bottom-nav__item is-active" aria-current="page" href="./profile.html"><span>☺</span><span>Hồ sơ</span></a>
+    </nav>
+  </div>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/pages/profile.js"></script>
+</body>
+</html>

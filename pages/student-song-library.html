@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư viện bài hát – MelodEdu</title>
+  <meta
+    name="description"
+    content="Thư viện bài hát học sinh MelodEdu: tìm kiếm, lọc theo thể loại và cấp độ, đánh dấu yêu thích, nghe thử chuỗi giai điệu qua Web Audio API và chuyển sang bàn phím Piano."
+  >
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--student">
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng không gian học">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu" data-sidebar-close>×</button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Không gian học</p>
+        <ul class="sidebar__nav">
+          <li><a class="sidebar__link" href="./student-dashboard.html"><span class="sidebar__icon" aria-hidden="true">⌂</span><span>Tổng quan</span></a></li>
+          <li><a class="sidebar__link" href="./visitor-music-overview.html"><span class="sidebar__icon" aria-hidden="true">▤</span><span>Bài học</span></a></li>
+          <li><a class="sidebar__link" href="./student-note-piano.html"><span class="sidebar__icon" aria-hidden="true">♪</span><span>Luyện tập</span></a></li>
+          <li><a class="sidebar__link" href="./student-listening-test.html"><span class="sidebar__icon" aria-hidden="true">◷</span><span>Tiến độ</span></a></li>
+          <li><a class="sidebar__link is-active" aria-current="page" href="./student-song-library.html"><span class="sidebar__icon" aria-hidden="true">♫</span><span>Thư viện</span></a></li>
+          <li><a class="sidebar__link" href="./profile.html"><span class="sidebar__icon" aria-hidden="true">☺</span><span>Hồ sơ</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <a class="sidebar__help" href="./student-note-piano.html">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Thực hành trên bàn phím Piano</span>
+        </a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="app-sidebar" data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <a class="brand topbar__mobile-brand" href="../index.html">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">♪</span>
+            <span>MelodEdu</span>
+          </a>
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Thư viện</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a class="topbar__notif" href="./notifications.html" aria-label="Xem thông báo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="topbar__notif-dot" aria-hidden="true"></span>
+          </a>
+          <div class="dropdown">
+            <button class="topbar__user dropdown__trigger" type="button" aria-expanded="false" aria-haspopup="menu" data-dropdown-toggle>
+              <span id="topbar-avatar" class="avatar" aria-hidden="true">MA</span>
+              <span id="topbar-user-name" class="topbar__user-name">Minh Anh</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="./profile.html">Hồ sơ học sinh</a>
+              <a class="dropdown__item" role="menuitem" href="./student-dashboard.html">Bảng điều khiển</a>
+              <div class="dropdown__divider"></div>
+              <button id="topbar-logout-btn" class="dropdown__item dropdown__item--danger" type="button" role="menuitem">Đăng xuất phiên thử</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="main-content">
+        <!-- Banner kích hoạt phiên Học sinh -->
+        <div id="student-auth-banner" class="alert alert--info student-auth-banner" role="status" hidden>
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Chưa đăng nhập phiên Học sinh</strong>
+            <span>Kích hoạt nhanh phiên mẫu <code>minhanh.student@melodedu.demo</code> để đồng bộ không gian học tập của bạn.</span>
+          </div>
+          <div class="student-auth-banner__actions">
+            <button type="button" id="btn-activate-student" class="btn btn--primary btn--sm">Kích hoạt phiên Học sinh</button>
+            <a href="./login.html" class="btn btn--outline btn--sm">Đăng nhập</a>
+          </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Thư viện bài hát</h1>
+            <p class="page-header__desc">Tìm bản nhạc phù hợp với cấp độ luyện tập, nghe thử giai điệu và luyện trên bàn phím Piano.</p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" id="btn-quick-fav-filter" class="btn btn--outline">
+              ♥ Yêu thích (<span id="fav-count-header">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar tìm kiếm & bộ lọc -->
+        <div class="toolbar">
+          <div class="search-box">
+            <label class="sr-only" for="song-search">Tìm bài hát hoặc tác giả</label>
+            <input id="song-search" class="input" type="search" placeholder="Tìm bài hát hoặc tác giả...">
+          </div>
+          <select id="filter-genre" class="select student-select toolbar__select" aria-label="Lọc theo thể loại">
+            <option value="">Tất cả thể loại</option>
+          </select>
+          <select id="filter-level" class="select student-select toolbar__select" aria-label="Lọc theo cấp độ">
+            <option value="">Tất cả cấp độ</option>
+          </select>
+          <button type="button" id="btn-clear-filters" class="btn btn--ghost btn--sm">Xóa lọc</button>
+        </div>
+
+        <!-- Tab Tất cả / Yêu thích -->
+        <div class="tabs student-tabs">
+          <div class="tabs__list" role="tablist" aria-label="Phân loại thư viện bài hát">
+            <button type="button" id="tab-all-songs" class="tabs__tab is-active" role="tab" aria-selected="true" data-filter-tab="all">
+              Tất cả bài hát
+            </button>
+            <button type="button" id="tab-fav-songs" class="tabs__tab" role="tab" aria-selected="false" data-filter-tab="favorites">
+              Yêu thích
+            </button>
+          </div>
+        </div>
+
+        <div class="piano-stage__meta">
+          <span id="songs-result-count" class="text-xs text-muted">Đang tải thư viện bài hát...</span>
+          <span id="songs-playing-banner" class="badge badge--purple" hidden>Đang phát giai điệu...</span>
+        </div>
+
+        <!-- Trạng thái Loading -->
+        <div id="songs-loading" class="state-panel state-skeleton-grid" aria-busy="true">
+          <div class="card state-skeleton-card">
+            <div class="skeleton skeleton--block"></div>
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--line"></div>
+          </div>
+          <div class="card state-skeleton-card">
+            <div class="skeleton skeleton--block"></div>
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--line"></div>
+          </div>
+          <div class="card state-skeleton-card">
+            <div class="skeleton skeleton--block"></div>
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--line"></div>
+          </div>
+        </div>
+
+        <!-- Trạng thái Lỗi -->
+        <div id="songs-error" class="alert alert--danger state-panel" role="alert" hidden>
+          <span class="alert__icon" aria-hidden="true">!</span>
+          <div class="alert__content">
+            <strong class="alert__title">Không thể tải thư viện bài hát</strong>
+            <span id="songs-error-msg">Vui lòng kiểm tra kết nối Live Server và thử lại.</span>
+          </div>
+          <button type="button" id="btn-songs-retry" class="btn btn--outline btn--sm">Thử tải lại</button>
+        </div>
+
+        <!-- Trạng thái Rỗng -->
+        <div id="songs-empty" class="empty-state empty-state--centered state-panel" hidden>
+          <h2 class="empty-state__title">Không tìm thấy bài hát phù hợp</h2>
+          <p class="empty-state__desc">Hãy thử từ khóa khác, bỏ bộ lọc thể loại/cấp độ hoặc thêm bài hát vào danh sách yêu thích.</p>
+          <button type="button" id="btn-songs-reset-empty" class="btn btn--soft btn--sm">Hiển thị tất cả bài hát</button>
+        </div>
+
+        <!-- Lưới thẻ bài hát -->
+        <div id="songs-grid" class="media-grid" aria-live="polite" hidden></div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh di động">
+      <a class="bottom-nav__item" href="./student-dashboard.html"><span>⌂</span><span>Tổng quan</span></a>
+      <a class="bottom-nav__item" href="./visitor-music-overview.html"><span>▤</span><span>Bài học</span></a>
+      <a class="bottom-nav__item" href="./student-note-piano.html"><span>♪</span><span>Luyện tập</span></a>
+      <a class="bottom-nav__item is-active" aria-current="page" href="./student-song-library.html"><span>♫</span><span>Thư viện</span></a>
+    </nav>
+  </div>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/audio.js"></script>
+  <script defer src="../js/pages/student-song-library.js"></script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý người dùng – Quản trị viên | MelodEdu</title>
+  <meta
+    name="description"
+    content="Tạo, chỉnh sửa, phân quyền, lưu trữ tài khoản học tập và cập nhật lớp học trên hệ thống MelodEdu."
+  >
+
+  <!-- Favicon MelodEdu -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Be Vietnam Pro (fallback hệ thống trong css/style.css khi offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS dùng chung & CSS riêng cho trang Quản lý người dùng -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin-user-management.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--admin">
+    <!-- ====================================================================
+         SIDEBAR QUẢN TRỊ HỆ THỐNG (ACTIVE: NGƯỜI DÙNG)
+         ==================================================================== -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng quản trị hệ thống">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu điều hướng" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Quản trị hệ thống</p>
+        <ul class="sidebar__nav">
+          <li>
+            <a class="sidebar__link" href="./admin-dashboard.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </span>
+              <span>Tổng quan</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link is-active" aria-current="page" href="./admin-user-management.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <span>Người dùng</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./admin-catalog-config.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+                  <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+                  <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+                </svg>
+              </span>
+              <span>Danh mục</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./notifications.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+              <span>Thông báo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./settings.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </span>
+              <span>Cài đặt</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <button type="button" class="sidebar__help admin-help-btn" data-modal-open="admin-help-modal">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Hướng dẫn sử dụng MelodEdu</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <!-- ====================================================================
+         KHU VỰC NỘI DUNG CHÍNH
+         ==================================================================== -->
+    <div class="app-main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button
+            class="topbar__menu-btn"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            aria-controls="app-sidebar"
+            data-sidebar-toggle
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <a class="brand topbar__mobile-brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span>MelodEdu</span>
+          </a>
+
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Người dùng</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a
+            id="topbar-notif-link"
+            class="topbar__notif"
+            href="./notifications.html"
+            aria-label="Xem thông báo hệ thống"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="topbar-notif-dot" class="topbar__notif-dot" aria-hidden="true" hidden></span>
+          </a>
+
+          <div class="dropdown">
+            <button
+              class="topbar__user dropdown__trigger"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              data-dropdown-toggle
+            >
+              <span id="admin-avatar" class="avatar" aria-hidden="true">QH</span>
+              <span id="admin-user-name" class="topbar__user-name">Quang Huy</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="./settings.html">Cài đặt hệ thống</a>
+              <a class="dropdown__item" role="menuitem" href="./notifications.html">Thông báo</a>
+              <a class="dropdown__item" role="menuitem" href="../index.html">Về trang chủ</a>
+              <div class="dropdown__divider"></div>
+              <button
+                id="admin-logout-btn"
+                class="dropdown__item dropdown__item--danger"
+                type="button"
+                role="menuitem"
+              >
+                Đăng xuất
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="main" class="main-content">
+        <!-- Banner chế độ xem trước khi chưa đăng nhập phiên Admin -->
+        <div id="admin-session-banner" class="alert alert--info admin-demo-banner" role="note" hidden>
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Chế độ xem trước Quản trị viên</strong>
+            <span>Bạn chưa kích hoạt phiên đăng nhập mô phỏng. Bấm nút bên phải để đăng nhập nhanh bằng tài khoản Admin mẫu (<code>admin@melodedu.demo</code>).</span>
+          </div>
+          <button id="btn-demo-admin-login" class="btn btn--primary btn--sm" type="button">
+            Kích hoạt phiên Admin
+          </button>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Quản lý người dùng</h1>
+            <p class="page-header__desc">Tạo, chỉnh sửa, phân quyền và lưu trữ tài khoản học tập.</p>
+          </div>
+          <div class="page-header__actions">
+            <button id="btn-new-user" class="btn btn--primary" type="button">+ Thêm người dùng</button>
+          </div>
+        </div>
+
+        <!-- Thông báo lỗi tải dữ liệu (ẩn mặc định) -->
+        <div id="users-error" class="alert alert--danger" role="alert" hidden>
+          <span class="alert__icon" aria-hidden="true">!</span>
+          <div class="alert__content">
+            <strong class="alert__title">Không thể tải dữ liệu người dùng</strong>
+            <span id="users-error-msg">Vui lòng mở dự án qua Live Server và thử tải lại.</span>
+          </div>
+          <button id="btn-retry-users" class="btn btn--outline btn--sm" type="button">Thử tải lại</button>
+        </div>
+
+        <!-- 3 thẻ KPI thống kê tài khoản -->
+        <section class="stat-grid user-mgmt-kpis" aria-label="Thống kê tài khoản">
+          <article class="stat-card stat-card--purple">
+            <span class="stat-card__label">Tổng tài khoản</span>
+            <strong id="kpi-total-users" class="stat-card__value">--</strong>
+            <span id="kpi-total-meta" class="stat-card__meta">Đang tải...</span>
+          </article>
+
+          <article class="stat-card stat-card--green">
+            <span class="stat-card__label">Đang hoạt động</span>
+            <strong id="kpi-active-users" class="stat-card__value">--</strong>
+            <span id="kpi-active-meta" class="stat-card__meta">Đang tính tỷ lệ...</span>
+          </article>
+
+          <article class="stat-card stat-card--amber">
+            <span class="stat-card__label">Đã lưu trữ</span>
+            <strong id="kpi-locked-users" class="stat-card__value">--</strong>
+            <span class="stat-card__meta">Không thể đăng nhập</span>
+          </article>
+        </section>
+
+        <!-- Bố cục 2 cột CRUD: Danh sách tài khoản + Form chỉnh sửa/thêm mới -->
+        <section class="content-grid content-grid--crud" aria-label="Danh sách và biểu mẫu tài khoản">
+          <!-- CỘT TRÁI: BẢNG TÀI KHOẢN -->
+          <div class="card">
+            <div class="user-table-card__header">
+              <h2 class="card__title">Tài khoản</h2>
+            </div>
+
+            <!-- Thanh tìm kiếm & bộ lọc -->
+            <div class="toolbar">
+              <div class="search-box">
+                <span class="search-box__icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+                <input
+                  id="user-search"
+                  name="userSearch"
+                  class="input search-box__input"
+                  type="search"
+                  placeholder="Tìm tên hoặc email..."
+                  aria-label="Tìm tên hoặc email"
+                >
+              </div>
+
+              <select id="filter-role" name="filterRole" class="select toolbar__select" aria-label="Lọc theo vai trò">
+                <option value="all">Tất cả vai trò</option>
+                <option value="student">Học sinh</option>
+                <option value="teacher">Giáo viên</option>
+                <option value="admin">Quản trị viên</option>
+              </select>
+
+              <select id="filter-status" name="filterStatus" class="select toolbar__select" aria-label="Lọc theo trạng thái">
+                <option value="all">Trạng thái</option>
+                <option value="active">Hoạt động</option>
+                <option value="locked">Lưu trữ</option>
+              </select>
+            </div>
+
+            <!-- Trạng thái Loading (Skeleton) -->
+            <div id="users-loading" class="stack" aria-busy="true" aria-label="Đang tải danh sách tài khoản">
+              <span class="skeleton skeleton--block"></span>
+              <span class="skeleton skeleton--line"></span>
+              <span class="skeleton skeleton--short"></span>
+            </div>
+
+            <!-- Trạng thái Rỗng (Empty State) -->
+            <div id="users-empty" class="empty-state empty-state--centered" hidden>
+              <h3 class="empty-state__title">Không tìm thấy tài khoản phù hợp</h3>
+              <p class="empty-state__desc">Không có bản ghi nào khớp với từ khóa hoặc bộ lọc hiện tại.</p>
+              <div class="empty-state__actions">
+                <button id="btn-reset-filters" class="btn btn--soft btn--sm" type="button">Xóa bộ lọc</button>
+              </div>
+            </div>
+
+            <!-- Bảng dữ liệu Responsive -->
+            <div id="users-table-wrap" class="table-wrap" hidden>
+              <table class="table table--responsive">
+                <thead>
+                  <tr>
+                    <th scope="col">Người dùng</th>
+                    <th scope="col">Vai trò / lớp</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+              </table>
+            </div>
+
+            <!-- Phân trang -->
+            <nav id="users-pagination" class="pagination" aria-label="Phân trang tài khoản" hidden>
+              <span id="pagination-info" class="pagination__info">Hiển thị 0 bản ghi</span>
+              <ul id="pagination-list" class="pagination__list"></ul>
+            </nav>
+          </div>
+
+          <!-- CỘT PHẢI: BIỂU MẪU CHỈNH SỬA / THÊM MỚI -->
+          <div class="card user-form-card">
+            <div class="card__header">
+              <div>
+                <h2 id="user-form-title" class="card__title">Thêm người dùng mới</h2>
+                <p id="user-form-subtitle" class="card__subtitle">Điền thông tin hoặc chọn Sửa từ danh sách bên trái.</p>
+              </div>
+              <span id="user-form-mode-badge" class="badge badge--purple">Tạo mới</span>
+            </div>
+
+            <form id="user-form" class="stack" novalidate>
+              <div class="field">
+                <label class="field__label" for="user-full-name">
+                  Họ tên <span class="field__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="user-full-name"
+                  name="fullName"
+                  class="input"
+                  type="text"
+                  placeholder="Ví dụ: Nguyễn Minh Anh"
+                  required
+                  aria-describedby="user-full-name-error"
+                >
+                <p id="user-full-name-error" class="field__error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="user-email">
+                  Email <span class="field__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="user-email"
+                  name="email"
+                  class="input"
+                  type="email"
+                  placeholder="ten@melodedu.demo"
+                  required
+                  aria-describedby="user-email-error"
+                >
+                <p id="user-email-error" class="field__error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="user-role">Vai trò</label>
+                <select id="user-role" name="role" class="select">
+                  <option value="student">Học sinh</option>
+                  <option value="teacher">Giáo viên</option>
+                  <option value="admin">Quản trị viên</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="user-class">Lớp học</label>
+                <select id="user-class" name="classId" class="select">
+                  <option value="">Chưa phân lớp</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="user-status">Trạng thái</label>
+                <select id="user-status" name="status" class="select">
+                  <option value="active">Hoạt động</option>
+                  <option value="locked">Lưu trữ</option>
+                </select>
+              </div>
+
+              <div class="alert alert--warning" role="note">
+                <span class="alert__icon" aria-hidden="true">!</span>
+                <div class="alert__content">Khi đổi vai trò hoặc lưu trữ, hệ thống sẽ yêu cầu xác nhận.</div>
+              </div>
+
+              <div class="user-form-card__actions">
+                <button id="btn-save-user" class="btn btn--primary" type="submit">Lưu thay đổi</button>
+                <button id="btn-cancel-user" class="btn btn--outline" type="button">Hủy</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- KHU VỰC QUẢN LÝ LỚP -->
+        <section class="section-block" aria-label="Quản lý lớp">
+          <h2 class="section-block__title">Quản lý lớp</h2>
+
+          <div id="classes-loading" class="stack" aria-busy="true" aria-label="Đang tải danh sách lớp">
+            <span class="skeleton skeleton--block"></span>
+          </div>
+
+          <div id="classes-empty" class="empty-state" hidden>
+            <h3 class="empty-state__title">Chưa có lớp học nào</h3>
+            <p class="empty-state__desc">Danh sách lớp sẽ hiển thị tại đây sau khi được khởi tạo trong hệ thống.</p>
+          </div>
+
+          <div id="classes-list" class="list-card" hidden></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation trên Mobile (< 768px) -->
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh quản trị viên">
+      <a class="bottom-nav__item" href="./admin-dashboard.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Tổng quan</span>
+      </a>
+      <a class="bottom-nav__item is-active" aria-current="page" href="./admin-user-management.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>Người dùng</span>
+      </a>
+      <a class="bottom-nav__item" href="./admin-catalog-config.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+          <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+          <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+        </svg>
+        <span>Danh mục</span>
+      </a>
+      <a class="bottom-nav__item" href="./notifications.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span>Thông báo</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ======================================================================
+       MODAL CẬP NHẬT LỚP HỌC
+       ====================================================================== -->
+  <div id="class-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="class-modal-title">
+      <div class="modal__header">
+        <h2 id="class-modal-title" class="modal__title">Cập nhật thông tin lớp</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <form id="class-form" novalidate>
+        <div class="modal__body">
+          <div class="field">
+            <label class="field__label" for="class-name">
+              Tên lớp học <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="class-name"
+              name="className"
+              class="input"
+              type="text"
+              required
+              data-modal-autofocus
+              aria-describedby="class-name-error"
+            >
+            <p id="class-name-error" class="field__error" hidden></p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="class-teacher">Giáo viên phụ trách</label>
+              <select id="class-teacher" name="teacherId" class="select"></select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="class-level">Cấp độ</label>
+              <select id="class-level" name="levelId" class="select"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="class-status">Trạng thái lớp</label>
+            <select id="class-status" name="status" class="select">
+              <option value="active">Đang hoạt động</option>
+              <option value="archived">Đã lưu trữ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="class-description">Mô tả</label>
+            <textarea id="class-description" name="description" class="textarea" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-modal-close>Hủy</button>
+          <button id="btn-save-class" type="submit" class="btn btn--primary">Lưu lớp học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL TRỢ GIÚP QUẢN TRỊ VIÊN
+       ====================================================================== -->
+  <div id="admin-help-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="admin-help-title">
+      <div class="modal__header">
+        <h2 id="admin-help-title" class="modal__title">Hướng dẫn Quản lý người dùng</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <div class="modal__body">
+        <p class="text-sm text-secondary">
+          Bạn có thể tìm kiếm theo tên/email, lọc theo vai trò hoặc trạng thái, nhấn <strong>Sửa</strong> để nạp thông tin lên biểu mẫu bên phải, hoặc bấm <strong>+ Thêm người dùng</strong> để tạo tài khoản mới.
+        </p>
+        <p class="text-sm text-muted mb-0">
+          Thao tác <strong>Lưu trữ</strong> chuyển trạng thái tài khoản sang <code>locked</code> (giữ nguyên dữ liệu lịch sử nhưng chặn đăng nhập) và có thể <strong>Khôi phục</strong> bất kỳ lúc nào.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" data-modal-close>Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script dùng chung và logic riêng cho trang Quản lý người dùng -->
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/pages/admin-user-management.js"></script>
+</body>
+</html>

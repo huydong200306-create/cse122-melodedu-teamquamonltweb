@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý thư viện bài hát – Giáo viên | MelodEdu</title>
+  <meta name="description" content="Thêm, sửa, lọc kho bài hát và nghe thử chuỗi nốt trực quan bằng Web Audio API trên MelodEdu.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--teacher">
+    <!-- SIDEBAR GIÁO VIÊN -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng không gian giảng dạy">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu điều hướng" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Không gian giảng dạy</p>
+        <ul class="sidebar__nav">
+          <li>
+            <a class="sidebar__link" href="./teacher-dashboard.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </span>
+              <span>Tổng quan</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./teacher-theory-manage.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </span>
+              <span>Bài giảng</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link is-active" aria-current="page" href="./teacher-song-manage.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </span>
+              <span>Bài hát</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./teacher-listening-grading.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Chấm bài</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./teacher-class-analysis.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <span>Báo cáo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./profile.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M20 21a8 8 0 1 0-16 0"></path>
+                </svg>
+              </span>
+              <span>Hồ sơ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <a class="sidebar__help" href="../docs/shared-api-guide.md">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Hướng dẫn sử dụng MelodEdu</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="app-sidebar" data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <a class="brand topbar__mobile-brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span>MelodEdu</span>
+          </a>
+
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Bài hát</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a class="icon-btn" href="./notifications.html" aria-label="Thông báo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </a>
+          <div class="topbar__profile">
+            <span id="teacher-avatar" class="avatar avatar--sm" aria-hidden="true">CL</span>
+            <span id="teacher-name" class="topbar__user-name">Cô Linh</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="app-content">
+        <div class="teacher-page-stack">
+          <div id="auth-preview-banner" class="alert alert--warning" role="status" hidden>
+            <span class="alert__icon" aria-hidden="true">i</span>
+            <div class="alert__content teacher-preview-banner">
+              <span>Bạn đang ở chế độ xem trước. Kích hoạt phiên Giáo viên (<strong>linh.teacher@melodedu.demo</strong>) để thao tác đầy đủ.</span>
+              <button id="btn-quick-teacher-login" class="btn btn--primary btn--sm" type="button">Đăng nhập Giáo viên</button>
+            </div>
+          </div>
+
+          <section class="page-header">
+            <div>
+              <h1>Quản lý thư viện bài hát</h1>
+              <p class="page-header__desc">Thêm, cập nhật bản nhạc, chuỗi nốt và kiểm soát trạng thái công khai.</p>
+            </div>
+            <div class="page-header__actions">
+              <button id="btn-new-song" class="btn btn--primary" type="button">+ Thêm bài hát</button>
+            </div>
+          </section>
+
+          <section class="stat-grid" aria-label="Thống kê bài hát">
+            <article class="stat-card stat-card--purple">
+              <span class="stat-card__label">Tổng bài hát</span>
+              <strong id="stat-total-songs" class="stat-card__value">0</strong>
+              <span id="stat-genres-meta" class="stat-card__meta">0 thể loại</span>
+            </article>
+            <article class="stat-card stat-card--green">
+              <span class="stat-card__label">Công khai</span>
+              <strong id="stat-published-songs" class="stat-card__value">0</strong>
+              <span class="stat-card__meta">Học sinh có thể xem</span>
+            </article>
+            <article class="stat-card stat-card--amber">
+              <span class="stat-card__label">Đã ẩn</span>
+              <strong id="stat-hidden-songs" class="stat-card__value">0</strong>
+              <span class="stat-card__meta">Ẩn khỏi thư viện</span>
+            </article>
+          </section>
+
+          <div class="content-grid content-grid--crud">
+            <!-- Cột trái: Danh sách bài hát -->
+            <section class="card" aria-labelledby="song-list-title">
+              <div class="card__header">
+                <h2 id="song-list-title" class="card__title">Danh sách bài hát</h2>
+                <span id="song-count-label" class="teacher-meta-text">0 bản ghi</span>
+              </div>
+
+              <div class="teacher-toolbar">
+                <div class="search-box">
+                  <input id="song-search" class="input" type="search" placeholder="Tìm bài hát..." aria-label="Tìm bài hát">
+                </div>
+                <select id="song-filter-genre" class="select" aria-label="Lọc theo thể loại">
+                  <option value="all">Tất cả thể loại</option>
+                </select>
+                <select id="song-filter-level" class="select" aria-label="Lọc theo cấp độ">
+                  <option value="all">Tất cả cấp độ</option>
+                </select>
+                <select id="song-filter-status" class="select" aria-label="Lọc theo trạng thái">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="published">Công khai</option>
+                  <option value="hidden">Đã ẩn</option>
+                </select>
+              </div>
+
+              <div id="song-loading" class="teacher-skeleton-stack" aria-live="polite">
+                <div class="skeleton skeleton--title"></div>
+                <div class="skeleton skeleton--block"></div>
+                <div class="skeleton skeleton--line"></div>
+              </div>
+
+              <div id="song-error" class="alert alert--danger" role="alert" hidden>
+                <span class="alert__icon" aria-hidden="true">!</span>
+                <div class="alert__content teacher-preview-banner">
+                  <span id="song-error-msg">Không thể tải kho bài hát.</span>
+                  <button id="btn-retry-songs" class="btn btn--outline btn--sm" type="button">Thử lại</button>
+                </div>
+              </div>
+
+              <div id="song-empty" class="empty-state empty-state--centered" hidden>
+                <p class="empty-state__title">Không tìm thấy bài hát phù hợp</p>
+                <p class="empty-state__desc">Hãy thử đổi từ khóa hoặc xóa bộ lọc để xem toàn bộ thư viện.</p>
+                <button id="btn-clear-song-filters" class="btn btn--soft btn--sm" type="button">Xóa bộ lọc</button>
+              </div>
+
+              <div id="song-table-wrap" class="table-wrap" hidden>
+                <table class="table table--responsive">
+                  <thead>
+                    <tr>
+                      <th>Bài hát</th>
+                      <th>Cấp độ</th>
+                      <th>Nhịp / BPM</th>
+                      <th>Trạng thái</th>
+                      <th>Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="song-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Cột phải: Form thêm/sửa bài hát & chuỗi nốt -->
+            <section class="card" aria-labelledby="song-form-title">
+              <div class="card__header">
+                <h2 id="song-form-title" class="card__title">Thông tin bài hát</h2>
+                <span id="song-mode-badge" class="badge badge--purple">Thêm mới</span>
+              </div>
+
+              <form id="song-form" class="stack" novalidate>
+                <input id="song-id" type="hidden" value="">
+
+                <div class="field">
+                  <label class="field__label" for="song-title">
+                    Tên bài hát <span class="field__required" aria-hidden="true">*</span>
+                  </label>
+                  <input id="song-title" class="input" type="text" placeholder="Ví dụ: Giai điệu bình minh" required aria-describedby="song-title-error">
+                  <p id="song-title-error" class="field__error" hidden></p>
+                </div>
+
+                <div class="form-grid form-grid--2">
+                  <div class="field">
+                    <label class="field__label" for="song-genre">
+                      Thể loại <span class="field__required" aria-hidden="true">*</span>
+                    </label>
+                    <select id="song-genre" class="select" required aria-describedby="song-genre-error"></select>
+                    <p id="song-genre-error" class="field__error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="song-level">
+                      Độ khó <span class="field__required" aria-hidden="true">*</span>
+                    </label>
+                    <select id="song-level" class="select" required aria-describedby="song-level-error"></select>
+                    <p id="song-level-error" class="field__error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="form-grid form-grid--2">
+                  <div class="field">
+                    <label class="field__label" for="song-time-sig">Nhịp</label>
+                    <select id="song-time-sig" class="select">
+                      <option value="4/4">4/4</option>
+                      <option value="3/4">3/4</option>
+                      <option value="2/4">2/4</option>
+                      <option value="6/8">6/8</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="song-bpm">
+                      Tốc độ BPM <span class="field__required" aria-hidden="true">*</span>
+                    </label>
+                    <input id="song-bpm" class="input" type="number" min="40" max="240" value="80" required aria-describedby="song-bpm-error">
+                    <p id="song-bpm-error" class="field__error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="song-composer">Người biên soạn</label>
+                  <input id="song-composer" class="input" type="text" placeholder="Cô Linh (biên soạn)">
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="song-notes">
+                    Chuỗi nốt nhạc (phân cách dấu phẩy)
+                  </label>
+                  <input id="song-notes" class="input" type="text" placeholder="C4, D4, E4, F4, G4, A4, B4" aria-describedby="song-notes-hint song-notes-error">
+                  <p id="song-notes-hint" class="field__hint">Hỗ trợ nốt quãng tám 3–6 (VD: C4, E4, G4, C5).</p>
+                  <p id="song-notes-error" class="field__error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="song-status">Trạng thái</label>
+                  <select id="song-status" class="select">
+                    <option value="published">Công khai</option>
+                    <option value="hidden">Đã ẩn</option>
+                  </select>
+                </div>
+
+                <div class="teacher-form-actions">
+                  <button id="btn-save-song" class="btn btn--primary" type="submit">Lưu bài hát</button>
+                  <button id="btn-cancel-song" class="btn btn--outline" type="button">Làm mới</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Nghe kiểm tra giai điệu bằng Web Audio -->
+          <section class="card" aria-labelledby="song-preview-title">
+            <div class="card__header">
+              <h2 id="song-preview-title" class="card__title">Nghe kiểm tra giai điệu</h2>
+              <label class="teacher-volume-control" for="song-volume">
+                <span>Âm lượng: <strong id="song-volume-label">70%</strong></span>
+                <input id="song-volume" type="range" min="0" max="100" value="70">
+              </label>
+            </div>
+
+            <div class="audio-preview-card">
+              <div class="audio-preview-card__top">
+                <div class="audio-preview-card__info">
+                  <span id="preview-song-title" class="audio-preview-card__title">Chọn một bài hát để nghe thử</span>
+                  <span id="preview-song-meta" class="audio-preview-card__meta">Chuỗi nốt từ sheetNotes trong db.json</span>
+                </div>
+                <div class="teacher-form-actions">
+                  <button id="btn-play-song-seq" class="btn btn--primary btn--sm" type="button">▶ Nghe thử giai điệu</button>
+                  <button id="btn-stop-song-seq" class="btn btn--outline btn--sm" type="button">■ Dừng</button>
+                </div>
+              </div>
+
+              <div id="preview-audio-wave" class="audio-wave" aria-hidden="true"></div>
+              <div id="preview-note-chips" class="note-chips" aria-live="polite"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (Mobile < 768px) -->
+  <nav class="bottom-nav" aria-label="Điều hướng nhanh giáo viên">
+    <a class="bottom-nav__link" href="./teacher-dashboard.html">
+      <span>Tổng quan</span>
+    </a>
+    <a class="bottom-nav__link" href="./teacher-theory-manage.html">
+      <span>Bài giảng</span>
+    </a>
+    <a class="bottom-nav__link is-active" aria-current="page" href="./teacher-song-manage.html">
+      <span>Bài hát</span>
+    </a>
+    <a class="bottom-nav__link" href="./teacher-listening-grading.html">
+      <span>Chấm bài</span>
+    </a>
+  </nav>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/audio.js"></script>
+  <script defer src="../js/pages/teacher-song-manage.js"></script>
+</body>
+</html>

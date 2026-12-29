@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản | MelodEdu</title>
+  <meta name="description" content="Tạo tài khoản học tập âm nhạc mới trên hệ thống MelodEdu.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="auth-layout">
+    <!-- Cột trái: Nền tối thương hiệu + Nhịp 4/4 tương tác Web Audio -->
+    <aside class="auth-layout__aside" aria-label="Giới thiệu MelodEdu">
+      <a class="brand brand--light" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </span>
+        <span>MelodEdu</span>
+      </a>
+
+      <div class="auth-layout__aside-body">
+        <span class="auth-brand-note">
+          <span class="auth-brand-note__dot" aria-hidden="true"></span>
+          <span>Bắt đầu miễn phí trong 30 giây</span>
+        </span>
+
+        <h2 class="auth-layout__headline">Âm nhạc, dễ học hơn.</h2>
+        <p class="auth-layout__tagline">
+          Học nhạc lý, luyện nghe và khám phá giai điệu theo nhịp của riêng bạn.
+        </p>
+
+        <div class="auth-staff-preview" aria-hidden="true">
+          <span class="auth-staff-preview__bar"></span>
+          <span class="auth-staff-preview__bar"></span>
+          <span class="auth-staff-preview__bar"></span>
+          <span class="auth-staff-preview__bar"></span>
+          <span class="auth-staff-preview__bar"></span>
+          <span class="auth-staff-preview__bar"></span>
+        </div>
+
+        <div class="beat-meter beat-meter--interactive" aria-label="Khối nghe thử nhịp 4/4 ở 80 BPM">
+          <div class="beat-meter__header">
+            <strong>NHỊP 4/4</strong>
+            <span>♩ = 80 BPM</span>
+          </div>
+          <div class="beat-meter__grid" role="group" aria-label="Chọn từng phách để nghe thử">
+            <button class="beat-meter__beat is-accent" type="button" data-beat="1" data-accent="strong" aria-label="Phách 1 - Mạnh">1</button>
+            <button class="beat-meter__beat" type="button" data-beat="2" data-accent="light" aria-label="Phách 2 - Nhẹ">2</button>
+            <button class="beat-meter__beat" type="button" data-beat="3" data-accent="medium" aria-label="Phách 3 - Vừa">3</button>
+            <button class="beat-meter__beat" type="button" data-beat="4" data-accent="light" aria-label="Phách 4 - Nhẹ">4</button>
+          </div>
+          <div class="beat-meter__controls">
+            <p class="beat-meter__caption">Mạnh · Nhẹ · Vừa · Nhẹ</p>
+            <button id="btn-beat-preview" class="beat-meter__play-btn" type="button" aria-pressed="false">
+              ▶ Nghe thử
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="auth-layout__aside-foot">MelodEdu · Hệ thống hỗ trợ dạy và học âm nhạc</p>
+    </aside>
+
+    <!-- Cột phải: Form đăng ký -->
+    <main id="main" class="auth-layout__panel">
+      <div class="auth-layout__form-wrap">
+        <a class="brand auth-mobile-brand" href="../index.html">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+
+        <div class="auth-heading">
+          <h1>Tạo tài khoản</h1>
+          <p class="auth-subtext">Bắt đầu học và khám phá âm nhạc với MelodEdu.</p>
+        </div>
+
+        <div id="register-alert" class="alert alert--danger" role="alert" hidden>
+          <span id="register-alert-icon" class="alert__icon" aria-hidden="true">!</span>
+          <div class="alert__content">
+            <strong id="register-alert-title" class="alert__title">Đăng ký thất bại</strong>
+            <span id="register-alert-msg"></span>
+          </div>
+        </div>
+
+        <form id="register-form" class="stack" novalidate>
+          <div class="field">
+            <label class="field__label" for="register-fullname">
+              Họ và tên <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="register-fullname"
+              name="fullName"
+              class="input"
+              type="text"
+              placeholder="Nguyễn Minh Anh"
+              autocomplete="name"
+              required
+              aria-describedby="register-fullname-error"
+            >
+            <p id="register-fullname-error" class="field__error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="register-email">
+              Email <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="register-email"
+              name="email"
+              class="input"
+              type="email"
+              placeholder="minhanh@example.com"
+              autocomplete="email"
+              required
+              aria-describedby="register-email-error"
+            >
+            <p id="register-email-error" class="field__error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="register-role">Vai trò đăng ký</label>
+            <select id="register-role" name="requestedRole" class="select" aria-describedby="register-role-hint">
+              <option value="student" selected>Học sinh</option>
+              <option value="teacher">Giáo viên (chờ quản trị viên xác nhận)</option>
+            </select>
+            <p id="register-role-hint" class="field__hint">Đăng ký công khai mặc định cấp quyền <strong>Học sinh</strong>.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="register-password">
+              Mật khẩu <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <div class="password-field">
+              <input
+                id="register-password"
+                name="password"
+                class="input"
+                type="password"
+                placeholder="Ít nhất 8 ký tự (tối thiểu 6)"
+                autocomplete="new-password"
+                required
+                aria-describedby="register-password-strength register-password-error"
+              >
+              <button
+                class="password-field__toggle"
+                type="button"
+                data-toggle-password="register-password"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <div id="register-password-strength" class="strength-meter" data-level="0" aria-live="polite">
+              <div class="strength-meter__bars" aria-hidden="true">
+                <span class="strength-meter__bar"></span>
+                <span class="strength-meter__bar"></span>
+                <span class="strength-meter__bar"></span>
+                <span class="strength-meter__bar"></span>
+              </div>
+              <div class="strength-meter__meta">
+                <span>Độ mạnh mật khẩu</span>
+                <strong id="strength-label" class="strength-meter__label">Chưa nhập</strong>
+              </div>
+            </div>
+            <p id="register-password-error" class="field__error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="register-confirm">
+              Nhập lại mật khẩu <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <div class="password-field">
+              <input
+                id="register-confirm"
+                name="confirmPassword"
+                class="input"
+                type="password"
+                placeholder="Nhập lại mật khẩu"
+                autocomplete="new-password"
+                required
+                aria-describedby="register-confirm-error"
+              >
+              <button
+                class="password-field__toggle"
+                type="button"
+                data-toggle-password="register-confirm"
+                aria-label="Hiện mật khẩu xác nhận"
+                aria-pressed="false"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <p id="register-confirm-error" class="field__error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="check-control" for="register-terms">
+              <input id="register-terms" type="checkbox" aria-describedby="register-terms-error">
+              <span class="text-sm">Tôi đồng ý với điều khoản sử dụng.</span>
+            </label>
+            <p id="register-terms-error" class="field__error" hidden></p>
+          </div>
+
+          <button id="btn-register-submit" class="btn btn--primary auth-submit-btn" type="submit">
+            Tạo tài khoản
+          </button>
+        </form>
+
+        <div class="alert alert--info" role="note">
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            Tài khoản giáo viên cần được quản trị viên xác nhận.
+          </div>
+        </div>
+
+        <hr class="auth-divider">
+
+        <div class="auth-links">
+          <p class="mb-0">Đã có tài khoản? <a class="fw-semibold" href="./login.html">Đăng nhập</a></p>
+          <a class="fw-semibold" href="../index.html">← Về trang chủ</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/audio.js"></script>
+  <script defer src="../js/pages/register.js"></script>
+</body>
+</html>

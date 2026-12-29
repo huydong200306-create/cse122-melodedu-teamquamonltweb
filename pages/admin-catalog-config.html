@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình danh mục &amp; học liệu – Quản trị viên | MelodEdu</title>
+  <meta
+    name="description"
+    content="Quản lý thể loại, cấp độ và tài liệu thư viện trên hệ thống MelodEdu."
+  >
+
+  <!-- Favicon MelodEdu -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Be Vietnam Pro (fallback hệ thống trong css/style.css khi offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS dùng chung & CSS riêng cho trang Cấu hình danh mục -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin-catalog-config.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--admin">
+    <!-- ====================================================================
+         SIDEBAR QUẢN TRỊ HỆ THỐNG (ACTIVE: DANH MỤC)
+         ==================================================================== -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng quản trị hệ thống">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu điều hướng" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Quản trị hệ thống</p>
+        <ul class="sidebar__nav">
+          <li>
+            <a class="sidebar__link" href="./admin-dashboard.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </span>
+              <span>Tổng quan</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./admin-user-management.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <span>Người dùng</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link is-active" aria-current="page" href="./admin-catalog-config.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+                  <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+                  <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+                </svg>
+              </span>
+              <span>Danh mục</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./notifications.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+              <span>Thông báo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./settings.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </span>
+              <span>Cài đặt</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <button type="button" class="sidebar__help admin-help-btn" data-modal-open="admin-help-modal">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Hướng dẫn sử dụng MelodEdu</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <!-- ====================================================================
+         KHU VỰC NỘI DUNG CHÍNH
+         ==================================================================== -->
+    <div class="app-main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button
+            class="topbar__menu-btn"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            aria-controls="app-sidebar"
+            data-sidebar-toggle
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <a class="brand topbar__mobile-brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span>MelodEdu</span>
+          </a>
+
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Danh mục</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a
+            id="topbar-notif-link"
+            class="topbar__notif"
+            href="./notifications.html"
+            aria-label="Xem thông báo hệ thống"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="topbar-notif-dot" class="topbar__notif-dot" aria-hidden="true" hidden></span>
+          </a>
+
+          <div class="dropdown">
+            <button
+              class="topbar__user dropdown__trigger"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              data-dropdown-toggle
+            >
+              <span id="admin-avatar" class="avatar" aria-hidden="true">QH</span>
+              <span id="admin-user-name" class="topbar__user-name">Quang Huy</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="./settings.html">Cài đặt hệ thống</a>
+              <a class="dropdown__item" role="menuitem" href="./notifications.html">Thông báo</a>
+              <a class="dropdown__item" role="menuitem" href="../index.html">Về trang chủ</a>
+              <div class="dropdown__divider"></div>
+              <button
+                id="admin-logout-btn"
+                class="dropdown__item dropdown__item--danger"
+                type="button"
+                role="menuitem"
+              >
+                Đăng xuất
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="main" class="main-content">
+        <!-- Banner chế độ xem trước khi chưa đăng nhập phiên Admin -->
+        <div id="admin-session-banner" class="alert alert--info admin-demo-banner" role="note" hidden>
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Chế độ xem trước Quản trị viên</strong>
+            <span>Bạn chưa kích hoạt phiên đăng nhập mô phỏng. Bấm nút bên phải để đăng nhập nhanh bằng tài khoản Admin mẫu (<code>admin@melodedu.demo</code>).</span>
+          </div>
+          <button id="btn-demo-admin-login" class="btn btn--primary btn--sm" type="button">
+            Kích hoạt phiên Admin
+          </button>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Cấu hình danh mục &amp; học liệu</h1>
+            <p class="page-header__desc">Quản lý thể loại, cấp độ và tài liệu thư viện.</p>
+          </div>
+          <div class="page-header__actions">
+            <button id="btn-new-catalog" class="btn btn--primary" type="button">+ Thêm danh mục</button>
+          </div>
+        </div>
+
+        <!-- Thông báo lỗi tải dữ liệu (ẩn mặc định) -->
+        <div id="catalog-error" class="alert alert--danger" role="alert" hidden>
+          <span class="alert__icon" aria-hidden="true">!</span>
+          <div class="alert__content">
+            <strong class="alert__title">Không thể tải dữ liệu danh mục</strong>
+            <span id="catalog-error-msg">Vui lòng mở dự án qua Live Server và thử tải lại.</span>
+          </div>
+          <button id="btn-retry-catalog" class="btn btn--outline btn--sm" type="button">Thử tải lại</button>
+        </div>
+
+        <!-- Hệ thống 3 Tab: Thể loại | Cấp độ | Tài liệu -->
+        <div class="tabs">
+          <div class="tabs__list" role="tablist" aria-label="Nhóm cấu hình danh mục">
+            <button id="tab-genres" class="tabs__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-genres">Thể loại</button>
+            <button id="tab-levels" class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-levels">Cấp độ</button>
+            <button id="tab-lessons" class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-lessons">Tài liệu</button>
+          </div>
+
+          <!-- ================================================================
+               TAB 1: THỂ LOẠI + TỔNG QUAN CẤP ĐỘ & TÀI LIỆU (theo mockup TASK-18)
+               ================================================================ -->
+          <div id="panel-genres" class="tabs__panel stack" role="tabpanel" aria-labelledby="tab-genres">
+            <section class="content-grid content-grid--crud" aria-label="Danh sách và biểu mẫu thể loại">
+              <!-- CỘT TRÁI: DANH SÁCH THỂ LOẠI -->
+              <div class="card">
+                <h2 class="card__title">Danh sách thể loại</h2>
+
+                <div class="toolbar">
+                  <div class="search-box">
+                    <span class="search-box__icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                      </svg>
+                    </span>
+                    <input
+                      id="genre-search"
+                      name="genreSearch"
+                      class="input search-box__input"
+                      type="search"
+                      placeholder="Tìm thể loại hoặc mã..."
+                      aria-label="Tìm thể loại hoặc mã"
+                    >
+                  </div>
+
+                  <select id="genre-filter-status" name="genreFilterStatus" class="select toolbar__select" aria-label="Lọc trạng thái thể loại">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="active">Hoạt động</option>
+                    <option value="inactive">Vô hiệu hóa</option>
+                  </select>
+                </div>
+
+                <!-- Loading Skeleton -->
+                <div id="genres-loading" class="stack" aria-busy="true" aria-label="Đang tải danh sách thể loại">
+                  <span class="skeleton skeleton--block"></span>
+                  <span class="skeleton skeleton--line"></span>
+                </div>
+
+                <!-- Empty State -->
+                <div id="genres-empty" class="empty-state empty-state--centered" hidden>
+                  <h3 class="empty-state__title">Không tìm thấy thể loại phù hợp</h3>
+                  <p class="empty-state__desc">Thử thay đổi từ khóa hoặc xóa bộ lọc trạng thái hiện tại.</p>
+                  <div class="empty-state__actions">
+                    <button id="btn-reset-genre-filters" class="btn btn--soft btn--sm" type="button">Xóa bộ lọc</button>
+                  </div>
+                </div>
+
+                <!-- Bảng thể loại -->
+                <div id="genres-table-wrap" class="table-wrap" hidden>
+                  <table class="table table--responsive">
+                    <thead>
+                      <tr>
+                        <th scope="col">Thể loại</th>
+                        <th scope="col">Bài hát</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="genres-table-body"></tbody>
+                  </table>
+                </div>
+
+                <!-- Phân trang -->
+                <nav id="genres-pagination" class="pagination" aria-label="Phân trang thể loại" hidden>
+                  <span id="genre-pagination-info" class="pagination__info">Hiển thị 0 bản ghi</span>
+                  <ul id="genre-pagination-list" class="pagination__list"></ul>
+                </nav>
+              </div>
+
+              <!-- CỘT PHẢI: BIỂU MẪU THỂ LOẠI -->
+              <div class="card catalog-form-card">
+                <div class="card__header">
+                  <div>
+                    <h2 id="genre-form-title" class="card__title">Thêm thể loại mới</h2>
+                    <p id="genre-form-subtitle" class="card__subtitle">Chọn Sửa ở bảng bên trái hoặc tạo thể loại mới.</p>
+                  </div>
+                  <span id="genre-form-badge" class="badge badge--purple">Tạo mới</span>
+                </div>
+
+                <form id="genre-form" class="stack" novalidate>
+                  <div class="field">
+                    <label class="field__label" for="genre-code">
+                      Mã thể loại <span class="field__required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="genre-code"
+                      name="genreCode"
+                      class="input"
+                      type="text"
+                      placeholder="Ví dụ: folk, jazz"
+                      required
+                      aria-describedby="genre-code-error"
+                    >
+                    <p id="genre-code-error" class="field__error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="genre-name">
+                      Tên thể loại <span class="field__required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="genre-name"
+                      name="genreName"
+                      class="input"
+                      type="text"
+                      placeholder="Ví dụ: Giai điệu mẫu"
+                      required
+                      aria-describedby="genre-name-error"
+                    >
+                    <p id="genre-name-error" class="field__error" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="genre-description">Mô tả</label>
+                    <textarea
+                      id="genre-description"
+                      name="genreDescription"
+                      class="textarea"
+                      rows="3"
+                      placeholder="Mô tả ngắn gọn mục đích sử dụng thể loại..."
+                    ></textarea>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="genre-status">Trạng thái</label>
+                    <select id="genre-status" name="genreStatus" class="select">
+                      <option value="active">Hoạt động</option>
+                      <option value="inactive">Vô hiệu hóa</option>
+                    </select>
+                  </div>
+
+                  <div class="alert alert--warning" role="note">
+                    <span class="alert__icon" aria-hidden="true">!</span>
+                    <div class="alert__content">Vô hiệu hóa không xóa các bài hát liên quan.</div>
+                  </div>
+
+                  <div class="catalog-form-card__actions">
+                    <button id="btn-save-genre" class="btn btn--primary" type="submit">Lưu thay đổi</button>
+                    <button id="btn-cancel-genre" class="btn btn--outline" type="button">Hủy</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- Cấp độ hiện tại (hiển thị ngay bên dưới giống mockup desktop/mobile) -->
+            <section class="section-block" aria-label="Cấp độ hiện tại">
+              <div class="catalog-section-header">
+                <h2 class="section-block__title">Cấp độ hiện tại</h2>
+                <button class="btn btn--soft btn--sm" type="button" data-open-new-level>+ Thêm cấp độ</button>
+              </div>
+              <div id="levels-overview-grid" class="content-grid content-grid--3"></div>
+            </section>
+
+            <!-- Tài liệu thư viện (hiển thị ngay bên dưới giống mockup desktop/mobile) -->
+            <section class="section-block" aria-label="Tài liệu thư viện">
+              <h2 class="section-block__title">Tài liệu thư viện</h2>
+              <div id="lessons-overview-list" class="list-card"></div>
+            </section>
+          </div>
+
+          <!-- ================================================================
+               TAB 2: CẤP ĐỘ (Quản lý chi tiết cấp độ)
+               ================================================================ -->
+          <div id="panel-levels" class="tabs__panel stack" role="tabpanel" aria-labelledby="tab-levels" hidden>
+            <div class="catalog-section-header">
+              <div>
+                <h2 class="section-block__title">Quản lý cấp độ học tập</h2>
+                <p class="text-sm text-muted mb-0">Thêm mới, chỉnh sửa hoặc vô hiệu hóa các bậc trình độ dùng chung trong MelodEdu.</p>
+              </div>
+              <button class="btn btn--primary btn--sm" type="button" data-open-new-level>+ Thêm cấp độ</button>
+            </div>
+            <div id="levels-tab-grid" class="content-grid content-grid--3"></div>
+          </div>
+
+          <!-- ================================================================
+               TAB 3: TÀI LIỆU THƯ VIỆN (Quản lý bài học / học liệu)
+               ================================================================ -->
+          <div id="panel-lessons" class="tabs__panel stack" role="tabpanel" aria-labelledby="tab-lessons" hidden>
+            <div class="card">
+              <div class="catalog-section-header">
+                <h2 class="card__title">Tài liệu thư viện &amp; bài nhạc lý</h2>
+                <span id="lessons-count-badge" class="badge badge--outline">0 tài liệu</span>
+              </div>
+
+              <div class="toolbar">
+                <div class="search-box">
+                  <span class="search-box__icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                  </span>
+                  <input
+                    id="lesson-search"
+                    name="lessonSearch"
+                    class="input search-box__input"
+                    type="search"
+                    placeholder="Tìm tài liệu theo tiêu đề hoặc chủ đề..."
+                    aria-label="Tìm tài liệu theo tiêu đề hoặc chủ đề"
+                  >
+                </div>
+
+                <select id="lesson-filter-status" name="lessonFilterStatus" class="select toolbar__select" aria-label="Lọc trạng thái tài liệu">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="published">Đã xuất bản</option>
+                  <option value="draft">Bản nháp</option>
+                </select>
+              </div>
+
+              <div id="lessons-empty" class="empty-state empty-state--centered" hidden>
+                <h3 class="empty-state__title">Không tìm thấy tài liệu phù hợp</h3>
+                <p class="empty-state__desc">Thử xóa bộ lọc để xem lại toàn bộ học liệu thư viện.</p>
+                <div class="empty-state__actions">
+                  <button id="btn-reset-lesson-filters" class="btn btn--soft btn--sm" type="button">Xóa bộ lọc</button>
+                </div>
+              </div>
+
+              <div id="lessons-tab-list" class="list-card"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation trên Mobile (< 768px) -->
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh quản trị viên">
+      <a class="bottom-nav__item" href="./admin-dashboard.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Tổng quan</span>
+      </a>
+      <a class="bottom-nav__item" href="./admin-user-management.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>Người dùng</span>
+      </a>
+      <a class="bottom-nav__item is-active" aria-current="page" href="./admin-catalog-config.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+          <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+          <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+        </svg>
+        <span>Danh mục</span>
+      </a>
+      <a class="bottom-nav__item" href="./notifications.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span>Thông báo</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ======================================================================
+       MODAL THÊM / SỬA CẤP ĐỘ
+       ====================================================================== -->
+  <div id="level-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="level-modal-title">
+      <div class="modal__header">
+        <h2 id="level-modal-title" class="modal__title">Thêm cấp độ mới</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <form id="level-form" novalidate>
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="level-code">
+                Mã cấp độ <span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input id="level-code" name="levelCode" class="input" type="text" placeholder="vd: master" required data-modal-autofocus aria-describedby="level-code-error">
+              <p id="level-code-error" class="field__error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="level-name">
+                Tên cấp độ <span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input id="level-name" name="levelName" class="input" type="text" placeholder="vd: Chuyên sâu" required aria-describedby="level-name-error">
+              <p id="level-name-error" class="field__error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field__label" for="level-order">Thứ tự hiển thị</label>
+              <input id="level-order" name="levelOrder" class="input" type="number" min="1" value="1">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="level-status">Trạng thái</label>
+              <select id="level-status" name="levelStatus" class="select">
+                <option value="active">Hoạt động</option>
+                <option value="inactive">Vô hiệu hóa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="level-description">Mô tả</label>
+            <textarea id="level-description" name="levelDescription" class="textarea" rows="3" placeholder="Mô tả năng lực đạt được ở cấp độ này..."></textarea>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-modal-close>Hủy</button>
+          <button id="btn-save-level" type="submit" class="btn btn--primary">Lưu cấp độ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL XEM CHI TIẾT & ĐỔI TRẠNG THÁI TÀI LIỆU THƯ VIỆN
+       ====================================================================== -->
+  <div id="lesson-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="lesson-modal-title">
+      <div class="modal__header">
+        <h2 id="lesson-modal-title" class="modal__title">Chi tiết tài liệu</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <div class="modal__body">
+        <p id="lesson-detail-meta" class="text-xs text-muted mb-0"></p>
+        <p id="lesson-detail-summary" class="text-sm fw-semibold mb-0"></p>
+        <p id="lesson-detail-content" class="text-sm text-secondary mb-0"></p>
+        <div class="field">
+          <label class="field__label" for="lesson-status-select">Trạng thái xuất bản</label>
+          <select id="lesson-status-select" name="lessonStatus" class="select">
+            <option value="published">Đã xuất bản (published)</option>
+            <option value="draft">Bản nháp (draft)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--outline" data-modal-close>Đóng</button>
+        <button id="btn-save-lesson-status" type="button" class="btn btn--primary">Cập nhật trạng thái</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL TRỢ GIÚP QUẢN TRỊ VIÊN
+       ====================================================================== -->
+  <div id="admin-help-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="admin-help-title">
+      <div class="modal__header">
+        <h2 id="admin-help-title" class="modal__title">Hướng dẫn Cấu hình danh mục</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <div class="modal__body">
+        <p class="text-sm text-secondary">
+          Danh mục <strong>Thể loại</strong> và <strong>Cấp độ</strong> được tham chiếu trực tiếp bởi kho bài hát (<code>songs</code>) và bài giảng (<code>lessons</code>).
+        </p>
+        <p class="text-sm text-muted mb-0">
+          Hệ thống áp dụng <strong>Vô hiệu hóa</strong> (<code>inactive</code>) thay vì xóa cứng để không làm mất liên kết khóa ngoại của các bài hát và bài học hiện có.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" data-modal-close>Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script dùng chung và logic riêng cho Cấu hình danh mục -->
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/pages/admin-catalog-config.js"></script>
+</body>
+</html>

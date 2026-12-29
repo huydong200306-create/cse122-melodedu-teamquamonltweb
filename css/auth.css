@@ -1,0 +1,377 @@
+/* ==========================================================================
+   MelodEdu – Auth Pages Stylesheet (TASK-20 login & TASK-21 register)
+   Chỉ tái sử dụng biến thiết kế var(--...) từ css/style.css.
+   Không sửa css/style.css hoặc css/responsive.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. NỀN TRANG TRÍ & CỘT TRÁI THƯƠNG HIỆU ÂM NHẠC
+   -------------------------------------------------------------------------- */
+.auth-layout__aside {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.auth-layout__aside::before,
+.auth-layout__aside::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.auth-layout__aside::before {
+  width: 340px;
+  height: 340px;
+  top: -110px;
+  right: -90px;
+  background-color: var(--color-primary);
+  opacity: 0.2;
+  filter: blur(64px);
+}
+
+.auth-layout__aside::after {
+  width: 260px;
+  height: 260px;
+  bottom: -80px;
+  left: -80px;
+  background-color: var(--color-warning);
+  opacity: 0.14;
+  filter: blur(60px);
+}
+
+.auth-mobile-brand {
+  display: none;
+  margin-bottom: var(--space-3);
+}
+
+.auth-brand-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-dark-border);
+  background-color: var(--color-dark-elevated);
+  color: var(--color-dark-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.auth-brand-note__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-warning);
+}
+
+/* --------------------------------------------------------------------------
+   2. KHỐI NHỊP 4/4 TƯƠNG TÁC (Web Audio playBeat)
+   -------------------------------------------------------------------------- */
+.beat-meter--interactive {
+  border: 1px solid var(--color-dark-border);
+  box-shadow: var(--shadow-md);
+}
+
+.beat-meter__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.beat-meter__controls .beat-meter__caption {
+  margin: 0;
+  text-align: left;
+}
+
+.beat-meter__play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-dark-border);
+  background-color: var(--color-dark-elevated);
+  color: var(--color-dark-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.beat-meter__play-btn:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.beat-meter__play-btn.is-active {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-dark);
+}
+
+.beat-meter__beat {
+  border: 0;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.beat-meter__beat:hover {
+  transform: translateY(-2px);
+}
+
+.beat-meter__beat:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.beat-meter__beat.is-playing {
+  transform: translateY(-3px) scale(1.06);
+  background-color: var(--color-warning);
+  color: var(--color-dark);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+}
+
+.auth-staff-preview {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  height: 28px;
+  margin-top: var(--space-1);
+  opacity: 0.9;
+}
+
+.auth-staff-preview__bar {
+  width: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-accent);
+  animation: auth-wave 1.8s ease-in-out infinite;
+}
+
+.auth-staff-preview__bar:nth-child(2) { height: 18px; animation-delay: 0.15s; }
+.auth-staff-preview__bar:nth-child(3) { height: 26px; animation-delay: 0.3s; }
+.auth-staff-preview__bar:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+.auth-staff-preview__bar:nth-child(5) { height: 22px; animation-delay: 0.6s; }
+.auth-staff-preview__bar:nth-child(6) { height: 12px; animation-delay: 0.75s; }
+.auth-staff-preview__bar:first-child { height: 10px; }
+
+@keyframes auth-wave {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.55; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-staff-preview__bar {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. FORM XÁC THỰC, NÚT HIỆN/ẨN MẬT KHẨU & THANH ĐỘ MẠNH
+   -------------------------------------------------------------------------- */
+.auth-heading {
+  margin-bottom: var(--space-1);
+}
+
+.auth-subtext {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.auth-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field .input {
+  padding-right: 46px;
+}
+
+.password-field__toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  color: var(--color-text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.password-field__toggle:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.password-field__toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.strength-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.strength-meter__bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.strength-meter__bar {
+  height: 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
+  transition: background-color var(--transition-base);
+}
+
+.strength-meter[data-level="1"] .strength-meter__bar:nth-child(1) {
+  background-color: var(--color-danger);
+}
+
+.strength-meter[data-level="2"] .strength-meter__bar:nth-child(-n+2) {
+  background-color: var(--color-warning);
+}
+
+.strength-meter[data-level="3"] .strength-meter__bar:nth-child(-n+3) {
+  background-color: var(--color-primary);
+}
+
+.strength-meter[data-level="4"] .strength-meter__bar:nth-child(-n+4) {
+  background-color: var(--color-success);
+}
+
+.strength-meter__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.strength-meter[data-level="1"] .strength-meter__label { color: var(--color-danger-text); }
+.strength-meter[data-level="2"] .strength-meter__label { color: var(--color-warning-text); }
+.strength-meter[data-level="3"] .strength-meter__label { color: var(--color-primary); }
+.strength-meter[data-level="4"] .strength-meter__label { color: var(--color-success-text); }
+
+/* --------------------------------------------------------------------------
+   4. KHU VỰC TÀI KHOẢN MẪU ĐIỀN NHANH (TASK-20 login.html)
+   -------------------------------------------------------------------------- */
+.demo-accounts {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-primary-border);
+  background-color: var(--color-surface-subtle);
+}
+
+.demo-accounts__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.demo-accounts__header strong {
+  color: var(--color-text-secondary);
+}
+
+.demo-accounts__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.demo-account-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.demo-account-btn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.demo-account-btn span {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.auth-divider {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.auth-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE (khớp TASK-20/21_mobile.png)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-layout__aside {
+    display: none;
+  }
+
+  .auth-layout__panel {
+    align-items: flex-start;
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .auth-mobile-brand {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 479px) {
+  .demo-accounts__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

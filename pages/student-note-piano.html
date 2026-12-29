@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bàn phím &amp; đọc nốt – MelodEdu</title>
+  <meta
+    name="description"
+    content="Thực hành bàn phím Piano HTML5 Canvas, đọc nốt trên khuông nhạc khóa Sol từng bước, phát âm thanh Web Audio API và ôn tập Flashcard nhạc lý trên MelodEdu."
+  >
+
+  <!-- Favicon MelodEdu -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS dùng chung & CSS riêng cho màn hình TASK-08 -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/student-note-piano.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--student">
+    <!-- ====================================================================
+         SIDEBAR HỌC SINH ("KHÔNG GIAN HỌC")
+         ==================================================================== -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng không gian học">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu điều hướng" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Không gian học</p>
+        <ul class="sidebar__nav">
+          <li>
+            <a class="sidebar__link" href="./student-dashboard.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20h14V9.5"></path>
+                </svg>
+              </span>
+              <span>Tổng quan</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./visitor-music-overview.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </span>
+              <span>Bài học</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link is-active" aria-current="page" href="./student-note-piano.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </span>
+              <span>Luyện tập</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./student-listening-test.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+              </span>
+              <span>Tiến độ</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./student-song-library.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="2.5"></circle>
+                  <circle cx="18" cy="16" r="2.5"></circle>
+                </svg>
+              </span>
+              <span>Thư viện</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./profile.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 20a8 8 0 0 1 16 0"></path>
+                </svg>
+              </span>
+              <span>Hồ sơ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <button type="button" class="sidebar__help piano-help-trigger" data-modal-open="guide-modal">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Hướng dẫn sử dụng MelodEdu</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <!-- ====================================================================
+         KHU VỰC NỘI DUNG CHÍNH (TOPBAR + MAIN)
+         ==================================================================== -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button
+            class="topbar__menu-btn"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            aria-controls="app-sidebar"
+            data-sidebar-toggle
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <a class="brand topbar__mobile-brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span>MelodEdu</span>
+          </a>
+
+          <nav class="breadcrumb" aria-label="Đường dẫn vị trí">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Luyện tập</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a class="topbar__notif" href="./notifications.html" aria-label="Xem thông báo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="topbar__notif-dot" aria-hidden="true"></span>
+          </a>
+
+          <div class="dropdown">
+            <button
+              class="topbar__user dropdown__trigger"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              data-dropdown-toggle
+            >
+              <span id="topbar-avatar" class="avatar" aria-hidden="true">MA</span>
+              <span id="topbar-user-name" class="topbar__user-name">Minh Anh</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="./profile.html">Hồ sơ học sinh</a>
+              <a class="dropdown__item" role="menuitem" href="./settings.html">Cài đặt âm thanh</a>
+              <div class="dropdown__divider"></div>
+              <button
+                id="topbar-logout-btn"
+                class="dropdown__item dropdown__item--danger"
+                type="button"
+                role="menuitem"
+              >
+                Đăng xuất phiên thử
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="main-content">
+        <!-- Banner kích hoạt nhanh phiên Học sinh khi chưa đăng nhập -->
+        <div id="student-auth-banner" class="alert alert--info piano-auth-banner" role="status" hidden>
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Chưa kích hoạt phiên Học sinh</strong>
+            <span>Bạn có thể trải nghiệm ngay bàn phím, hoặc kích hoạt nhanh phiên mẫu <code>minhanh.student@melodedu.demo</code> để đồng bộ tài khoản học sinh.</span>
+          </div>
+          <div class="piano-auth-banner__actions">
+            <button type="button" id="btn-activate-student" class="btn btn--primary btn--sm">
+              Kích hoạt phiên Học sinh
+            </button>
+            <a href="./login.html" class="btn btn--outline btn--sm">Trang đăng nhập</a>
+          </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Bàn phím &amp; đọc nốt</h1>
+            <p class="page-header__desc">
+              Nghe âm thanh, quan sát ký hiệu và luyện đọc theo từng bước.
+            </p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" class="btn btn--outline" data-modal-open="guide-modal">
+              Hướng dẫn
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Tab chế độ luyện tập -->
+        <div class="tabs piano-tabs">
+          <div class="tabs__list" role="tablist" aria-label="Chế độ luyện tập bàn phím và đọc nốt">
+            <button
+              type="button"
+              id="tab-free"
+              class="tabs__tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-free"
+            >
+              Chơi tự do
+            </button>
+            <button
+              type="button"
+              id="tab-sample"
+              class="tabs__tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-sample"
+            >
+              Bài nhạc mẫu
+            </button>
+            <button
+              type="button"
+              id="tab-flashcard"
+              class="tabs__tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-flashcard"
+            >
+              Ôn tập nhanh
+            </button>
+          </div>
+
+          <!-- Bố cục 2 cột bất đối xứng (trái: khu vực tương tác chính, phải: bảng thông số & nốt đang chơi) -->
+          <div class="content-grid content-grid--asymmetric piano-workspace">
+            <!-- CỘT TRÁI: 3 TAB PANEL -->
+            <div class="piano-workspace__primary">
+              <!-- TAB 1: CHƠI TỰ DO -->
+              <section
+                id="panel-free"
+                class="tabs__panel"
+                role="tabpanel"
+                aria-labelledby="tab-free"
+                hidden
+              >
+                <div class="card piano-stage-card">
+                  <div class="piano-stage__header">
+                    <div>
+                      <h2 class="card__title">Chơi tự do trên khuông nhạc</h2>
+                      <p class="card__subtitle">
+                        Nhấn phím Piano hoặc gõ phím máy tính <strong>A–K</strong> (phím trắng) và <strong>W, E, T, Y, U</strong> (phím đen) để xem nốt hiện tức thì.
+                      </p>
+                    </div>
+                    <span id="free-note-count" class="badge badge--purple">0 / 8 nốt gần nhất</span>
+                  </div>
+
+                  <div class="staff-box">
+                    <canvas
+                      id="free-staff-canvas"
+                      class="staff-canvas"
+                      aria-label="Khuông nhạc khóa Sol hiển thị các nốt vừa đánh ở chế độ chơi tự do"
+                    ></canvas>
+                  </div>
+
+                  <div class="free-trail">
+                    <div class="free-trail__header">
+                      <span class="free-trail__label">Chuỗi nốt vừa đánh:</span>
+                      <div class="free-trail__actions">
+                        <button type="button" id="btn-free-replay" class="btn btn--soft btn--xs" disabled>
+                          ▶ Phát lại chuỗi
+                        </button>
+                        <button type="button" id="btn-free-clear" class="btn btn--ghost btn--xs" disabled>
+                          Xóa chuỗi
+                        </button>
+                      </div>
+                    </div>
+                    <div id="free-trail-chips" class="free-trail__chips" aria-live="polite">
+                      <span class="text-xs text-muted">Hãy nhấn một phím bất kỳ bên dưới để bắt đầu tạo giai điệu...</span>
+                    </div>
+                  </div>
+
+                  <div class="piano-block">
+                    <div class="piano-block__head">
+                      <h3 class="piano-block__title">Bàn phím nốt nhạc</h3>
+                      <span class="piano-block__sub">Quãng tám 4 · C4 – C5</span>
+                    </div>
+                    <div class="piano-canvas-wrap">
+                      <canvas
+                        id="free-piano-canvas"
+                        class="piano-canvas"
+                        aria-label="Bàn phím Piano tương tác quãng tám 4 ở chế độ chơi tự do"
+                      ></canvas>
+                    </div>
+                    <p class="piano-block__hint">
+                      Hỗ trợ chuột, cảm ứng mobile và bàn phím máy tính (A S D F G H J K + phím đen W E T Y U).
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 2: BÀI NHẠC MẪU (MẶC ĐỊNH ACTIVE) -->
+              <section
+                id="panel-sample"
+                class="tabs__panel"
+                role="tabpanel"
+                aria-labelledby="tab-sample"
+              >
+                <!-- Trạng thái Loading -->
+                <div id="sample-loading" class="card piano-stage-card" aria-busy="true">
+                  <div class="skeleton skeleton--title"></div>
+                  <div class="skeleton skeleton--short"></div>
+                  <div class="skeleton skeleton--block"></div>
+                  <div class="skeleton skeleton--block"></div>
+                </div>
+
+                <!-- Trạng thái Lỗi -->
+                <div id="sample-error" class="alert alert--danger" role="alert" hidden>
+                  <span class="alert__icon" aria-hidden="true">!</span>
+                  <div class="alert__content">
+                    <strong class="alert__title">Không thể tải danh sách bài nhạc mẫu</strong>
+                    <span id="sample-error-msg">Vui lòng kiểm tra kết nối Live Server và thử lại.</span>
+                  </div>
+                  <button type="button" id="btn-sample-retry" class="btn btn--outline btn--sm">
+                    Thử tải lại
+                  </button>
+                </div>
+
+                <!-- Trạng thái Rỗng -->
+                <div id="sample-empty" class="empty-state empty-state--centered" hidden>
+                  <h2 class="empty-state__title">Chưa có bài nhạc mẫu nào</h2>
+                  <p class="empty-state__desc">
+                    Kho dữ liệu <code>sheetNotes</code> hiện đang trống. Bạn có thể chuyển sang chế độ Chơi tự do để luyện phím ngay.
+                  </p>
+                  <button type="button" id="btn-empty-go-free" class="btn btn--primary btn--sm">
+                    Chuyển sang Chơi tự do
+                  </button>
+                </div>
+
+                <!-- Nội dung chính khi đã tải xong bài nhạc mẫu -->
+                <div id="sample-stage" class="card piano-stage-card" hidden>
+                  <div class="piano-stage__header">
+                    <div class="piano-stage__title-wrap">
+                      <h2 id="sample-sheet-title" class="card__title">Khuông nhạc — Giai điệu 1</h2>
+                    </div>
+                    <div class="piano-stage__selector">
+                      <label class="sr-only" for="sheet-select">Chọn bài nhạc mẫu</label>
+                      <select id="sheet-select" class="select select--sm" aria-label="Chọn bài nhạc mẫu"></select>
+                    </div>
+                  </div>
+
+                  <div class="piano-stage__meta">
+                    <span id="sample-step-badge" class="badge badge--purple">Bước 1 / 7</span>
+                    <span id="sample-meter-text" class="piano-stage__tempo">Nhịp 4/4 · 80 BPM</span>
+                  </div>
+
+                  <!-- Khuông nhạc HTML5 Canvas -->
+                  <div class="staff-box">
+                    <canvas
+                      id="sample-staff-canvas"
+                      class="staff-canvas"
+                      aria-label="Khuông nhạc khóa Sol hiển thị từng bước của bài nhạc mẫu"
+                    ></canvas>
+                  </div>
+
+                  <div class="piano-stage__notes-bar">
+                    <p id="sample-notes-seq" class="piano-stage__seq">Đô · Rê · Mi · Fa · Sol · La · Si</p>
+                    <span id="sample-selected-badge" class="badge badge--success">Đang chọn: Đô</span>
+                  </div>
+
+                  <!-- Bàn phím Piano HTML5 Canvas -->
+                  <div class="piano-block">
+                    <div class="piano-block__head">
+                      <h3 class="piano-block__title">Bàn phím nốt nhạc</h3>
+                      <span class="piano-block__sub">Quãng tám 4</span>
+                    </div>
+                    <div class="piano-canvas-wrap">
+                      <canvas
+                        id="sample-piano-canvas"
+                        class="piano-canvas"
+                        aria-label="Bàn phím Piano tương tác quãng tám 4"
+                      ></canvas>
+                    </div>
+                    <p class="piano-block__hint">
+                      Nhấn chuột hoặc dùng phím A S D F G H J K (phím đen W E T Y U) trên bàn phím máy tính. Có thể bấm trực tiếp vào nốt trên khuông nhạc.
+                    </p>
+                  </div>
+
+                  <!-- Thanh nút điều khiển phát từng bước -->
+                  <div class="piano-controls">
+                    <button type="button" id="btn-prev-note" class="btn btn--outline">
+                      ‹ Nốt trước
+                    </button>
+                    <button type="button" id="btn-play-sequence" class="btn btn--primary">
+                      ▶ Phát từng nốt
+                    </button>
+                    <button type="button" id="btn-next-note" class="btn btn--outline">
+                      Nốt sau ›
+                    </button>
+                    <button type="button" id="btn-reset-sample" class="btn btn--soft">
+                      Đặt lại
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 3: ÔN TẬP NHANH (FLASHCARD NHẠC LÝ 3D) -->
+              <section
+                id="panel-flashcard"
+                class="tabs__panel"
+                role="tabpanel"
+                aria-labelledby="tab-flashcard"
+                hidden
+              >
+                <div class="card piano-stage-card">
+                  <div class="piano-stage__header">
+                    <div>
+                      <h2 class="card__title">Ôn tập nhanh — Flashcard nhạc lý</h2>
+                      <p class="card__subtitle">
+                        Quan sát vị trí nốt trên khuông nhạc khóa Sol, đoán tên nốt rồi lật thẻ 3D để đối chiếu và nghe cao độ chuẩn.
+                      </p>
+                    </div>
+                    <span id="flashcard-counter" class="badge badge--purple">Thẻ 1 / 8</span>
+                  </div>
+
+                  <div class="flashcard-scene">
+                    <div
+                      id="flashcard-card"
+                      class="flashcard"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Thẻ Flashcard nhạc lý, nhấn để lật mặt sau"
+                    >
+                      <!-- Mặt trước -->
+                      <div class="flashcard__face flashcard__face--front">
+                        <span class="badge badge--purple badge--pill">Mặt trước · Quan sát khuông nhạc</span>
+                        <div class="flashcard__staff-wrap">
+                          <canvas
+                            id="flashcard-staff-canvas"
+                            class="flashcard__canvas"
+                            aria-label="Vị trí nốt nhạc trên khuông nhạc khóa Sol"
+                          ></canvas>
+                        </div>
+                        <p id="flashcard-front-prompt" class="flashcard__prompt">
+                          Đây là nốt gì trên khuông nhạc khóa Sol?
+                        </p>
+                        <span class="flashcard__tap-hint">Nhấn vào thẻ hoặc bấm phím Space để lật xem đáp án</span>
+                      </div>
+
+                      <!-- Mặt sau -->
+                      <div class="flashcard__face flashcard__face--back">
+                        <span class="badge badge--success badge--pill">Mặt sau · Đáp án &amp; Cao độ</span>
+                        <div class="flashcard__answer">
+                          <h3 id="flashcard-answer-vi" class="flashcard__note-vi">Đô</h3>
+                          <p id="flashcard-answer-code" class="flashcard__note-code">Ký hiệu quốc tế: C4</p>
+                          <p id="flashcard-answer-freq" class="flashcard__note-freq">Tần số chuẩn: 261,63 Hz · Phím tắt: A</p>
+                          <p id="flashcard-answer-tip" class="flashcard__note-tip">
+                            Nằm trên đường kẻ phụ thứ nhất ngay dưới khuông nhạc khóa Sol.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          id="btn-flashcard-play"
+                          class="btn btn--primary"
+                        >
+                          🔊 Nghe cao độ nốt này
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="piano-controls flashcard-controls">
+                    <button type="button" id="btn-flashcard-prev" class="btn btn--outline">
+                      ← Thẻ trước
+                    </button>
+                    <button type="button" id="btn-flashcard-flip" class="btn btn--soft">
+                      Lật thẻ
+                    </button>
+                    <button type="button" id="btn-flashcard-next" class="btn btn--outline">
+                      Thẻ sau →
+                    </button>
+                    <button type="button" id="btn-flashcard-shuffle" class="btn btn--ghost">
+                      Đảo thẻ
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- CỘT PHẢI: THÔNG TIN NỐT ĐANG CHƠI & ĐIỀU CHỈNH -->
+            <aside class="piano-workspace__aside" aria-label="Thông tin nốt đang chơi và tùy chỉnh luyện tập">
+              <div class="card now-playing-card">
+                <h2 class="card__title">Nốt đang chơi</h2>
+
+                <div class="now-playing__hero">
+                  <span class="now-playing__glyph" aria-hidden="true">♪</span>
+                  <div class="now-playing__info">
+                    <p id="active-note-title" class="now-playing__name">Đô · C4</p>
+                    <p id="active-note-freq" class="now-playing__freq">Cao độ 261,63 Hz</p>
+                  </div>
+                </div>
+
+                <div id="active-note-status" class="now-playing__status" role="status" aria-live="polite">
+                  <span class="now-playing__check" aria-hidden="true">✓</span>
+                  <span id="active-note-status-text">Nốt Đô đã được tô sáng trên khuông nhạc.</span>
+                </div>
+
+                <hr class="now-playing__divider">
+
+                <div class="now-playing__settings">
+                  <div class="field">
+                    <label class="field__label" for="tempo-select">Tốc độ luyện tập</label>
+                    <select id="tempo-select" class="select">
+                      <option value="60">60 BPM (Chậm)</option>
+                      <option value="80" selected>80 BPM</option>
+                      <option value="100">100 BPM (Vừa)</option>
+                      <option value="120">120 BPM (Nhanh)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="volume-select">Âm lượng</label>
+                    <select id="volume-select" class="select">
+                      <option value="0.3">30%</option>
+                      <option value="0.5">50%</option>
+                      <option value="0.7" selected>70%</option>
+                      <option value="1">100%</option>
+                    </select>
+                  </div>
+                </div>
+
+                <hr class="now-playing__divider">
+
+                <div class="progress">
+                  <div class="progress__header">
+                    <span id="progress-label" class="progress__label">Tiến độ bài mẫu</span>
+                  </div>
+                  <div class="progress__track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14">
+                    <div id="progress-fill" class="progress__fill" style="width: 14%;"></div>
+                  </div>
+                  <span id="progress-value" class="progress__value">1 / 7 nốt</span>
+                </div>
+
+                <div class="now-playing__footer">
+                  <button type="button" id="btn-aside-restart" class="btn btn--soft">
+                    Bắt đầu lại
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- KHU VỰC LỐI TẮT DƯỚI TRANG ("ÔN TẬP NHANH") -->
+        <section class="section-block" aria-labelledby="quick-review-heading">
+          <h2 id="quick-review-heading" class="section-block__title">Ôn tập nhanh</h2>
+
+          <div class="content-grid content-grid--equal">
+            <article class="card shortcut-card">
+              <div class="shortcut-card__row">
+                <span class="icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <line x1="8" y1="9" x2="16" y2="9"></line>
+                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                    <line x1="8" y1="17" x2="12" y2="17"></line>
+                  </svg>
+                </span>
+                <div class="shortcut-card__info">
+                  <h3 class="shortcut-card__title">Flashcard: tên nốt</h3>
+                  <p class="shortcut-card__desc">Lật thẻ để kiểm tra kiến thức</p>
+                </div>
+                <button type="button" id="btn-open-flashcard-tab" class="btn btn--soft btn--sm">
+                  8 thẻ
+                </button>
+              </div>
+            </article>
+
+            <article class="card shortcut-card">
+              <div class="shortcut-card__row">
+                <span class="icon-box icon-box--green" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                </span>
+                <div class="shortcut-card__info">
+                  <h3 class="shortcut-card__title">Nhận biết quãng</h3>
+                  <p class="shortcut-card__desc">Chuyển sang luyện nghe cao độ</p>
+                </div>
+                <a class="btn btn--soft btn--sm" href="./student-listening-test.html">
+                  Luyện nghe
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ====================================================================
+         BOTTOM NAVIGATION (MOBILE < 768px)
+         ==================================================================== -->
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh di động">
+      <a class="bottom-nav__item" href="./student-dashboard.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span>Tổng quan</span>
+      </a>
+      <a class="bottom-nav__item" href="./visitor-music-overview.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Bài học</span>
+      </a>
+      <a class="bottom-nav__item is-active" aria-current="page" href="./student-note-piano.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span>Luyện tập</span>
+      </a>
+      <a class="bottom-nav__item" href="./student-listening-test.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+        <span>Tiến độ</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ======================================================================
+       MODAL HƯỚNG DẪN SỬ DỤNG & PHÍM TẮT (tái sử dụng .modal của TASK-28)
+       ====================================================================== -->
+  <div id="guide-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div
+      class="modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="guide-modal-title"
+    >
+      <div class="modal__header">
+        <h2 id="guide-modal-title" class="modal__title">Hướng dẫn bàn phím &amp; đọc nốt</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hướng dẫn" data-modal-close>×</button>
+      </div>
+      <div class="modal__body">
+        <div class="guide-section">
+          <h3 class="guide-section__title">1. Phím tắt bàn phím máy tính (Quãng tám 4)</h3>
+          <p class="text-sm text-secondary">
+            Bạn có thể nhấn chuột, chạm trên điện thoại hoặc gõ trực tiếp bàn phím máy tính:
+          </p>
+          <div class="guide-keys-grid">
+            <div class="guide-key-item">
+              <span class="badge badge--purple">Phím trắng</span>
+              <p class="text-xs text-muted mb-0">
+                <code>A</code> Đô (C4) · <code>S</code> Rê (D4) · <code>D</code> Mi (E4) · <code>F</code> Fa (F4) · <code>G</code> Sol (G4) · <code>H</code> La (A4) · <code>J</code> Si (B4) · <code>K</code> Đô (C5)
+              </p>
+            </div>
+            <div class="guide-key-item">
+              <span class="badge badge--neutral">Phím đen (#)</span>
+              <p class="text-xs text-muted mb-0">
+                <code>W</code> Đô# (C#4) · <code>E</code> Rê# (D#4) · <code>T</code> Fa# (F#4) · <code>Y</code> Sol# (G#4) · <code>U</code> La# (A#4)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3 class="guide-section__title">2. Ba chế độ học trực quan</h3>
+          <ul class="guide-list">
+            <li><strong>Chơi tự do:</strong> Tự bấm nốt để nghe cao độ thật, nhìn vị trí nốt trên khuông nhạc khóa Sol và phát lại chuỗi giai điệu vừa đánh.</li>
+            <li><strong>Bài nhạc mẫu:</strong> Chọn giai điệu từ kho học liệu chung, bấm <em>Phát từng nốt</em> hoặc dùng <em>Nốt trước / Nốt sau</em> để đồng bộ khuông nhạc và phím đàn.</li>
+            <li><strong>Ôn tập nhanh (Flashcard):</strong> Lật thẻ 3D ghi nhớ ký hiệu nốt, tần số Hz và bấm nghe thử cao độ chuẩn.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" data-modal-close>Bắt đầu luyện tập</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script dùng chung và logic riêng của màn hình TASK-08 -->
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/audio.js"></script>
+  <script defer src="../js/pages/student-note-piano.js"></script>
+</body>
+</html>

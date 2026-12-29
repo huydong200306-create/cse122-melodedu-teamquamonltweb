@@ -1,0 +1,58 @@
+/* ==========================================================================
+   MelodEdu – Notifications Center Styles (TASK-25)
+   Phụ trách: Đồng Duy Quang Huy (SV3)
+   Kế thừa toàn bộ Design Tokens từ css/style.css.
+   ========================================================================== */
+
+.admin-demo-banner {
+  align-items: center;
+}
+
+.admin-help-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notif-row {
+  border-left: 3px solid transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.notif-row--unread {
+  background-color: #faf8ff;
+  border-left-color: var(--color-primary);
+}
+
+.notif-row--unread:hover {
+  background-color: var(--color-primary-soft);
+}
+
+.notif-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 767px) {
+  .admin-demo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .notif-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .notif-row .list-row__actions {
+    width: 100%;
+    padding-left: calc(40px + var(--space-3));
+    justify-content: flex-start;
+  }
+}

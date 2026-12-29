@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo – Quản trị viên | MelodEdu</title>
+  <meta
+    name="description"
+    content="Trung tâm thông báo của MelodEdu: theo dõi cập nhật hệ thống, lọc chưa đọc, xem chi tiết, đánh dấu đã đọc và xóa thông báo."
+  >
+
+  <!-- Favicon MelodEdu -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Be Vietnam Pro (fallback hệ thống trong css/style.css khi offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS dùng chung & CSS riêng cho Trung tâm Thông báo -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/notifications.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--admin">
+    <!-- ====================================================================
+         SIDEBAR QUẢN TRỊ HỆ THỐNG (ACTIVE: THÔNG BÁO)
+         ==================================================================== -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng quản trị hệ thống">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu điều hướng" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Quản trị hệ thống</p>
+        <ul class="sidebar__nav">
+          <li>
+            <a class="sidebar__link" href="./admin-dashboard.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </span>
+              <span>Tổng quan</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./admin-user-management.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <span>Người dùng</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./admin-catalog-config.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+                  <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+                  <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+                </svg>
+              </span>
+              <span>Danh mục</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link is-active" aria-current="page" href="./notifications.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+              <span>Thông báo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./settings.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </span>
+              <span>Cài đặt</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <button type="button" class="sidebar__help admin-help-btn" data-modal-open="admin-help-modal">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Hướng dẫn sử dụng MelodEdu</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <!-- ====================================================================
+         KHU VỰC NỘI DUNG CHÍNH
+         ==================================================================== -->
+    <div class="app-main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button
+            class="topbar__menu-btn"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            aria-controls="app-sidebar"
+            data-sidebar-toggle
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <a class="brand topbar__mobile-brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span>MelodEdu</span>
+          </a>
+
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Thông báo</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a
+            id="topbar-notif-link"
+            class="topbar__notif"
+            href="./notifications.html"
+            aria-label="Thông báo hệ thống"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="topbar-notif-dot" class="topbar__notif-dot" aria-hidden="true" hidden></span>
+          </a>
+
+          <div class="dropdown">
+            <button
+              class="topbar__user dropdown__trigger"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              data-dropdown-toggle
+            >
+              <span id="admin-avatar" class="avatar" aria-hidden="true">QH</span>
+              <span id="admin-user-name" class="topbar__user-name">Quang Huy</span>
+              <svg class="topbar__user-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="dropdown__menu dropdown__menu--end" role="menu" hidden>
+              <a class="dropdown__item" role="menuitem" href="./settings.html">Cài đặt hệ thống</a>
+              <a class="dropdown__item" role="menuitem" href="./notifications.html">Thông báo</a>
+              <a class="dropdown__item" role="menuitem" href="../index.html">Về trang chủ</a>
+              <div class="dropdown__divider"></div>
+              <button
+                id="admin-logout-btn"
+                class="dropdown__item dropdown__item--danger"
+                type="button"
+                role="menuitem"
+              >
+                Đăng xuất
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="main" class="main-content">
+        <!-- Banner xem trước -->
+        <div id="admin-session-banner" class="alert alert--info admin-demo-banner" role="note" hidden>
+          <span class="alert__icon" aria-hidden="true">i</span>
+          <div class="alert__content">
+            <strong class="alert__title">Chế độ xem trước Thông báo</strong>
+            <span>Bạn chưa kích hoạt phiên đăng nhập mô phỏng. Bấm nút bên phải để kích hoạt nhanh phiên Admin mẫu (<code>admin@melodedu.demo</code>).</span>
+          </div>
+          <button id="btn-demo-admin-login" class="btn btn--primary btn--sm" type="button">
+            Kích hoạt phiên Admin
+          </button>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header__main">
+            <h1 class="page-header__title">Thông báo</h1>
+            <p class="page-header__desc">Theo dõi các cập nhật mới của hệ thống và tài khoản.</p>
+          </div>
+          <div class="page-header__actions">
+            <button id="btn-mark-all-read" class="btn btn--outline" type="button" disabled>
+              Đánh dấu đã đọc tất cả
+            </button>
+          </div>
+        </div>
+
+        <!-- Thông báo lỗi (ẩn mặc định) -->
+        <div id="notif-error" class="alert alert--danger" role="alert" hidden>
+          <span class="alert__icon" aria-hidden="true">!</span>
+          <div class="alert__content">
+            <strong class="alert__title">Không thể tải danh sách thông báo</strong>
+            <span id="notif-error-msg">Vui lòng mở dự án qua Live Server và thử tải lại.</span>
+          </div>
+          <button id="btn-retry-notif" class="btn btn--outline btn--sm" type="button">Thử tải lại</button>
+        </div>
+
+        <!-- Card Trung tâm thông báo -->
+        <section class="card" aria-label="Trung tâm thông báo">
+          <div class="tabs">
+            <div class="tabs__list" role="tablist" aria-label="Phân loại thông báo">
+              <button
+                id="tab-notif-all"
+                class="tabs__tab is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-notif-tab="all"
+              >
+                Tất cả
+              </button>
+              <button
+                id="tab-notif-unread"
+                class="tabs__tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-notif-tab="unread"
+              >
+                Chưa đọc (0)
+              </button>
+              <button
+                id="tab-notif-system"
+                class="tabs__tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-notif-tab="system"
+              >
+                Hệ thống
+              </button>
+            </div>
+          </div>
+
+          <!-- Thanh tìm kiếm & lọc loại thông báo -->
+          <div class="toolbar">
+            <div class="search-box">
+              <span class="search-box__icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </span>
+              <input
+                id="notif-search"
+                name="notifSearch"
+                class="input search-box__input"
+                type="search"
+                placeholder="Tìm thông báo theo tiêu đề hoặc nội dung..."
+                aria-label="Tìm thông báo theo tiêu đề hoặc nội dung"
+              >
+            </div>
+
+            <select id="notif-filter-type" name="notifType" class="select toolbar__select" aria-label="Lọc theo loại thông báo">
+              <option value="all">Tất cả loại</option>
+              <option value="info">Thông tin</option>
+              <option value="success">Thành công</option>
+              <option value="warning">Cảnh báo</option>
+              <option value="error">Lỗi</option>
+            </select>
+          </div>
+
+          <!-- Trạng thái Loading (Skeleton) -->
+          <div id="notif-loading" class="stack" aria-busy="true" aria-label="Đang tải thông báo">
+            <span class="skeleton skeleton--block"></span>
+            <span class="skeleton skeleton--line"></span>
+            <span class="skeleton skeleton--short"></span>
+          </div>
+
+          <!-- Trạng thái Rỗng -->
+          <div id="notif-empty" class="empty-state empty-state--centered" hidden>
+            <span class="empty-state__icon" aria-hidden="true">♫</span>
+            <h2 class="empty-state__title">Bạn đã đọc hết thông báo</h2>
+            <p class="empty-state__desc">Thông báo mới sẽ xuất hiện ở đây.</p>
+            <div id="notif-empty-actions" class="empty-state__actions" hidden>
+              <button id="btn-reset-notif-filters" class="btn btn--soft btn--sm" type="button">Xóa bộ lọc</button>
+            </div>
+          </div>
+
+          <!-- Danh sách thông báo -->
+          <div id="notif-list" class="list-card" hidden></div>
+
+          <div class="notif-card-footer">
+            <span id="notif-footer-count">0 thông báo</span>
+            <span>Nhấn <strong>Xem</strong> để đọc chi tiết và tự đánh dấu đã đọc.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation trên Mobile (< 768px) -->
+    <nav class="bottom-nav" aria-label="Điều hướng nhanh quản trị viên">
+      <a class="bottom-nav__item" href="./admin-dashboard.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Tổng quan</span>
+      </a>
+      <a class="bottom-nav__item" href="./admin-user-management.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>Người dùng</span>
+      </a>
+      <a class="bottom-nav__item" href="./admin-catalog-config.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+          <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+          <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+        </svg>
+        <span>Danh mục</span>
+      </a>
+      <a class="bottom-nav__item is-active" aria-current="page" href="./notifications.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span>Thông báo</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ======================================================================
+       MODAL XEM CHI TIẾT THÔNG BÁO
+       ====================================================================== -->
+  <div id="notif-detail-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="notif-modal-title">
+      <div class="modal__header">
+        <h2 id="notif-modal-title" class="modal__title">Chi tiết thông báo</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <div class="modal__body">
+        <div class="cluster">
+          <span id="notif-modal-type-badge" class="badge badge--purple">Thông tin</span>
+          <span id="notif-modal-time" class="text-xs text-muted"></span>
+        </div>
+        <p id="notif-modal-message" class="text-sm text-secondary mb-0"></p>
+      </div>
+      <div class="modal__footer">
+        <button id="notif-modal-delete" type="button" class="btn btn--danger-soft">Xóa thông báo</button>
+        <a id="notif-modal-link" class="btn btn--primary" href="./admin-dashboard.html">Mở trang liên quan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL TRỢ GIÚP
+       ====================================================================== -->
+  <div id="admin-help-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="admin-help-title">
+      <div class="modal__header">
+        <h2 id="admin-help-title" class="modal__title">Hướng dẫn Trung tâm thông báo</h2>
+        <button type="button" class="modal__close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+      <div class="modal__body">
+        <p class="text-sm text-secondary">
+          Dữ liệu thông báo được nạp từ collection <code>notifications</code> qua <code>MelodEduAPI</code> và sắp xếp mới nhất lên đầu.
+        </p>
+        <p class="text-sm text-muted mb-0">
+          Chấm đỏ trên biểu tượng chuông ở thanh trên cùng tự động ẩn ngay khi toàn bộ thông báo đã được đánh dấu đã đọc.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" data-modal-close>Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script dùng chung và logic riêng Trung tâm Thông báo -->
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/pages/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích kết quả lớp – Giáo viên | MelodEdu</title>
+  <meta name="description" content="Thống kê điểm cao độ, nhịp điệu, biểu đồ cột phân bố mức điểm và bảng chi tiết học sinh theo lớp trên MelodEdu.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher-analytics.css">
+</head>
+<body class="has-bottom-nav">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell app-shell--teacher">
+    <!-- SIDEBAR GIÁO VIÊN -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Điều hướng không gian giảng dạy">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>MelodEdu</span>
+        </a>
+        <button class="sidebar__close" type="button" aria-label="Đóng menu điều hướng" data-sidebar-close>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__label">Không gian giảng dạy</p>
+        <ul class="sidebar__nav">
+          <li>
+            <a class="sidebar__link" href="./teacher-dashboard.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </span>
+              <span>Tổng quan</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./teacher-theory-manage.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </span>
+              <span>Bài giảng</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./teacher-song-manage.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </span>
+              <span>Bài hát</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./teacher-listening-grading.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Chấm bài</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link is-active" aria-current="page" href="./teacher-class-analysis.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <span>Báo cáo</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar__link" href="./profile.html">
+              <span class="sidebar__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M20 21a8 8 0 1 0-16 0"></path>
+                </svg>
+              </span>
+              <span>Hồ sơ</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <a class="sidebar__help" href="../docs/shared-api-guide.md">
+          <span class="sidebar__help-title">· Trợ giúp</span>
+          <span class="sidebar__help-desc">Hướng dẫn sử dụng MelodEdu</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" hidden></div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="app-sidebar" data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <a class="brand topbar__mobile-brand" href="../index.html" aria-label="MelodEdu – Trang chủ">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span>MelodEdu</span>
+          </a>
+
+          <nav class="breadcrumb" aria-label="Đường dẫn">
+            <span>Không gian làm việc</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="breadcrumb__current">Báo cáo</span>
+          </nav>
+        </div>
+
+        <div class="topbar__right">
+          <a class="icon-btn" href="./notifications.html" aria-label="Thông báo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </a>
+          <div class="topbar__profile">
+            <span id="teacher-avatar" class="avatar avatar--sm" aria-hidden="true">CL</span>
+            <span id="teacher-name" class="topbar__user-name">Cô Linh</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="app-content">
+        <div class="ta-page-stack">
+          <div id="auth-preview-banner" class="alert alert--warning" role="status" hidden>
+            <span class="alert__icon" aria-hidden="true">i</span>
+            <div class="alert__content ta-preview-banner">
+              <span>Bạn đang ở chế độ xem trước. Kích hoạt phiên Giáo viên (<strong>linh.teacher@melodedu.demo</strong>) để xem báo cáo đầy đủ.</span>
+              <button id="btn-quick-teacher-login" class="btn btn--primary btn--sm" type="button">Đăng nhập Giáo viên</button>
+            </div>
+          </div>
+
+          <section class="page-header">
+            <div>
+              <h1>Phân tích kết quả lớp</h1>
+              <p class="page-header__desc">Theo dõi điểm cao độ, nhịp điệu và phân bố mức điểm trên các bài đã chấm.</p>
+            </div>
+          </section>
+
+          <!-- Bộ lọc lớp & tìm kiếm học sinh -->
+          <section class="card">
+            <div class="ta-toolbar" style="margin-bottom:0;">
+              <div class="search-box">
+                <input id="analysis-search" class="input" type="search" placeholder="Tìm học sinh..." aria-label="Tìm học sinh">
+              </div>
+              <select id="analysis-filter-class" class="select" aria-label="Chọn lớp học">
+                <option value="all">Tất cả lớp</option>
+              </select>
+              <button id="btn-reset-analysis-filter" class="btn btn--outline btn--sm" type="button">Xóa bộ lọc</button>
+            </div>
+          </section>
+
+          <!-- Lỗi toàn trang -->
+          <div id="analysis-error" class="alert alert--danger" role="alert" hidden>
+            <span class="alert__icon" aria-hidden="true">!</span>
+            <div class="alert__content ta-preview-banner">
+              <span id="analysis-error-msg">Không thể tải dữ liệu phân tích.</span>
+              <button id="btn-retry-analysis" class="btn btn--outline btn--sm" type="button">Thử lại</button>
+            </div>
+          </div>
+
+          <!-- 3 thẻ trung bình (chỉ tính bài status="graded" && totalScore !== null) -->
+          <section class="ta-stats-3" aria-label="Điểm trung bình lớp">
+            <article class="stat-card stat-card--purple">
+              <span class="stat-card__label">Điểm cao độ TB</span>
+              <strong id="avg-pitch" class="stat-card__value">--</strong>
+              <span class="stat-card__meta">Thang điểm /5</span>
+            </article>
+            <article class="stat-card stat-card--green">
+              <span class="stat-card__label">Điểm nhịp điệu TB</span>
+              <strong id="avg-rhythm" class="stat-card__value">--</strong>
+              <span class="stat-card__meta">Thang điểm /5</span>
+            </article>
+            <article class="stat-card stat-card--amber">
+              <span class="stat-card__label">Tổng điểm TB</span>
+              <strong id="avg-total" class="stat-card__value">--</strong>
+              <span id="avg-graded-count" class="stat-card__meta">Chỉ tính bài đã chấm</span>
+            </article>
+          </section>
+
+          <!-- Biểu đồ cột tương tác phân bố mức điểm -->
+          <section class="card" aria-labelledby="chart-title">
+            <div class="card__header">
+              <h2 id="chart-title" class="card__title">Phân bố mức điểm</h2>
+              <button id="btn-clear-bucket" class="btn btn--xs btn--soft" type="button" hidden>Bỏ lọc cột</button>
+            </div>
+
+            <div class="ta-chart">
+              <div id="score-chart-bars" class="ta-chart__bars" role="group" aria-label="Chọn cột mức điểm để lọc bảng học sinh"></div>
+              <div class="ta-chart__footer">
+                <span id="chart-selection-hint">Nhấn vào một cột để lọc danh sách học sinh theo mức điểm tương ứng.</span>
+                <strong id="chart-total-label">0 bài đã chấm</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bảng chi tiết học sinh -->
+          <section class="card" aria-labelledby="student-table-title">
+            <div class="card__header">
+              <h2 id="student-table-title" class="card__title">Chi tiết học sinh</h2>
+              <span id="student-table-count" class="ta-meta-text">0 bản ghi</span>
+            </div>
+
+            <div id="analysis-loading" class="ta-skeleton-stack" aria-live="polite">
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--block"></div>
+            </div>
+
+            <div id="analysis-empty" class="empty-state empty-state--centered" hidden>
+              <p class="empty-state__title">Chưa có bài đã chấm phù hợp</p>
+              <p class="empty-state__desc">Hãy thử đổi lớp học, từ khóa tìm kiếm hoặc bỏ chọn cột mức điểm.</p>
+              <button id="btn-empty-reset" class="btn btn--soft btn--sm" type="button">Xóa bộ lọc</button>
+            </div>
+
+            <div id="analysis-table-wrap" class="table-wrap" hidden>
+              <table class="table table--responsive">
+                <thead>
+                  <tr>
+                    <th>Học sinh</th>
+                    <th>Lớp</th>
+                    <th>Cao độ (/5)</th>
+                    <th>Nhịp điệu (/5)</th>
+                    <th>Tổng điểm (/10)</th>
+                    <th>Xếp loại</th>
+                  </tr>
+                </thead>
+                <tbody id="analysis-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (Mobile < 768px) -->
+  <nav class="bottom-nav" aria-label="Điều hướng nhanh giáo viên">
+    <a class="bottom-nav__link" href="./teacher-dashboard.html">
+      <span>Tổng quan</span>
+    </a>
+    <a class="bottom-nav__link" href="./teacher-theory-manage.html">
+      <span>Bài giảng</span>
+    </a>
+    <a class="bottom-nav__link" href="./teacher-song-manage.html">
+      <span>Bài hát</span>
+    </a>
+    <a class="bottom-nav__link" href="./teacher-listening-grading.html">
+      <span>Chấm bài</span>
+    </a>
+  </nav>
+
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/pages/teacher-class-analysis.js"></script>
+</body>
+</html>
